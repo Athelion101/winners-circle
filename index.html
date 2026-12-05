@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Winners Circle | NexusZone Breakout — Institutional Gold Execution on AlgoBars</title>
 
-  <!-- Curated Institutional Typography: Cinzel (Editorial Display), Plus Jakarta Sans (Body), JetBrains Mono (Tabular Telemetry) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -49,7 +48,6 @@
       color: #F1F5F9;
     }
 
-    /* Subtle architectural grid + film grain depth (anti-AI-slop) */
     .architectural-grid {
       background-image:
         linear-gradient(to right, rgba(212, 175, 55, 0.04) 1px, transparent 1px),
@@ -61,45 +59,12 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Cinematic entrance keyframes */
-    @keyframes fadeSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(22px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    /* Sections remain visible by default so JS errors never hide content */
+    section {
+      scroll-margin-top: 84px;
     }
 
-    .cinematic-1 { animation: fadeSlideUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-    .cinematic-2 { opacity: 0; animation: fadeSlideUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.14s forwards; }
-    .cinematic-3 { opacity: 0; animation: fadeSlideUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.28s forwards; }
-    .cinematic-4 { opacity: 0; animation: fadeSlideUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.42s forwards; }
-
-    /* Scroll reveal */
-    .reveal {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Equity curve draw animation */
-    .equity-path {
-      stroke-dasharray: 1400;
-      stroke-dashoffset: 1400;
-      transition: stroke-dashoffset 2.1s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .equity-path.drawn {
-      stroke-dashoffset: 0;
-    }
-
-    /* Clean dark-mode styling for Google Translate dropdown & suppress top banner push */
+    /* Google Translate clean dark styling */
     body { top: 0 !important; }
     .skiptranslate iframe { display: none !important; }
     #google_translate_element .goog-te-gadget {
@@ -149,26 +114,24 @@
   </div>
 
   <!-- Sticky Navigation -->
-  <header class="border-b border-hairline bg-obsidian/90 backdrop-blur-md sticky top-0 z-40">
+  <header class="border-b border-hairline bg-obsidian/95 backdrop-blur-md sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-6 py-4 flex flex-wrap justify-between items-center gap-4">
-      <a href="#" class="flex items-center gap-3 group">
+      <a href="#top" class="flex items-center gap-3 group">
         <span class="w-3 h-3 rotate-45 bg-bullion inline-block transition-transform group-hover:rotate-90"></span>
         <span class="font-display text-xl sm:text-2xl font-bold tracking-widest text-bullionLight">WINNERS CIRCLE</span>
       </a>
 
-      <nav class="hidden xl:flex items-center gap-7 text-base font-medium text-slate-300">
+      <nav class="flex flex-wrap items-center gap-4 sm:gap-6 text-sm sm:text-base font-medium text-slate-300">
         <a href="#onboarding" class="hover:text-bullion transition">Onboarding</a>
         <a href="#architecture" class="hover:text-bullion transition">Strategy</a>
         <a href="#performance" class="hover:text-bullion transition">1-Year Audit</a>
         <a href="#scaling" class="hover:text-bullion transition">Capital &amp; Risk</a>
-        <a href="#journal" class="hover:text-bullion transition">Trading Journal</a>
+        <a href="#journal" class="hover:text-bullion transition">Blog</a>
         <a href="#faq" class="hover:text-bullion transition">FAQs</a>
       </nav>
 
       <div class="flex items-center gap-3">
-        <!-- Full-Page Multi-Language Selector (English, French, Urdu, Hindi, Spanish) -->
         <div id="google_translate_element" title="Translate entire website"></div>
-
         <a href="https://algobars.com/i/winners-circle" target="_blank" rel="noopener noreferrer"
            class="bg-bullion hover:bg-bullionLight text-obsidian font-bold text-sm sm:text-base px-5 py-2.5 rounded-lg transition shadow-md">
           Launch Portal &rarr;
@@ -177,12 +140,11 @@
     </div>
   </header>
 
-  <!-- Asymmetric Cinematic Hero Section -->
-  <section class="max-w-7xl mx-auto px-6 pt-14 pb-16 lg:pt-20 lg:pb-20">
+  <!-- Hero Section -->
+  <section id="top" class="max-w-7xl mx-auto px-6 pt-14 pb-16 lg:pt-20 lg:pb-20">
     <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-      <!-- Left Editorial Column -->
       <div class="lg:col-span-7 space-y-6">
-        <div class="cinematic-1 inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-hairline bg-surface text-xs sm:text-sm font-mono uppercase tracking-wider text-bullionLight">
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-hairline bg-surface text-xs sm:text-sm font-mono uppercase tracking-wider text-bullionLight">
           <span>Pure Cloud Execution</span>
           <span class="text-bullion">&bull;</span>
           <span>No MT4/MT5</span>
@@ -190,15 +152,15 @@
           <span>No VPS</span>
         </div>
 
-        <h1 class="cinematic-2 font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.12]">
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.12]">
           Precision Gold Execution. <span class="text-bullion">Zero Guesswork.</span>
         </h1>
 
-        <p class="cinematic-3 text-lg sm:text-xl text-slate-300 leading-relaxed max-w-2xl">
+        <p class="text-lg sm:text-xl text-slate-300 leading-relaxed max-w-2xl">
           Deploy <strong class="text-white">NexusZone Breakout</strong> directly in the cloud through the <strong class="text-bullionLight">AlgoBars / TradeXN</strong> web portal. Engineered exclusively for <strong class="text-white">XAU/USD</strong> with strict volatility stops, automatic breakeven locks, and a 2% daily equity circuit breaker.
         </p>
 
-        <div class="cinematic-4 flex flex-col sm:flex-row gap-4 pt-2">
+        <div class="flex flex-col sm:flex-row gap-4 pt-2">
           <a href="https://algobars.com/i/winners-circle" target="_blank" rel="noopener noreferrer"
              class="bg-bullion hover:bg-bullionLight text-obsidian font-bold text-base sm:text-lg px-7 py-4 rounded-xl text-center transition">
             Step 1: Sign Up (Code: KEEPITSIMPLE)
@@ -209,15 +171,15 @@
           </a>
         </div>
 
-        <div class="cinematic-4 pt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm font-mono text-slate-400">
+        <div class="pt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm font-mono text-slate-400">
           <span>MIN BALANCE: <strong class="text-white">$2,000 USD</strong></span>
           <span>DAILY STOP: <strong class="text-white">2% ($40)</strong></span>
           <span>MAX DRAWDOWN: <strong class="text-white">20% ($400)</strong></span>
         </div>
       </div>
 
-      <!-- Right Telemetry & Live Curve Panel -->
-      <div class="lg:col-span-5 cinematic-4">
+      <!-- Right Telemetry & Equity Curve Panel -->
+      <div class="lg:col-span-5">
         <div class="bg-surface border border-hairline rounded-2xl p-6 sm:p-7 shadow-2xl">
           <div class="flex justify-between items-center border-b border-hairline pb-4 mb-5">
             <div>
@@ -229,7 +191,6 @@
             </span>
           </div>
 
-          <!-- Key Institutional Metrics -->
           <div class="grid grid-cols-3 gap-4 mb-6 font-mono tabular-nums">
             <div>
               <div class="text-xs text-slate-400">PROFIT FACTOR</div>
@@ -245,7 +206,870 @@
             </div>
           </div>
 
-          <!-- Animated SVG Equity Curve (Dec 2025 - Dec 2026) -->
           <div class="bg-obsidian border border-hairline rounded-xl p-4">
             <div class="flex justify-between text-xs font-mono text-slate-400 mb-2">
-              <span>DEC 202
+              <span>DEC 2025 ($2,000)</span>
+              <span class="text-emerald-400 font-semibold">DEC 2026 ($4,128.24)</span>
+            </div>
+            <svg viewBox="0 0 420 130" class="w-full h-32 overflow-visible">
+              <defs>
+                <linearGradient id="goldFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.28" />
+                  <stop offset="100%" stop-color="#D4AF37" stop-opacity="0.0" />
+                </linearGradient>
+              </defs>
+              <line x1="0" y1="115" x2="420" y2="115" stroke="rgba(148,163,184,0.2)" stroke-dasharray="4 4" />
+              <path d="M 0,115 L 35,114 L 70,75 L 105,76 L 140,44 L 175,44 L 210,43 L 245,28 L 280,32 L 315,19 L 350,19 L 385,21 L 410,12 L 420,10 L 420,115 Z"
+                    fill="url(#goldFill)" />
+              <path d="M 0,115 L 35,114 L 70,75 L 105,76 L 140,44 L 175,44 L 210,43 L 245,28 L 280,32 L 315,19 L 350,19 L 385,21 L 410,12 L 420,10"
+                    fill="none" stroke="#D4AF37" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <div class="flex justify-between text-xs font-mono text-slate-400 mt-2">
+              <span>174 TRADES (125W / 49L)</span>
+              <span>SHARPE 4.26 &bull; SORTINO 6.51</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Step-by-Step Onboarding Flow -->
+  <section id="onboarding" class="max-w-7xl mx-auto px-6 py-16 border-t border-hairline">
+    <div class="max-w-3xl mb-12">
+      <span class="font-mono text-sm uppercase tracking-widest text-bullion">Direct Broker Onboarding</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2 mb-3">Four-Step Account Activation</h2>
+      <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+        You open and fund your account directly with <strong>TradeXN Brokers</strong> on the <strong>AlgoBars</strong> platform. Winners Circle never collects your personal identity documents, banking details, or passwords.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="bg-surface border border-hairline p-7 rounded-2xl">
+        <div class="font-mono text-sm font-bold text-bullion mb-2">STEP 01 // PORTAL &amp; EMAIL VERIFICATION</div>
+        <h3 class="text-xl font-bold text-white mb-3">Click Sign Up &amp; Confirm Your Email</h3>
+        <p class="text-base text-slate-200 leading-relaxed">
+          Visit <a href="https://algobars.com/i/winners-circle" target="_blank" rel="noopener noreferrer" class="text-bullion underline font-semibold">algobars.com/i/winners-circle</a> and click <strong>&ldquo;Don&rsquo;t have an account? Sign up &rarr;&rdquo;</strong> at the bottom of the login card. Enter your email address to receive a verification link. When you click that link, a confirmation screen with a green check mark appears stating: <em>&ldquo;Winner Circle. Go back to Winner Circle. It has moved on to your details. You can close this page.&rdquo;</em>
+        </p>
+      </div>
+
+      <div class="bg-surface border border-hairline p-7 rounded-2xl">
+        <div class="font-mono text-sm font-bold text-bullion mb-2">STEP 02 // BROKER PROFILE &amp; REFERRAL CODE</div>
+        <h3 class="text-xl font-bold text-white mb-3">Enter Your Details &amp; Code: <span class="font-mono text-bullionLight">KEEPITSIMPLE</span></h3>
+        <p class="text-base text-slate-200 leading-relaxed">
+          Close the verification tab and return to your original signup page where the <strong>&ldquo;Your details&rdquo;</strong> form is now open. Enter your Full Name, Username, Phone Number, and Password for <strong>TradeXN</strong>. <strong>Crucial:</strong> Enter the referral code <span class="font-mono font-bold text-bullion bg-bullion/15 border border-bullion/40 px-2.5 py-0.5 rounded">KEEPITSIMPLE</span> in the Referral Code box before clicking <strong>Create account</strong>.
+        </p>
+      </div>
+
+      <div class="bg-surface border border-hairline p-7 rounded-2xl">
+        <div class="font-mono text-sm font-bold text-bullion mb-2">STEP 03 // CAPITALIZATION</div>
+        <h3 class="text-xl font-bold text-white mb-3">Fund Your Live Account ($2,000+ USD)</h3>
+        <p class="text-base text-slate-200 leading-relaxed">
+          Complete broker verification directly with TradeXN and fund your account with a minimum of <strong>$2,000 USD</strong>. Because NexusZone Breakout operates on a low-risk model starting at <strong>0.01 lot per $2,000</strong>, the strategy will not deploy on balances below $2,000.
+        </p>
+      </div>
+
+      <div class="bg-surface border border-hairline p-7 rounded-2xl">
+        <div class="font-mono text-sm font-bold text-bullion mb-2">STEP 04 // CLOUD DEPLOYMENT</div>
+        <h3 class="text-xl font-bold text-white mb-3">Email Username &amp; Deploy in the Cloud</h3>
+        <p class="text-base text-slate-200 leading-relaxed">
+          Email your new <strong>AlgoBars / TradeXN username</strong> to <a href="mailto:hello@winnerscircle.gold" class="text-bullion underline font-semibold">hello@winnerscircle.gold</a>. Once we verify your affiliate registration, we unlock <strong>NexusZone Breakout</strong> on your portal—enter your Max Drawdown ($400 per $2,000) and click Deploy.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-8 bg-elevated border border-bullion/40 rounded-2xl p-6 sm:p-7 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+      <p class="text-base sm:text-lg text-slate-100 leading-relaxed">
+        <strong>NexusZone Breakout</strong> is provided completely free of cost because it is sponsored by <strong>TradeXN Brokers</strong> and <strong>Algobars trading platform</strong>. To ensure uninterrupted strategy operation on your account, your trading account must remain linked under our official Winners Circle affiliate link.
+      </p>
+      <a href="https://algobars.com/i/winners-circle" target="_blank" rel="noopener noreferrer"
+         class="shrink-0 bg-bullion hover:bg-bullionLight text-obsidian font-bold text-base px-6 py-3.5 rounded-xl transition">
+        Open Account Now &rarr;
+      </a>
+    </div>
+  </section>
+
+  <!-- Strategy Architecture & Discipline Rules -->
+  <section id="architecture" class="max-w-7xl mx-auto px-6 py-16 border-t border-hairline">
+    <div class="grid lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-7 space-y-5">
+        <span class="font-mono text-sm uppercase tracking-widest text-bullion">Execution Architecture</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white leading-tight">
+          Trend-Filtered Gold Breakouts Without Grid or Martingale
+        </h2>
+        <p class="text-base sm:text-lg text-slate-200 leading-relaxed">
+          <strong>NexusZone Breakout</strong> is a rules-based automated strategy engineered exclusively for <strong>Gold (XAU/USD)</strong> on the 15-minute execution timeframe. Rather than over-trading sideways noise, it waits for price structure to break decisively through validated supply or demand zones <em>only</em> when intermediate and higher-timeframe trends align.
+        </p>
+        <p class="text-base text-slate-300 leading-relaxed">
+          The strategy never uses grid averaging, martingale lot doubling, or recovery sizing. Every trade opens with volatility-calibrated stop-loss and take-profit levels, automatically shifts its stop-loss to breakeven once momentum confirms, and exits early if the higher-timeframe trend flips against the position.
+        </p>
+
+        <div class="grid sm:grid-cols-3 gap-4 pt-3">
+          <div class="bg-surface border border-hairline p-5 rounded-xl">
+            <div class="font-mono text-xs text-bullion uppercase mb-1">Cloud Native</div>
+            <p class="text-base text-slate-200">No MT4/MT5 software, no VPS fees, and no PC uptime required.</p>
+          </div>
+          <div class="bg-surface border border-hairline p-5 rounded-xl">
+            <div class="font-mono text-xs text-bullion uppercase mb-1">XAU/USD Only</div>
+            <p class="text-base text-slate-200">Calibrated strictly for Gold; not tested or intended for other pairs.</p>
+          </div>
+          <div class="bg-surface border border-hairline p-5 rounded-xl">
+            <div class="font-mono text-xs text-bullion uppercase mb-1">Selective Pace</div>
+            <p class="text-base text-slate-200">Averages ~13–15 trades/month with patient, low-frequency entries.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 bg-surface border border-hairline p-7 rounded-2xl space-y-5">
+        <h3 class="font-display text-xl font-bold text-white border-b border-hairline pb-3">Mandatory Operating Rules</h3>
+        <ul class="space-y-4 text-base text-slate-200">
+          <li class="flex gap-3">
+            <span class="font-mono font-bold text-bullion">01</span>
+            <span><strong>Do Not Close Winners Early:</strong> Let profitable trades reach their programmed take-profit targets. Cutting profits early damages long-term expectancy even if it feels safe on a single trade.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="font-mono font-bold text-bullion">02</span>
+            <span><strong>Hands-Off Execution Recommended:</strong> While experienced traders may intervene manually when they have strong confluence, most traders perform best by letting the strategy manage entries, breakeven locks, and stops automatically.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="font-mono font-bold text-bullion">03</span>
+            <span><strong>Session Open &amp; Friday Close Precaution:</strong> Runs Monday through Friday while the Gold market is open. Before Friday market close (or major session rollovers), you may optionally close open positions manually to avoid weekend gap or open/close spikes.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full 1-Year Backtest Audit -->
+  <section id="performance" class="max-w-7xl mx-auto px-6 py-16 border-t border-hairline">
+    <div class="max-w-3xl mb-12">
+      <span class="font-mono text-sm uppercase tracking-widest text-bullion">AlgoBars Portal Audit // Dec 2025 – Dec 2026</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2 mb-3">1-Year Historical Backtest Results</h2>
+      <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+        Evaluated on the AlgoBars portal on <strong>XAU/USD (15m)</strong> starting with <strong>$2,000 USD</strong> at <strong>0.01 lot</strong>, with realistic broker bid/ask spread embedded in every trade.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-8 font-mono tabular-nums">
+      <div class="bg-surface border border-hairline p-5 rounded-2xl">
+        <div class="text-xs text-slate-400">NET PROFIT</div>
+        <div class="text-2xl font-bold text-emerald-400 mt-1">+$2,128.24</div>
+        <div class="text-xs text-slate-400 mt-1">+106.4% return</div>
+      </div>
+      <div class="bg-surface border border-hairline p-5 rounded-2xl">
+        <div class="text-xs text-slate-400">PROFIT FACTOR</div>
+        <div class="text-2xl font-bold text-bullion mt-1">2.27</div>
+        <div class="text-xs text-slate-400 mt-1">Gross win / loss</div>
+      </div>
+      <div class="bg-surface border border-hairline p-5 rounded-2xl">
+        <div class="text-xs text-slate-400">WIN RATE</div>
+        <div class="text-2xl font-bold text-white mt-1">72%</div>
+        <div class="text-xs text-slate-400 mt-1">125 won / 49 lost</div>
+      </div>
+      <div class="bg-surface border border-hairline p-5 rounded-2xl">
+        <div class="text-xs text-slate-400">MAX DRAWDOWN</div>
+        <div class="text-2xl font-bold text-rose-400 mt-1">-$371.28</div>
+        <div class="text-xs text-slate-400 mt-1">10% (under $400 cap)</div>
+      </div>
+      <div class="bg-surface border border-hairline p-5 rounded-2xl">
+        <div class="text-xs text-slate-400">SHARPE / SORTINO</div>
+        <div class="text-2xl font-bold text-bullionLight mt-1">4.26 / 6.51</div>
+        <div class="text-xs text-slate-400 mt-1">SQN Score: 3.06</div>
+      </div>
+      <div class="bg-surface border border-hairline p-5 rounded-2xl">
+        <div class="text-xs text-slate-400">RECOVERY FACTOR</div>
+        <div class="text-2xl font-bold text-emerald-400 mt-1">5.73</div>
+        <div class="text-xs text-slate-400 mt-1">174 total trades</div>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-6">
+      <div class="bg-surface border border-hairline p-7 rounded-2xl">
+        <h3 class="text-xl font-bold text-white mb-5">Trade Distribution &amp; Extremes</h3>
+        <div class="grid sm:grid-cols-2 gap-y-3.5 gap-x-6 text-base font-mono tabular-nums">
+          <div class="flex justify-between border-b border-slate-800 pb-2">
+            <span class="text-slate-400 font-sans">Expectancy</span>
+            <span class="text-emerald-400 font-semibold">+$12.23 (0.35R)</span>
+          </div>
+          <div class="flex justify-between border-b border-slate-800 pb-2">
+            <span class="text-slate-400 font-sans">Long / Short Split</span>
+            <span class="text-white">72 L / 102 S</span>
+          </div>
+          <div class="flex justify-between border-b border-slate-800 pb-2">
+            <span class="text-slate-400 font-sans">Best Month</span>
+            <span class="text-emerald-400 font-semibold">+$803.77 (Jan 26)</span>
+          </div>
+          <div class="flex justify-between border-b border-slate-800 pb-2">
+            <span class="text-slate-400 font-sans">Worst Month</span>
+            <span class="text-rose-400 font-semibold">-$66.88 (Jul 26)</span>
+          </div>
+          <div class="flex justify-between border-b border-slate-800 pb-2">
+            <span class="text-slate-400 font-sans">Largest Win</span>
+            <span class="text-emerald-400 font-semibold">+$333.42</span>
+          </div>
+          <div class="flex justify-between border-b border-slate-800 pb-2">
+            <span class="text-slate-400 font-sans">Largest Loss</span>
+            <span class="text-rose-400 font-semibold">-$103.24</span>
+          </div>
+          <div class="flex justify-between border-b border-slate-800 pb-2">
+            <span class="text-slate-400 font-sans">Longest Win Streak</span>
+            <span class="text-white">12 trades</span>
+          </div>
+          <div class="flex justify-between border-b border-slate-800 pb-2">
+            <span class="text-slate-400 font-sans">Longest Loss Streak</span>
+            <span class="text-white">5 trades</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400 font-sans">Time in Market</span>
+            <span class="text-white">26% (33.5 bars)</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400 font-sans">Max Concurrent</span>
+            <span class="text-white">1 position</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-surface border border-hairline p-7 rounded-2xl">
+        <div class="flex justify-between items-center mb-5">
+          <h3 class="text-xl font-bold text-white">Monthly P&amp;L Ledger</h3>
+          <span class="font-mono text-sm text-bullion">9 / 13 PERIODS POSITIVE</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm font-mono tabular-nums">
+          <div class="bg-obsidian border border-slate-800 p-3 rounded-lg flex justify-between"><span class="text-slate-400">DEC 25</span><span class="text-emerald-400 font-bold">+$12.07</span></div>
+          <div class="bg-obsidian border border-slate-800 p-3 rounded-lg flex justify-between"><span class="text-slate-400">JAN 26</span><span class="text-emerald-400 font-bold">+$803.77</span></div>
+          <div class="bg-obsidian border border-slate-800 p-3 rounded-lg flex justify-between"><span class="text-slate-400">FEB 26</span><span class="text-rose-400 font-bold">-$22.06</span></div>
+          <div class="bg-obsidian border border-slate-800 p-3 rounded-lg flex justify-between"><span class="text-slate-400">MAR 26</span><span class="text-emerald-400 font-bold">+$653.69</span></div>
+          <div class="bg-obsidian border border-slate-800 p-3 rounded-lg flex justify-between"><span class="text-slate-400">APR 26</span><span class="text-rose-400 font-bold">-$0.59</span></div>
+          <div class="bg-obsidian border border-slate-800 p-3 rounded-lg flex justify-between"><span class="text-slate-400">MAY 26</span><span class="text-emerald-400 font-bold">+$24.24</span></div>
+          <div class="bg-obsidian border border-slate-800 p-3 rounded-lg flex justify-between"><span class="text-slate-400">JUN 26</span><span class="text-emerald-400 font-bold">+$300.89</span></div>
+          <div class="bg-obsidian border border-slate-800 p-3 rounded-lg flex justify-between"><span class="text-slate-400">JUL 26</span><span class="text-rose-400 font-bold">-$66.88</span></div>
+          <div class="bg-obsidian border border-slate-800 p-3 rounded-lg flex justify-between"><span class="text-slate-400">AUG 26</span><span class="text-emerald-400 font-bold">+$255.45</span></div>
+          <div class="bg-obsidian border border-slate-800 p-3 rounded-lg flex justify-between"><span class="text-slate-400">SEP 26</span><span class="text-emerald-400 font-bold">+$2.69</span></div>
+          <div class="bg-obsidian border border-slate-800 p-3 rounded-lg flex justify-between"><span class="text-slate-400">OCT 26</span><span class="text-rose-400 font-bold">-$46.90</span></div>
+          <div class="bg-obsidian border border-slate-800 p-3 rounded-lg flex justify-between"><span class="text-slate-400">NOV 26</span><span class="text-emerald-400 font-bold">+$184.81</span></div>
+          <div class="bg-obsidian border border-slate-800 p-3 rounded-lg flex justify-between sm:col-span-3"><span class="text-slate-400">DEC 26 (3 trades to date)</span><span class="text-emerald-400 font-bold">+$27.06</span></div>
+        </div>
+        <p class="text-sm text-slate-400 mt-4">
+          *Historical simulation on AlgoBars (Dec 2025 – Dec 2026) with spread included. Past performance does not guarantee future results.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Capital Scaling & Risk Calculation Section -->
+  <section id="scaling" class="max-w-7xl mx-auto px-6 py-16 border-t border-hairline">
+    <div class="max-w-3xl mb-12">
+      <span class="font-mono text-sm uppercase tracking-widest text-bullion">Locked Position Sizing &amp; Drawdown Limits</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2 mb-3">Capital Scaling Schedule (0.01 to 1.00 Lot)</h2>
+      <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+        Lot size and risk percentage are locked inside the strategy and cannot be altered manually. Scale position size strictly by adjusting your account capital in multiples of <strong>$2,000 USD</strong>.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6 mb-8">
+      <div class="bg-surface border border-hairline p-6 rounded-2xl">
+        <div class="font-mono text-sm font-bold text-bullion mb-2">01 // AUTO-LOCKED LOT SIZE</div>
+        <p class="text-base text-slate-200 leading-relaxed">
+          Starts at <strong>$2,000 USD = 0.01 lot</strong> and scales by 0.01 lot per full $2,000 ($4,000 = 0.02 lot, $6,000 = 0.03 lot, up to $200,000 = 1.00 lot). Continues trading 0.01 lot down to $1,500 to absorb normal losing streaks, and pauses below $1,500.
+        </p>
+      </div>
+      <div class="bg-surface border border-hairline p-6 rounded-2xl">
+        <div class="font-mono text-sm font-bold text-bullion mb-2">02 // BUILT-IN DAILY STOP (2%)</div>
+        <p class="text-base text-slate-200 leading-relaxed">
+          Programmed with a <strong>2% daily loss limit</strong> ($40 per $2,000). If daily equity falls by 2%, open trades close and trading resumes the next day. <em>Note: Market slippage or rapid volatility spikes can occasionally cause actual loss to exceed 2%.</em>
+        </p>
+      </div>
+      <div class="bg-surface border border-hairline p-6 rounded-2xl">
+        <div class="font-mono text-sm font-bold text-bullion mb-2">03 // USER-ENTERED MAX DD (20%)</div>
+        <p class="text-base text-slate-200 leading-relaxed">
+          In the AlgoBars Deploy window, you must manually enter the <strong>Max Drawdown ($)</strong> limit equal to <strong>20% ($400 per $2,000)</strong>—e.g., $400 for $2,000 or $800 for $4,000. Maintain this exact ratio for expected performance.
+        </p>
+      </div>
+    </div>
+
+    <!-- Interactive Calculator -->
+    <div class="bg-surface border border-bullion/40 rounded-2xl p-7 mb-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <h3 class="text-xl font-bold text-white">Interactive Account Scaling Calculator</h3>
+          <p class="text-base text-slate-300 mt-1">Enter your planned balance (minimum $2,000 USD) to calculate your exact deployment parameters.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <label for="calc-balance" class="text-base font-semibold text-slate-200">Account Size (USD):</label>
+          <input id="calc-balance" type="number" min="2000" step="2000" value="2000"
+                 class="w-44 bg-obsidian border border-slate-700 rounded-xl px-4 py-3 text-lg font-mono text-bullionLight font-bold focus:outline-none focus:border-bullion" />
+        </div>
+      </div>
+
+      <div id="calc-warning" class="hidden mt-4 text-base text-rose-400 font-semibold">
+        Minimum required starting balance is $2,000 USD. The strategy will not deploy below $2,000.
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-4 mt-6 pt-6 border-t border-hairline font-mono tabular-nums">
+        <div class="bg-obsidian p-5 rounded-xl border border-slate-800">
+          <div class="text-xs text-slate-400 font-sans">Auto-Locked Lot Size</div>
+          <div id="calc-lot" class="text-2xl font-bold text-bullion mt-1">0.01 lot</div>
+          <div class="text-xs text-slate-400 font-sans mt-1">Set automatically by strategy</div>
+        </div>
+        <div class="bg-obsidian p-5 rounded-xl border border-slate-800">
+          <div class="text-xs text-slate-400 font-sans">Built-In Daily Loss Limit (2%)</div>
+          <div id="calc-daily" class="text-2xl font-bold text-white mt-1">$40.00 / day</div>
+          <div class="text-xs text-slate-400 font-sans mt-1">Pauses until next day if hit</div>
+        </div>
+        <div class="bg-obsidian p-5 rounded-xl border border-slate-800">
+          <div class="text-xs text-slate-400 font-sans">Enter in Max Drawdown Field (20%)</div>
+          <div id="calc-maxdd" class="text-2xl font-bold text-emerald-400 mt-1">$400.00</div>
+          <div class="text-xs text-slate-400 font-sans mt-1">User-entered value on Deploy</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Complete 0.01 to 1.00 Lot Table (Pre-rendered so it is always visible even without JS) -->
+    <div class="bg-surface border border-hairline rounded-2xl overflow-hidden">
+      <div class="p-6 border-b border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h3 class="text-lg font-bold text-white">Complete Scaling Schedule: 0.01 Lot ($2,000) to 1.00 Lot ($200,000)</h3>
+          <p class="text-sm text-slate-300">All 100 balance tiers in $2,000 USD increments. Scroll table to inspect every tier up to 1.00 lot.</p>
+        </div>
+        <span class="font-mono text-sm font-semibold text-bullion bg-bullion/10 px-3.5 py-1.5 rounded-full">
+          $2,000 : 0.01 LOT : $40 DAILY : $400 MAX DD
+        </span>
+      </div>
+      <div class="max-h-96 overflow-y-auto">
+        <table class="w-full text-left border-collapse text-base font-mono tabular-nums">
+          <thead class="sticky top-0 bg-elevated text-slate-100 text-sm font-sans uppercase">
+            <tr>
+              <th class="p-4">Lot Size (Auto)</th>
+              <th class="p-4">Account Size (USD)</th>
+              <th class="p-4">Daily Loss Limit (2%)</th>
+              <th class="p-4">User Max Drawdown (20%)</th>
+            </tr>
+          </thead>
+          <tbody id="scaling-table-body" class="divide-y divide-slate-800/80 text-slate-200">
+            <tr><td class="p-4 font-bold text-bullion">0.01 lot</td><td class="p-4 font-semibold text-white">$2,000 USD</td><td class="p-4">$40 (2%)</td><td class="p-4 font-semibold text-emerald-400">$400 (20%)</td></tr>
+            <tr><td class="p-4 font-bold text-bullion">0.02 lot</td><td class="p-4 font-semibold text-white">$4,000 USD</td><td class="p-4">$80 (2%)</td><td class="p-4 font-semibold text-emerald-400">$800 (20%)</td></tr>
+            <tr><td class="p-4 font-bold text-bullion">0.03 lot</td><td class="p-4 font-semibold text-white">$6,000 USD</td><td class="p-4">$120 (2%)</td><td class="p-4 font-semibold text-emerald-400">$1,200 (20%)</td></tr>
+            <tr><td class="p-4 font-bold text-bullion">0.04 lot</td><td class="p-4 font-semibold text-white">$8,000 USD</td><td class="p-4">$160 (2%)</td><td class="p-4 font-semibold text-emerald-400">$1,600 (20%)</td></tr>
+            <tr><td class="p-4 font-bold text-bullion">0.05 lot</td><td class="p-4 font-semibold text-white">$10,000 USD</td><td class="p-4">$200 (2%)</td><td class="p-4 font-semibold text-emerald-400">$2,000 (20%)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Expert Blog Section (3 Comprehensive Articles) -->
+  <section id="journal" class="max-w-7xl mx-auto px-6 py-16 border-t border-hairline">
+    <div class="max-w-3xl mb-12">
+      <span class="font-mono text-sm uppercase tracking-widest text-bullion">Desk Research &amp; Trader Education</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2 mb-3">Winners Circle Trading Blog</h2>
+      <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+        In-depth guides on commodity risk management, automated trading strategies, and trading psychology. Click any article below to read the complete guide.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <article class="bg-surface border border-hairline rounded-2xl p-7 flex flex-col justify-between hover:border-bullion/50 transition">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-wider text-bullion">01 // COMMODITY RISK DESK</span>
+          <h3 class="text-xl font-bold text-white mt-2 mb-3 leading-snug">
+            Risk Management in Commodity &amp; Gold Trading: Survival Before Profit
+          </h3>
+          <p class="text-base text-slate-300 leading-relaxed mb-6">
+            Why position sizing math, ATR-based stop-loss placement, daily circuit breakers, and drawdown recovery asymmetry separate disciplined commodity desks from blown accounts.
+          </p>
+        </div>
+        <button type="button" data-blog="0"
+                class="open-blog-btn w-full bg-elevated hover:bg-bullion hover:text-obsidian text-bullionLight font-bold py-3.5 px-4 rounded-xl border border-hairline text-base transition">
+          Read Full Article &rarr;
+        </button>
+      </article>
+
+      <article class="bg-surface border border-hairline rounded-2xl p-7 flex flex-col justify-between hover:border-bullion/50 transition">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-wider text-bullion">02 // ALGORITHMIC SYSTEMS</span>
+          <h3 class="text-xl font-bold text-white mt-2 mb-3 leading-snug">
+            What Is Automated Trading? How Algorithmic Strategies Work in Modern Markets
+          </h3>
+          <p class="text-base text-slate-300 leading-relaxed mb-6">
+            Inside multi-timeframe regime filtering, spread-adjusted backtesting, avoiding curve-fitting traps, and why cloud-native execution outperforms legacy desktop terminals.
+          </p>
+        </div>
+        <button type="button" data-blog="1"
+                class="open-blog-btn w-full bg-elevated hover:bg-bullion hover:text-obsidian text-bullionLight font-bold py-3.5 px-4 rounded-xl border border-hairline text-base transition">
+          Read Full Article &rarr;
+        </button>
+      </article>
+
+      <article class="bg-surface border border-hairline rounded-2xl p-7 flex flex-col justify-between hover:border-bullion/50 transition">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-wider text-bullion">03 // BEHAVIORAL EDGE</span>
+          <h3 class="text-xl font-bold text-white mt-2 mb-3 leading-snug">
+            Trading Psychology: Conquering Fear, Greed &amp; Emotional Interference
+          </h3>
+          <p class="text-base text-slate-300 leading-relaxed mb-6">
+            How loss aversion, FOMO, and cutting winning trades early erode mathematical expectancy—and practical habits for thinking in 100-trade probabilities.
+          </p>
+        </div>
+        <button type="button" data-blog="2"
+                class="open-blog-btn w-full bg-elevated hover:bg-bullion hover:text-obsidian text-bullionLight font-bold py-3.5 px-4 rounded-xl border border-hairline text-base transition">
+          Read Full Article &rarr;
+        </button>
+      </article>
+    </div>
+  </section>
+
+  <!-- Blog Reader Modal -->
+  <div id="blog-modal" class="hidden fixed inset-0 z-50 bg-obsidian/90 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-surface border border-bullion/40 rounded-2xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl">
+      <div class="p-6 border-b border-hairline flex justify-between items-start gap-4">
+        <div>
+          <span id="modal-tag" class="font-mono text-xs uppercase tracking-wider text-bullion"></span>
+          <h3 id="modal-title" class="font-display text-2xl font-bold text-white mt-1"></h3>
+        </div>
+        <button id="modal-close-x" class="text-slate-400 hover:text-white text-3xl leading-none px-2">&times;</button>
+      </div>
+      <div id="modal-body" class="p-6 sm:p-8 overflow-y-auto space-y-5 text-base sm:text-lg text-slate-200 leading-relaxed"></div>
+      <div class="p-4 border-t border-hairline flex justify-between items-center bg-obsidian/70 rounded-b-2xl">
+        <span class="text-sm text-slate-400">Educational content only — not financial advice.</span>
+        <button id="modal-close-btn" class="bg-bullion hover:bg-bullionLight text-obsidian font-bold px-5 py-2.5 rounded-xl text-base transition">
+          Close Article
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Support & Responsibility Scope -->
+  <section class="max-w-7xl mx-auto px-6 py-16 border-t border-hairline">
+    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-8">Support &amp; Responsibility Scope</h2>
+    <div class="overflow-x-auto bg-surface border border-hairline rounded-2xl">
+      <table class="w-full text-left border-collapse text-base">
+        <thead>
+          <tr class="border-b border-hairline bg-elevated text-slate-100">
+            <th class="p-5">Topic / Area</th>
+            <th class="p-5">Handled By</th>
+            <th class="p-5">Where to Get Help</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800/80 text-slate-200">
+          <tr>
+            <td class="p-5 font-semibold text-white">Account Opening, KYC, Deposits &amp; Withdrawals</td>
+            <td class="p-5 text-bullion font-semibold">TradeXN / AlgoBars</td>
+            <td class="p-5"><a href="https://algobars.com/i/winners-circle" target="_blank" rel="noopener noreferrer" class="underline hover:text-bullion">AlgoBars / TradeXN Portal</a> &amp; broker support</td>
+          </tr>
+          <tr>
+            <td class="p-5 font-semibold text-white">Spreads, Leverage, Execution &amp; Broker Account Issues</td>
+            <td class="p-5 text-bullion font-semibold">TradeXN Brokers</td>
+            <td class="p-5">TradeXN official support desk</td>
+          </tr>
+          <tr>
+            <td class="p-5 font-semibold text-white">NexusZone Breakout Unlocking &amp; Strategy Settings</td>
+            <td class="p-5 text-emerald-400 font-semibold">Winners Circle</td>
+            <td class="p-5"><a href="mailto:hello@winnerscircle.gold" class="underline hover:text-emerald-400">hello@winnerscircle.gold</a></td>
+          </tr>
+          <tr>
+            <td class="p-5 font-semibold text-white">Personal Financial, Investment, or Trade Advice</td>
+            <td class="p-5 text-slate-400 font-semibold">Not Provided</td>
+            <td class="p-5">Self-directed trading only — review our <a href="https://algobars.tradexn.com/ai/explore/adm33c156b387/risk-management-essentials-trade-with-a-plan" target="_blank" rel="noopener noreferrer" class="text-bullion underline">Risk Management Guide</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Frequently Asked Questions -->
+  <section id="faq" class="max-w-4xl mx-auto px-6 py-16 border-t border-hairline">
+    <div class="mb-10">
+      <span class="font-mono text-sm uppercase tracking-widest text-bullion">Protocol Documentation</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2 mb-2">Frequently Asked Questions</h2>
+      <p class="text-slate-300 text-base">Clear answers on registration, referral code KEEPITSIMPLE, scaling rules, and cloud operation.</p>
+    </div>
+
+    <div class="space-y-4">
+      <details class="group bg-surface border border-hairline rounded-2xl p-6" open>
+        <summary class="flex justify-between items-center text-lg font-bold text-white cursor-pointer list-none">
+          <span>What happens after I click Sign Up on the Winners Circle portal?</span>
+          <span class="text-bullion group-open:rotate-45 transition-transform text-2xl">+</span>
+        </summary>
+        <p class="text-base text-slate-200 mt-4 leading-relaxed">
+          After clicking <strong>Sign up &rarr;</strong> and entering your email address, you will receive a verification email. Clicking the link inside confirms your email with a green check mark stating: <em>&ldquo;Winner Circle. Go back to Winner Circle. It has moved on to your details. You can close this page.&rdquo;</em> Close that verification tab, return to your original signup tab, fill in your details for TradeXN, and enter the referral code <strong>KEEPITSIMPLE</strong> before clicking <strong>Create account</strong>.
+        </p>
+      </details>
+
+      <details class="group bg-surface border border-hairline rounded-2xl p-6">
+        <summary class="flex justify-between items-center text-lg font-bold text-white cursor-pointer list-none">
+          <span>Do I need to install MT4/MT5, rent a VPS, or leave my computer on?</span>
+          <span class="text-bullion group-open:rotate-45 transition-transform text-2xl">+</span>
+        </summary>
+        <p class="text-base text-slate-200 mt-4 leading-relaxed">
+          No. NexusZone Breakout runs 100% in the cloud inside the AlgoBars / TradeXN web portal. You do not need MT4, MT5, a VPS server, or a running computer once your strategy is deployed.
+        </p>
+      </details>
+
+      <details class="group bg-surface border border-hairline rounded-2xl p-6">
+        <summary class="flex justify-between items-center text-lg font-bold text-white cursor-pointer list-none">
+          <span>Why is the minimum starting balance $2,000 USD?</span>
+          <span class="text-bullion group-open:rotate-45 transition-transform text-2xl">+</span>
+        </summary>
+        <p class="text-base text-slate-200 mt-4 leading-relaxed">
+          The minimum trade size on Gold (XAU/USD) is <strong>0.01 lot</strong>. Because NexusZone Breakout is built on a conservative, low-risk model, 0.01 lot requires a starting balance of $2,000 USD. If your starting balance is below $2,000, the strategy will not deploy. Once live, it continues operating at 0.01 lot down to $1,500 so normal losing streaks do not switch it off, and pauses below $1,500.
+        </p>
+      </details>
+
+      <details class="group bg-surface border border-hairline rounded-2xl p-6">
+        <summary class="flex justify-between items-center text-lg font-bold text-white cursor-pointer list-none">
+          <span>How do the 2% daily loss limit and $400 max drawdown settings work?</span>
+          <span class="text-bullion group-open:rotate-45 transition-transform text-2xl">+</span>
+        </summary>
+        <p class="text-base text-slate-200 mt-4 leading-relaxed">
+          <strong>Daily Loss Limit (2%):</strong> Built into the strategy ($40 on a $2,000 account). If daily equity falls by 2%, open trades close and trading pauses until the next day. Note that broker slippage or rapid volatility spikes can occasionally cause actual loss to exceed 2%.<br/><br/>
+          <strong>Max Drawdown (20%):</strong> Entered manually by you when deploying the strategy on AlgoBars. Enter <strong>$400 for a $2,000 account</strong>, $800 for $4,000, and so on in strict multiples of $400 per $2,000.
+        </p>
+      </details>
+
+      <details class="group bg-surface border border-hairline rounded-2xl p-6">
+        <summary class="flex justify-between items-center text-lg font-bold text-white cursor-pointer list-none">
+          <span>Can I change the lot size or close profitable trades early?</span>
+          <span class="text-bullion group-open:rotate-45 transition-transform text-2xl">+</span>
+        </summary>
+        <p class="text-base text-slate-200 mt-4 leading-relaxed">
+          Lot size is locked automatically to your account balance (0.01 lot per $2,000). We strongly recommend <strong>not</strong> closing trades early when they are in profit—the strategy captures its strongest gains when trades are allowed to reach their full take-profit target. Only consider manual intervention if you have strong market confluence or before Friday market close to avoid weekend open/close spikes.
+        </p>
+      </details>
+
+      <details class="group bg-surface border border-hairline rounded-2xl p-6">
+        <summary class="flex justify-between items-center text-lg font-bold text-white cursor-pointer list-none">
+          <span>Why is the strategy free, and what keeps my access active?</span>
+          <span class="text-bullion group-open:rotate-45 transition-transform text-2xl">+</span>
+        </summary>
+        <p class="text-base text-slate-200 mt-4 leading-relaxed">
+          NexusZone Breakout is provided completely free of cost because it is sponsored by TradeXN Brokers and Algobars trading platform. To ensure uninterrupted strategy operation on your account, your trading account must remain linked under our official Winners Circle affiliate link (referral code <strong>KEEPITSIMPLE</strong>).
+        </p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Risk Management & Legal Footer -->
+  <footer class="border-t border-hairline bg-surface mt-10">
+    <div class="max-w-7xl mx-auto px-6 py-14 space-y-6 text-base text-slate-300 leading-relaxed">
+      <div class="bg-obsidian border border-bullion/40 p-6 rounded-2xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
+        <div>
+          <h4 class="text-bullion font-bold uppercase tracking-wider mb-1">Trade at Your Own Risk &bull; Master Risk Management First</h4>
+          <p class="text-slate-200">
+            Every person trades strictly at their own risk. Winners Circle is not responsible for any profit or loss. Trading leveraged Gold (XAU/USD) CFDs involves significant risk and can wipe out your entire account. Before deploying, review AlgoBars&rsquo; Risk Management guide:
+          </p>
+        </div>
+        <a href="https://algobars.tradexn.com/ai/explore/adm33c156b387/risk-management-essentials-trade-with-a-plan" target="_blank" rel="noopener noreferrer"
+           class="shrink-0 bg-elevated hover:bg-bullion hover:text-obsidian text-bullionLight font-bold px-5 py-3 rounded-xl border border-hairline transition">
+          Risk Management Essentials &rarr;
+        </a>
+      </div>
+
+      <div>
+        <h4 class="text-white font-bold uppercase tracking-wider mb-1.5">High-Risk Trading &amp; Non-Advisory Disclaimer</h4>
+        <p>
+          Trading foreign exchange (Forex), gold (XAU/USD), and Contracts for Difference (CFDs) on margin carries a high level of risk and may not be suitable for all investors. Leverage can work both for and against you, and you could sustain a loss of some or all of your invested capital—including total account loss. Never trade with money you cannot afford to lose. Winners Circle and its operators are not registered financial advisors, broker-dealers, or portfolio managers. All strategies, settings, backtest reports, blog articles, and documentation provided through Winners Circle and AlgoBars are strictly for educational and informational purposes and do not constitute financial, investment, tax, or trading advice.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="text-white font-bold uppercase tracking-wider mb-1.5">Backtest &amp; Execution Notice</h4>
+        <p>
+          NexusZone Breakout is an automated software strategy executing pre-programmed technical rules. Past performance—including the Dec 2025 – Dec 2026 AlgoBars backtest—is not indicative of future results. Live market conditions, broker spreads, slippage, and liquidity gaps can materially affect execution, including daily loss limits. Winners Circle makes no guarantees regarding future profitability, win rates, or drawdown limits.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="text-white font-bold uppercase tracking-wider mb-1.5">Sponsored Affiliate / Introducing Broker Disclosure</h4>
+        <p>
+          NexusZone Breakout is provided completely free of cost because it is sponsored by TradeXN Brokers and Algobars trading platform. To ensure uninterrupted strategy operation on your account, your trading account must remain linked under our official Winners Circle affiliate link. Winners Circle receives partner compensation from the broker at no additional markup to your spreads or commissions. Applicants are responsible for meeting TradeXN&rsquo;s regional eligibility requirements.
+        </p>
+      </div>
+
+      <div class="pt-5 border-t border-hairline flex flex-col sm:flex-row justify-between gap-2 text-slate-400">
+        <span>&copy; 2026 Winners Circle. All rights reserved.</span>
+        <span>Strategy support: <a href="mailto:hello@winnerscircle.gold" class="underline hover:text-white">hello@winnerscircle.gold</a> | Brokerage &amp; execution provided by TradeXN Brokers &amp; AlgoBars.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Q&A Assistant Widget -->
+  <div id="nexus-chat-widget" class="fixed bottom-5 right-5 z-50">
+    <div id="chat-window" class="hidden w-80 sm:w-[27rem] bg-surface border border-bullion/40 rounded-2xl shadow-2xl overflow-hidden mb-3 flex flex-col max-h-[34rem]">
+      <div class="bg-elevated px-5 py-3.5 flex justify-between items-center border-b border-hairline">
+        <div>
+          <div class="text-base font-bold text-bullion">NexusZone Assistant</div>
+          <div class="text-xs text-slate-300">Ask about setup, code KEEPITSIMPLE, scaling &amp; rules</div>
+        </div>
+        <button id="chat-close" type="button" class="text-slate-300 hover:text-white text-2xl leading-none px-2">&times;</button>
+      </div>
+
+      <div id="chat-messages" class="p-4 space-y-3 overflow-y-auto text-base leading-relaxed flex-1 bg-obsidian/80">
+        <div class="bg-elevated text-slate-100 p-3.5 rounded-xl rounded-tl-none border border-hairline">
+          Hi! Ask me anything about <strong>NexusZone Breakout</strong>—signup &amp; referral code <strong>KEEPITSIMPLE</strong>, minimum deposit ($2,000), lot scaling, 2% daily loss &amp; 20% max drawdown settings, or 1-year backtest results.
+        </div>
+      </div>
+
+      <div class="px-3 py-2.5 bg-surface border-t border-hairline flex flex-wrap gap-1.5">
+        <button type="button" class="quick-q text-xs font-semibold bg-elevated hover:bg-bullion hover:text-obsidian text-bullionLight px-3 py-1.5 rounded-full border border-hairline transition" data-q="How do I sign up and what is the referral code?">Signup &amp; Code</button>
+        <button type="button" class="quick-q text-xs font-semibold bg-elevated hover:bg-bullion hover:text-obsidian text-bullionLight px-3 py-1.5 rounded-full border border-hairline transition" data-q="What is the minimum deposit and lot scaling?">Lot &amp; Deposit</button>
+        <button type="button" class="quick-q text-xs font-semibold bg-elevated hover:bg-bullion hover:text-obsidian text-bullionLight px-3 py-1.5 rounded-full border border-hairline transition" data-q="What daily loss and max drawdown do I set?">Drawdown Limits</button>
+        <button type="button" class="quick-q text-xs font-semibold bg-elevated hover:bg-bullion hover:text-obsidian text-bullionLight px-3 py-1.5 rounded-full border border-hairline transition" data-q="What are the 1-year backtest results?">Backtest Audit</button>
+      </div>
+
+      <form id="chat-form" class="p-3 bg-surface border-t border-hairline flex gap-2">
+        <input id="chat-input" type="text" placeholder="Ask a question..." autocomplete="off"
+               class="flex-1 bg-obsidian border border-slate-700 rounded-xl px-3.5 py-2.5 text-base text-white focus:outline-none focus:border-bullion" />
+        <button type="submit" class="bg-bullion hover:bg-bullionLight text-obsidian font-bold px-4 py-2.5 rounded-xl text-base transition">
+          Send
+        </button>
+      </form>
+    </div>
+
+    <button id="chat-toggle" type="button"
+            class="ml-auto flex items-center gap-2.5 bg-bullion hover:bg-bullionLight text-obsidian font-bold px-5 py-3.5 rounded-full shadow-xl transition">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+        <path fill-rule="evenodd" d="M18 10c0 3.866-3.582 7-8 7a8.841 8.841 0 01-4.083-.98L2 17l1.338-3.123C2.493 12.767 2 11.434 2 10c0-3.866 3.582-7 8-7s8 3.134 8 7zM7 9H5v2h2V9zm8 0h-2v2h2V9zM9 9h2v2H9V9z" clip-rule="evenodd" />
+      </svg>
+      <span class="text-base">Ask Nexus AI</span>
+    </button>
+  </div>
+
+  <!-- Core Application Script (Runs independently of external Translate script) -->
+  <script>
+    (function () {
+      // 1. Populate all 100 tiers (0.01 lot to 1.00 lot)
+      const tbody = document.getElementById('scaling-table-body');
+      if (tbody) {
+        let rowsHtml = '';
+        for (let step = 1; step <= 100; step++) {
+          const lot = (step * 0.01).toFixed(2);
+          const balance = step * 2000;
+          const dailyLoss = step * 40;
+          const maxDD = step * 400;
+          rowsHtml += `
+            <tr class="hover:bg-elevated/60">
+              <td class="p-4 font-bold text-bullion">${lot} lot</td>
+              <td class="p-4 font-semibold text-white">$${balance.toLocaleString()} USD</td>
+              <td class="p-4 text-slate-200">$${dailyLoss.toLocaleString()} (2%)</td>
+              <td class="p-4 font-semibold text-emerald-400">$${maxDD.toLocaleString()} (20%)</td>
+            </tr>
+          `;
+        }
+        tbody.innerHTML = rowsHtml;
+      }
+
+      // 2. Interactive Calculator
+      const calcInput = document.getElementById('calc-balance');
+      const calcLot = document.getElementById('calc-lot');
+      const calcDaily = document.getElementById('calc-daily');
+      const calcMaxDD = document.getElementById('calc-maxdd');
+      const calcWarning = document.getElementById('calc-warning');
+
+      if (calcInput) {
+        calcInput.addEventListener('input', function () {
+          const val = parseFloat(calcInput.value) || 0;
+          if (val < 2000) {
+            calcWarning.classList.remove('hidden');
+            calcLot.textContent = '0.00 (Min $2,000)';
+            calcDaily.textContent = '$0.00';
+            calcMaxDD.textContent = '$0.00';
+            return;
+          }
+          calcWarning.classList.add('hidden');
+          const steps = Math.floor(val / 2000);
+          const lot = (steps * 0.01).toFixed(2);
+          const daily = val * 0.02;
+          const maxdd = steps * 400;
+          calcLot.textContent = lot + ' lot';
+          calcDaily.textContent = '$' + daily.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' / day';
+          calcMaxDD.textContent = '$' + maxdd.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        });
+      }
+
+      // 3. Blog Articles Modal
+      const blogArticles = [
+        {
+          tag: "01 // COMMODITY RISK DESK",
+          title: "Risk Management in Commodity & Gold Trading: Survival Before Profit",
+          body: `
+            <p>In professional commodity trading, profitability is never the starting point—<strong>capital preservation is</strong>. Gold (XAU/USD) is one of the most dynamic instruments in global finance, capable of moving $25 to $60+ per ounce in a single session around macroeconomic releases, central bank decisions, or geopolitical shifts. Without strict risk mathematics, even a high-probability breakout setup can inflict severe account damage.</p>
+            <h4 class="text-xl font-bold text-bullion pt-2">1. Position Sizing by Formula, Never by Impulse</h4>
+            <p>Institutional commodity desks determine trade volume mathematically before entering any order: divide the maximum dollar risk permitted on the trade by the structural distance to the stop-loss. Never increase lot size because a setup "looks guaranteed." Keeping risk fixed—such as 0.01 lot per $2,000 of account equity—ensures that a normal sequence of five consecutive losses leaves more than 90% of your capital intact to capture the next major trend.</p>
+            <h4 class="text-xl font-bold text-bullion pt-2">2. Volatility-Adjusted Stop-Losses &amp; Never Widening Stops</h4>
+            <p>Arbitrary fixed-pip stops fail in Gold because daily volatility expands and contracts across sessions. Quantitative frameworks anchor stops beyond true market invalidation using Average True Range (ATR) multiples. Just as critical: once a stop-loss is placed, it must never be widened to "give a losing trade more room." Moving a stop invalidates your position-sizing math and turns a controlled 1R loss into an account-threatening drawdown.</p>
+            <h4 class="text-xl font-bold text-bullion pt-2">3. Daily Circuit Breakers &amp; Maximum Drawdown Ceilings</h4>
+            <p>Every professional trading operation enforces two hard circuit breakers: a <strong>daily loss limit</strong> (such as 2% of starting daily balance) and an overarching <strong>maximum account drawdown ceiling</strong> (such as 20%). A daily circuit breaker halts trading during abnormal chop or slippage-heavy news spikes, preserving both equity and mental clarity for the following session.</p>
+            <h4 class="text-xl font-bold text-bullion pt-2">4. The Asymmetry of Drawdown Recovery</h4>
+            <p>A 10% drawdown requires an 11.1% gain to recover. A 20% drawdown requires a 25% gain. A 50% drawdown requires a 100% return just to break even. By capping risk per trade and respecting automated daily stops, traders keep drawdowns shallow enough that normal winning streaks steadily compound the account.</p>
+          `
+        },
+        {
+          tag: "02 // ALGORITHMIC SYSTEMS",
+          title: "What Is Automated Trading? How Algorithmic Strategies Work in Modern Markets",
+          body: `
+            <p>Algorithmic or automated trading uses pre-programmed computer rules to scan market data, validate multi-timeframe conditions, calculate exact position sizing, and execute entries and exits without manual button-clicking. Today, institutional desks and disciplined retail traders rely on rule-based automation to eliminate hesitation, latency, and emotional execution errors.</p>
+            <h4 class="text-xl font-bold text-bullion pt-2">1. Anatomy of an Automated Strategy</h4>
+            <p>A robust automated trading strategy separates decision-making into four distinct layers: <strong>Market Regime Filtering</strong> (confirming higher-timeframe trend direction), <strong>Entry Trigger Logic</strong> (identifying objective price-action breakouts through supply or demand zones), <strong>Dynamic Trade Management</strong> (moving stop-losses to breakeven once a trade reaches an initial profit milestone), and <strong>Portfolio Risk Guardrails</strong> (enforcing daily loss locks and locked lot-size formulas).</p>
+            <h4 class="text-xl font-bold text-bullion pt-2">2. Backtesting Realism: Why Spread &amp; Slippage Matter</h4>
+            <p>One of the biggest pitfalls in automated strategy development is <em>curve-fitting</em> (over-optimizing parameters to fit historical noise) or testing without realistic transaction costs. Authentic backtesting models actual bid/ask spreads on every entry and exit, evaluates signals strictly on closed bars to prevent look-ahead bias, and reports risk-adjusted metrics—such as Profit Factor, Sharpe Ratio, Sortino Ratio, and Recovery Factor—rather than raw net profit alone.</p>
+            <h4 class="text-xl font-bold text-bullion pt-2">3. Cloud Execution vs. Legacy Terminals</h4>
+            <p>Historically, retail traders had to install desktop terminals (MT4/MT5), rent third-party Virtual Private Servers (VPS), and worry about internet disconnects or operating system restarts closing trades late. Modern cloud-native platforms like <strong>AlgoBars</strong> execute strategy logic directly on server infrastructure linked to your broker, delivering uninterrupted 24/5 execution without local hardware maintenance.</p>
+          `
+        },
+        {
+          tag: "03 // BEHAVIORAL EDGE",
+          title: "Trading Psychology: Conquering Fear, Greed & Emotional Interference",
+          body: `
+            <p>Even with a mathematically proven edge, the single greatest threat to a trader&rsquo;s equity curve is human impulse. Behavioral finance research—popularized by trading psychologists such as Mark Douglas and Dr. Van Tharp—shows that the human brain is wired for short-term emotional safety, which directly conflicts with probabilistic market execution.</p>
+            <h4 class="text-xl font-bold text-bullion pt-2">1. Loss Aversion &amp; Cutting Winners Early</h4>
+            <p>Humans feel the pain of a loss roughly twice as intensely as the pleasure of an equal gain. When a trade moves into modest profit, fear of giving those gains back tempts traders to close early—well before the take-profit target is reached. Yet in breakout strategies, the minority of trades that run to full take-profit targets generate the bulk of net annual gains. Interfering early truncates your upside while leaving your full stop-loss intact.</p>
+            <h4 class="text-xl font-bold text-bullion pt-2">2. FOMO, Revenge Trading &amp; Sample-Size Thinking</h4>
+            <p>After a normal 3-to-5 trade losing streak, impatient traders often abandon a valid strategy, double their lot size to "win it back quickly," or manually override rules. Professional traders evaluate performance across a sample of <strong>100+ trades</strong>, understanding that individual trade outcomes are randomly distributed even when a strategy has a 70%+ win rate over a full year.</p>
+            <h4 class="text-xl font-bold text-bullion pt-2">3. How Automation Protects Psychological Capital</h4>
+            <p>Delegating execution to a rules-based strategy removes the exhausting micro-decisions of staring at 15-minute candles all day. Your job shifts from predicting every tick to enforcing discipline: maintaining proper capitalization ($2,000 per 0.01 lot), setting your 20% max drawdown guardrail, letting winning trades reach their targets, and stepping back before high-risk weekend market closures.</p>
+          `
+        }
+      ];
+
+      const modal = document.getElementById('blog-modal');
+      function openBlog(index) {
+        const art = blogArticles[index];
+        if (!art || !modal) return;
+        document.getElementById('modal-tag').textContent = art.tag;
+        document.getElementById('modal-title').textContent = art.title;
+        document.getElementById('modal-body').innerHTML = art.body;
+        modal.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+      }
+      function closeBlog() {
+        if (!modal) return;
+        modal.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+      }
+
+      document.querySelectorAll('.open-blog-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openBlog(parseInt(btn.getAttribute('data-blog'), 10));
+        });
+      });
+      document.getElementById('modal-close-x').addEventListener('click', closeBlog);
+      document.getElementById('modal-close-btn').addEventListener('click', closeBlog);
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeBlog();
+      });
+
+      // 4. Built-In Q&A Assistant
+      const chatToggle = document.getElementById('chat-toggle');
+      const chatWindow = document.getElementById('chat-window');
+      const chatClose = document.getElementById('chat-close');
+      const chatForm = document.getElementById('chat-form');
+      const chatInput = document.getElementById('chat-input');
+      const chatMessages = document.getElementById('chat-messages');
+
+      chatToggle.addEventListener('click', function () { chatWindow.classList.toggle('hidden'); });
+      chatClose.addEventListener('click', function () { chatWindow.classList.add('hidden'); });
+
+      const kb = [
+        {
+          keys: ['sign up', 'start', 'join', 'register', 'open', 'access', 'unlock', 'username', 'how', 'referral', 'code', 'keepitsimple', 'verify', 'email'],
+          answer: '1) Open <strong>algobars.com/i/winners-circle</strong> and click <strong>"Don\'t have an account? Sign up &rarr;"</strong>.<br/>2) Click the link in your verification email (a green check mark confirms it moved on to your details).<br/>3) Return to the signup tab, complete your details for TradeXN, and enter referral code <strong>KEEPITSIMPLE</strong>.<br/>4) Fund at least <strong>$2,000 USD</strong> and email your username to <strong>hello@winnerscircle.gold</strong>.'
+        },
+        {
+          keys: ['mt4', 'mt5', 'vps', 'cloud', 'computer', 'install', 'download'],
+          answer: 'No MT4/MT5, no VPS, and no running computer needed! NexusZone Breakout runs 100% in the cloud inside the AlgoBars / TradeXN web portal.'
+        },
+        {
+          keys: ['minimum', 'deposit', 'balance', 'lot', 'size', 'scale', 'scaling', '2000', '4000', '100'],
+          answer: 'Minimum starting balance is <strong>$2,000 USD</strong> (= <strong>0.01 lot</strong>). Lot size is locked automatically at 0.01 lot per full $2,000 ($4,000 = 0.02 lot, $6,000 = 0.03 lot, up to $200,000 = 1.00 lot). Below $2,000 it will not deploy; once active, it trades 0.01 lot down to $1,500 and pauses below $1,500.'
+        },
+        {
+          keys: ['drawdown', 'daily', 'loss', '400', '2%', '20%', 'limit', 'stop'],
+          answer: '<strong>Daily Loss Limit:</strong> Built-in at <strong>2%</strong> ($40 on $2,000). If daily equity drops 2%, trades close and resume the next day (subject to market slippage).<br/><strong>Max Drawdown:</strong> Enter <strong>$400 per $2,000 (20%)</strong> in the Max Drawdown ($) field when deploying ($800 for $4,000, etc.).'
+        },
+        {
+          keys: ['backtest', 'result', 'profit', 'win', 'performance', 'sharpe', 'month'],
+          answer: 'In the 1-year AlgoBars backtest (Dec 2025 – Dec 2026 on XAU/USD 15m, $2,000 account, 0.01 lot with spread included): <strong>+$2,128.24 net profit (+106.4%)</strong>, <strong>174 trades</strong>, <strong>72% win rate</strong>, <strong>2.27 profit factor</strong>, <strong>4.26 Sharpe</strong>, and <strong>-$371.28 (10%) max drawdown</strong>.'
+        },
+        {
+          keys: ['pair', 'gold', 'xau', 'hours', 'weekend', 'friday', 'close', 'manual', 'tp'],
+          answer: 'NexusZone Breakout trades <strong>XAU/USD (Gold)</strong> only, Monday to Friday. Do <strong>not</strong> close profitable trades early—let them reach take-profit for full expectancy. You may optionally close open trades manually before Friday market close to avoid weekend open/close spikes.'
+        },
+        {
+          keys: ['free', 'cost', 'fee', 'price', 'affiliate', 'broker', 'tradexn', 'sponsor'],
+          answer: 'NexusZone Breakout is provided completely free of cost because it is sponsored by <strong>TradeXN Brokers</strong> and <strong>Algobars trading platform</strong>. To ensure uninterrupted strategy operation on your account, your trading account must remain linked under our official Winners Circle affiliate link (referral code <strong>KEEPITSIMPLE</strong>).'
+        },
+        {
+          keys: ['risk', 'safe', 'guarantee', 'support', 'contact'],
+          answer: 'Trading leveraged Gold CFDs carries high risk and can wipe out your entire account—everyone trades at their own risk. Review the AlgoBars Risk Management guide linked in the footer, or email <strong>hello@winnerscircle.gold</strong> for strategy support.'
+        }
+      ];
+
+      function appendMsg(html, isUser) {
+        const div = document.createElement('div');
+        div.className = isUser
+          ? 'bg-bullion text-obsidian font-semibold p-3.5 rounded-xl rounded-tr-none ml-8'
+          : 'bg-elevated text-slate-100 p-3.5 rounded-xl rounded-tl-none mr-4 border border-hairline';
+        div.innerHTML = html;
+        chatMessages.appendChild(div);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+
+      function answerQuestion(q) {
+        appendMsg(q, true);
+        const lower = q.toLowerCase();
+        let bestMatch = null;
+        let bestScore = 0;
+
+        for (let i = 0; i < kb.length; i++) {
+          let score = 0;
+          for (let j = 0; j < kb[i].keys.length; j++) {
+            if (lower.indexOf(kb[i].keys[j]) !== -1) score++;
+          }
+          if (score > bestScore) {
+            bestScore = score;
+            bestMatch = kb[i].answer;
+          }
+        }
+
+        setTimeout(function () {
+          if (bestMatch) {
+            appendMsg(bestMatch, false);
+          } else {
+            appendMsg('I can help with signup &amp; referral code <strong>KEEPITSIMPLE</strong>, minimum deposits ($2,000), lot scaling (0.01 to 1.00 lot), 2% daily loss &amp; 20% max drawdown rules, or 1-year backtest results. For specific account inquiries, email <a href="mailto:hello@winnerscircle.gold" class="text-bullion underline">hello@winnerscircle.gold</a>.', false);
+          }
+        }, 180);
+      }
+
+      chatForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const q = chatInput.value.trim();
+        if (!q) return;
+        chatInput.value = '';
+        answerQuestion(q);
+      });
+
+      document.querySelectorAll('.quick-q').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          answerQuestion(btn.getAttribute('data-q'));
+        });
+      });
+    })();
+  </script>
+
+  <!-- Google Website Translator (Loaded asynchronously so it never blocks page scripts) -->
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      if (window.google && google.translate) {
+        new google.translate.TranslateElement({
+          pageLanguage: 'en',
+          includedLanguages: 'en,fr,ur,hi,es',
+          autoDisplay: false
+        }, 'google_translate_element');
+      }
+    }
+  </script>
+  <script async defer src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+</body>
+</html>
