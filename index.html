@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Winners Circle | NexusZone Breakout (NZB) — Cloud Gold Strategy</title>
+  <title>Winners Circle | NexusZone Breakout (NZB) — Cloud Gold Execution</title>
 
+  <!-- Font In Logo Pairing: Space Grotesk (Geometric Display), Plus Jakarta Sans (Body), JetBrains Mono (Tabular Telemetry) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -15,16 +16,16 @@
       theme: {
         extend: {
           colors: {
-            obsidian: '#07080B',
-            surface: '#0D0F14',
-            elevated: '#13161E',
+            obsidian: '#09090B',
+            surface: '#111115',
+            elevated: '#18181E',
             bullion: '#D4AF37',
             bullionLight: '#F3E5AB',
-            bullionDark: '#997A15',
-            hairline: 'rgba(212, 175, 55, 0.16)'
+            hairline: 'rgba(255, 255, 255, 0.08)',
+            goldLine: 'rgba(212, 175, 55, 0.24)'
           },
           fontFamily: {
-            display: ['Cinzel', 'Georgia', 'serif'],
+            display: ['Space Grotesk', 'system-ui', 'sans-serif'],
             sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
             mono: ['JetBrains Mono', 'monospace']
           }
@@ -35,24 +36,20 @@
 
   <style>
     :root {
-      --bg-obsidian: #07080B;
-      --bg-surface: #0D0F14;
-      --gold-primary: #D4AF37;
-      --gold-champagne: #F3E5AB;
-      --hairline-gold: rgba(212, 175, 55, 0.16);
+      --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     html {
-      font-size: 17px;
-      background-color: var(--bg-obsidian);
-      color: #F1F5F9;
+      font-size: 16.5px;
+      background-color: #09090B;
+      color: #F4F4F5;
     }
 
     .architectural-grid {
       background-image:
-        linear-gradient(to right, rgba(212, 175, 55, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(212, 175, 55, 0.04) 1px, transparent 1px);
-      background-size: 64px 64px;
+        linear-gradient(to right, rgba(212, 175, 55, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212, 175, 55, 0.035) 1px, transparent 1px);
+      background-size: 56px 56px;
     }
 
     .tabular-nums {
@@ -60,10 +57,67 @@
     }
 
     section {
-      scroll-margin-top: 84px;
+      scroll-margin-top: 88px;
     }
 
-    /* Google Translate clean dark styling */
+    /* 60fps GPU-Composited Staggered Entrances (MotionSites Physics) */
+    @keyframes heroEnter {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 14px, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    .stagger-1 { animation: heroEnter 0.45s var(--ease-out-expo) 0.04s both; }
+    .stagger-2 { animation: heroEnter 0.48s var(--ease-out-expo) 0.10s both; }
+    .stagger-3 { animation: heroEnter 0.50s var(--ease-out-expo) 0.16s both; }
+    .stagger-4 { animation: heroEnter 0.52s var(--ease-out-expo) 0.22s both; }
+    .stagger-5 { animation: heroEnter 0.55s var(--ease-out-expo) 0.28s both; }
+
+    /* Tactile 60fps button press & hover */
+    .btn-tactile {
+      transition: transform 0.18s var(--ease-out-expo), background-color 0.2s ease, border-color 0.2s ease;
+      will-change: transform;
+    }
+    .btn-tactile:hover {
+      transform: translate3d(0, -1px, 0);
+    }
+    .btn-tactile:active {
+      transform: scale3d(0.98, 0.98, 1);
+    }
+
+    /* 60fps Shared-Element Pill Tab Slider */
+    .tab-pill-indicator {
+      transition: transform 0.32s var(--ease-out-expo);
+      will-change: transform;
+    }
+
+    /* Equity Curve SVG Draw */
+    @keyframes drawCurve {
+      from { stroke-dashoffset: 620; }
+      to { stroke-dashoffset: 0; }
+    }
+    .curve-stroke {
+      stroke-dasharray: 620;
+      stroke-dashoffset: 0;
+      animation: drawCurve 1.35s var(--ease-out-expo) 0.3s both;
+    }
+
+    /* Accessibility: Respect OS Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Google Translate Dark UI Polish */
     body { top: 0 !important; }
     .skiptranslate iframe { display: none !important; }
     #google_translate_element .goog-te-gadget {
@@ -71,16 +125,14 @@
       color: transparent !important;
       font-size: 0 !important;
     }
-    #google_translate_element .goog-te-gadget span {
-      display: none !important;
-    }
+    #google_translate_element .goog-te-gadget span { display: none !important; }
     #google_translate_element select.goog-te-combo {
-      background-color: #13161E !important;
+      background-color: #18181E !important;
       color: #F3E5AB !important;
-      border: 1px solid rgba(212, 175, 55, 0.35) !important;
+      border: 1px solid rgba(212, 175, 55, 0.3) !important;
       border-radius: 0.5rem !important;
-      padding: 0.45rem 0.75rem !important;
-      font-size: 0.9rem !important;
+      padding: 0.42rem 0.7rem !important;
+      font-size: 0.875rem !important;
       font-weight: 600 !important;
       cursor: pointer !important;
       outline: none !important;
@@ -91,492 +143,1070 @@
     }
   </style>
 </head>
-<body class="bg-obsidian text-slate-100 font-sans antialiased architectural-grid selection:bg-bullion selection:text-obsidian">
+<body class="bg-obsidian text-zinc-100 font-sans antialiased architectural-grid selection:bg-bullion selection:text-obsidian">
 
-  <!-- Top Telemetry Bar -->
-  <div class="border-b border-hairline bg-surface/90 text-xs sm:text-sm font-mono text-slate-300">
+  <!-- Top Telemetry Strip -->
+  <div class="border-b border-hairline bg-surface/95 text-xs sm:text-sm font-mono text-zinc-400">
     <div class="max-w-7xl mx-auto px-6 py-2 flex flex-wrap justify-between items-center gap-3">
       <div class="flex items-center gap-4">
         <span class="inline-flex items-center gap-2 text-emerald-400">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          CLOUD ENGINE v5.6: ONLINE
+          NZB CLOUD v5.6: ACTIVE
         </span>
-        <span class="hidden sm:inline text-slate-600">|</span>
-        <span class="hidden sm:inline">PAIR: <strong class="text-bullionLight">XAU/USD (GOLD 15M)</strong></span>
+        <span class="hidden sm:inline text-zinc-700">|</span>
+        <span class="hidden sm:inline">PAIR: <strong class="text-zinc-200">XAU/USD (15M)</strong></span>
       </div>
       <div class="flex items-center gap-4">
-        <span>REFERRAL CODE: <strong class="text-bullion">KEEPITSIMPLE</strong></span>
-        <span class="hidden md:inline text-slate-600">|</span>
-        <a href="https://algobars.com/guide#cat-start-here" target="_blank" rel="noopener noreferrer" class="hidden md:inline text-bullionLight hover:underline">
-          OFFICIAL GUIDE &rarr;
+        <button type="button" data-copy="KEEPITSIMPLE" class="copy-code-btn inline-flex items-center gap-1.5 text-bullionLight hover:text-bullion transition cursor-pointer" title="Click to copy referral code">
+          <span>CODE: <strong class="text-bullion">KEEPITSIMPLE</strong></span>
+          <span class="text-[11px] bg-elevated border border-goldLine px-1.5 py-0.5 rounded text-zinc-300">Copy</span>
+        </button>
+        <span class="hidden md:inline text-zinc-700">|</span>
+        <a href="https://algobars.com/guide#cat-start-here" target="_blank" rel="noopener noreferrer" class="hidden md:inline text-zinc-300 hover:text-bullion transition">
+          Platform Guide &rarr;
         </a>
       </div>
     </div>
   </div>
 
-  <!-- Sticky Navigation -->
-  <header class="border-b border-hairline bg-obsidian/95 backdrop-blur-md sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-6 py-4 flex flex-wrap justify-between items-center gap-4">
+  <!-- Sticky Header -->
+  <header class="border-b border-hairline bg-obsidian/90 backdrop-blur-md sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-6 py-3.5 flex flex-wrap justify-between items-center gap-4">
       <a href="#top" class="flex items-center gap-3 group">
-        <span class="w-3 h-3 rotate-45 bg-bullion inline-block transition-transform group-hover:rotate-90"></span>
-        <span class="font-display text-xl sm:text-2xl font-bold tracking-widest text-bullionLight">WINNERS CIRCLE</span>
+        <svg class="w-7 h-7 text-bullion transition-transform duration-300 group-hover:rotate-45" viewBox="0 0 28 28" fill="none">
+          <rect x="14" y="2" width="16.97" height="16.97" rx="2" transform="rotate(45 14 2)" stroke="currentColor" stroke-width="2"/>
+          <circle cx="14" cy="14" r="3.5" fill="currentColor"/>
+        </svg>
+        <span class="font-display text-lg sm:text-xl font-bold tracking-tight text-white">
+          WINNERS<span class="text-bullion">CIRCLE</span>
+        </span>
       </a>
 
-      <nav class="flex flex-wrap items-center gap-4 sm:gap-5 text-sm sm:text-base font-medium text-slate-300">
-        <a href="#pricing" class="hover:text-bullion transition">Access &amp; Pricing</a>
-        <a href="#showcase" class="hover:text-bullion transition">Strategy Visuals</a>
-        <a href="#onboarding" class="hover:text-bullion transition">Setup</a>
-        <a href="#funding" class="hover:text-bullion transition">Funding &amp; Kraken</a>
-        <a href="#performance" class="hover:text-bullion transition">v5.6 Audit</a>
-        <a href="#scaling" class="hover:text-bullion transition">Scaling</a>
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-zinc-300">
+        <a href="#pricing" class="hover:text-bullion transition">Access</a>
+        <a href="#showcase" class="hover:text-bullion transition">Strategy</a>
+        <a href="#onboarding" class="hover:text-bullion transition">4-Step Setup</a>
+        <a href="#funding" class="hover:text-bullion transition">Funding</a>
+        <a href="#scaling" class="hover:text-bullion transition">Risk &amp; Scaling</a>
+        <a href="#journal" class="hover:text-bullion transition">Education</a>
         <a href="#faq" class="hover:text-bullion transition">FAQs</a>
       </nav>
 
       <div class="flex items-center gap-3">
-        <!-- Full-Page Multi-Language Selector: English, Spanish, Urdu, Arabic, Hindi -->
-        <div id="google_translate_element" title="Translate entire website"></div>
+        <div id="google_translate_element" title="Translate entire page"></div>
         <a href="https://algobars.com/i/winnerscircle" target="_blank" rel="noopener noreferrer"
-           class="bg-bullion hover:bg-bullionLight text-obsidian font-bold text-sm sm:text-base px-5 py-2.5 rounded-lg transition shadow-md">
-          Join Now &rarr;
+           class="btn-tactile bg-bullion hover:bg-bullionLight text-obsidian font-bold text-sm px-4 py-2.5 rounded-lg shadow-sm">
+          Deploy NZB &rarr;
         </a>
       </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section id="top" class="max-w-7xl mx-auto px-6 pt-14 pb-16 lg:pt-20 lg:pb-20">
+  <!-- 1. Above-the-Fold Hero (Land-book Framing + MotionSites Stagger) -->
+  <section id="top" class="max-w-7xl mx-auto px-6 pt-12 pb-16 lg:pt-16 lg:pb-20">
     <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <!-- Left Conversion Column -->
       <div class="lg:col-span-7 space-y-6">
-        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-hairline bg-surface text-xs sm:text-sm font-mono uppercase tracking-wider text-bullionLight">
-          <span>NexusZone Breakout (NZB)</span>
+        <div class="stagger-1 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-goldLine bg-surface text-xs font-mono uppercase tracking-wider text-bullionLight">
+          <span>100% Cloud Gold Automation</span>
           <span class="text-bullion">&bull;</span>
-          <span>@winnerscircle</span>
-          <span class="text-bullion">&bull;</span>
-          <span>100% Cloud</span>
+          <span>No VPS or MT4/MT5</span>
         </div>
 
-        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.12]">
-          Precision Gold Breakouts Engineered to <span class="text-bullion">Cut Losses Fast &amp; Let Winners Run.</span>
+        <h1 class="stagger-2 font-display text-4xl sm:text-5xl lg:text-[3.35rem] font-bold tracking-[-0.025em] text-white leading-[1.08]">
+          Automated Gold Breakouts. <span class="text-bullion">Cut Losses, Keep Winners.</span>
         </h1>
 
-        <p class="text-lg sm:text-xl text-slate-300 leading-relaxed max-w-2xl">
-          <strong>NexusZone Breakout (NZB)</strong> by <span class="text-bullionLight font-semibold">winnerscircle.gold</span> is an automated Gold (<strong>XAU/USD</strong>) trading strategy built to capture major directional trends while keeping downside strictly controlled. Designed for disciplined traders and investors starting with <strong>$2,000+ USD</strong>, it suits hands-off market participants who want steady, rule-based growth without emotional interference.
+        <p class="stagger-3 text-lg text-zinc-300 leading-relaxed max-w-2xl">
+          <strong>NexusZone Breakout (NZB)</strong> runs 24/5 in the AlgoBars cloud on <strong>XAU/USD (15m)</strong>—combining multi-timeframe trend filters, auto-breakeven locks, and a 2% daily circuit breaker for accounts starting at <strong>$2,000+ USD</strong>.
         </p>
 
-        <!-- Important Fit Notice -->
-        <div class="bg-elevated border-l-4 border-bullion p-5 rounded-r-xl text-base text-slate-200 leading-relaxed">
-          <strong class="text-bullion uppercase tracking-wider text-sm block mb-1">Important Fit Notice</strong>
-          If you are a high-risk trader looking to over-leverage, or if you tend to panic and cut winning trades early, this strategy is not for you. We make this clear upfront because we want you to protect your capital and grow sustainably as part of the Winner&rsquo;s Circle.
-        </div>
-
-        <div class="flex flex-col sm:flex-row gap-4 pt-2">
+        <!-- Primary CTA + 1-Click Referral Copy -->
+        <div class="stagger-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
           <a href="https://algobars.com/i/winnerscircle" target="_blank" rel="noopener noreferrer"
-             class="bg-bullion hover:bg-bullionLight text-obsidian font-bold text-base sm:text-lg px-7 py-4 rounded-xl text-center transition">
-            Join Free With Code: KEEPITSIMPLE
+             class="btn-tactile bg-bullion hover:bg-bullionLight text-obsidian font-bold text-base px-7 py-4 rounded-xl text-center shadow-lg shadow-bullion/10">
+            Start Free via Partner Link &rarr;
           </a>
-          <a href="#pricing"
-             class="bg-surface hover:bg-elevated text-slate-100 font-semibold text-base sm:text-lg px-7 py-4 rounded-xl border border-hairline text-center transition">
-            Compare Free vs. $29/mo Founders Plan
-          </a>
+          <button type="button" data-copy="KEEPITSIMPLE"
+                  class="copy-code-btn btn-tactile bg-surface hover:bg-elevated text-zinc-100 font-mono text-sm px-5 py-4 rounded-xl border border-goldLine flex items-center justify-center gap-2.5 cursor-pointer">
+            <span class="text-zinc-400">Code:</span>
+            <strong class="text-bullion text-base">KEEPITSIMPLE</strong>
+            <span class="copy-badge text-xs bg-elevated px-2 py-0.5 rounded text-bullionLight border border-hairline">Copy</span>
+          </button>
         </div>
 
-        <div class="pt-2 flex flex-wrap gap-x-6 gap-y-2 text-sm font-mono text-slate-400">
-          <span>MIN BALANCE: <strong class="text-white">$2,000 USD</strong></span>
-          <span>DAILY STOP: <strong class="text-white">2% ($40)</strong></span>
-          <span>MAX DRAWDOWN: <strong class="text-white">20% ($400)</strong></span>
+        <!-- Compact Proof Strip -->
+        <div class="stagger-5 pt-3 border-t border-hairline grid grid-cols-3 gap-4 max-w-lg font-mono tabular-nums">
+          <div>
+            <div class="text-xs text-zinc-400">MIN CAPITAL</div>
+            <div class="text-base sm:text-lg font-bold text-white mt-0.5">$2,000 USD</div>
+          </div>
+          <div>
+            <div class="text-xs text-zinc-400">DAILY LOSS CAP</div>
+            <div class="text-base sm:text-lg font-bold text-white mt-0.5">2% ($40)</div>
+          </div>
+          <div>
+            <div class="text-xs text-zinc-400">ACCESS OPTIONS</div>
+            <div class="text-base sm:text-lg font-bold text-emerald-400 mt-0.5">$0 or $29/mo</div>
+          </div>
         </div>
       </div>
 
-      <!-- Right Telemetry & v5.6 Equity Curve Panel -->
-      <div class="lg:col-span-5">
-        <div class="bg-surface border border-hairline rounded-2xl p-6 sm:p-7 shadow-2xl">
+      <!-- Right Visual Anchor: v5.6 Telemetry Bento Card -->
+      <div class="lg:col-span-5 stagger-4">
+        <div class="bg-surface border border-goldLine rounded-2xl p-6 sm:p-7 shadow-2xl">
           <div class="flex justify-between items-center border-b border-hairline pb-4 mb-5">
             <div>
-              <div class="text-xs font-mono uppercase tracking-widest text-bullion">NexusZone Breakout v5.6 Audit</div>
-              <div class="text-lg font-bold text-white mt-0.5">XAU/USD &bull; 15m &bull; $2,000 Base</div>
+              <div class="text-xs font-mono uppercase tracking-widest text-bullion">Backtest Audit // v5.6</div>
+              <div class="text-base font-bold text-white mt-0.5">XAU/USD 15m &bull; $2,000 Starting Base</div>
             </div>
-            <span class="font-mono text-xs px-3 py-1 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+            <span class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 tabular-nums">
               +102.5% / YR
             </span>
           </div>
 
-          <div class="grid grid-cols-3 gap-4 mb-6 font-mono tabular-nums">
-            <div>
-              <div class="text-xs text-slate-400">PROFIT FACTOR</div>
-              <div class="text-2xl font-bold text-bullion mt-0.5">2.20</div>
+          <div class="grid grid-cols-3 gap-3 mb-5 font-mono tabular-nums">
+            <div class="bg-obsidian/80 border border-hairline p-3.5 rounded-xl">
+              <div class="text-[11px] text-zinc-400">PROFIT FACTOR</div>
+              <div class="text-xl sm:text-2xl font-bold text-bullion mt-0.5">2.20</div>
             </div>
-            <div>
-              <div class="text-xs text-slate-400">WIN RATE</div>
-              <div class="text-2xl font-bold text-white mt-0.5">72%</div>
+            <div class="bg-obsidian/80 border border-hairline p-3.5 rounded-xl">
+              <div class="text-[11px] text-zinc-400">WIN RATE</div>
+              <div class="text-xl sm:text-2xl font-bold text-white mt-0.5">72%</div>
             </div>
-            <div>
-              <div class="text-xs text-slate-400">MAX DD</div>
-              <div class="text-2xl font-bold text-rose-400 mt-0.5">-10.0%</div>
+            <div class="bg-obsidian/80 border border-hairline p-3.5 rounded-xl">
+              <div class="text-[11px] text-zinc-400">MAX DD</div>
+              <div class="text-xl sm:text-2xl font-bold text-rose-400 mt-0.5">-10.0%</div>
             </div>
           </div>
 
+          <!-- Animated Equity Curve -->
           <div class="bg-obsidian border border-hairline rounded-xl p-4">
-            <div class="flex justify-between text-xs font-mono text-slate-400 mb-2">
-              <span>START ($2,000.00)</span>
-              <span class="text-emerald-400 font-semibold">NET +$2,050.72 ($4,050.72)</span>
+            <div class="flex justify-between text-xs font-mono text-zinc-400 mb-2 tabular-nums">
+              <span>BASE: $2,000.00</span>
+              <span class="text-emerald-400 font-semibold">NET: +$2,050.72 ($4,050.72)</span>
             </div>
-            <svg viewBox="0 0 420 130" class="w-full h-32 overflow-visible">
+            <svg viewBox="0 0 420 124" class="w-full h-28 overflow-visible" role="img" aria-label="NexusZone Breakout v5.6 equity curve from $2,000 to $4,050.72">
               <defs>
-                <linearGradient id="goldFill" x1="0" y1="0" x2="0" y2="1">
+                <linearGradient id="nzbGoldGrad" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.28" />
                   <stop offset="100%" stop-color="#D4AF37" stop-opacity="0.0" />
                 </linearGradient>
               </defs>
-              <line x1="0" y1="115" x2="420" y2="115" stroke="rgba(148,163,184,0.2)" stroke-dasharray="4 4" />
-              <path d="M 0,115 L 35,114 L 70,76 L 105,77 L 140,45 L 175,45 L 210,44 L 245,30 L 280,34 L 315,21 L 350,21 L 385,23 L 410,14 L 420,12 L 420,115 Z"
-                    fill="url(#goldFill)" />
-              <path d="M 0,115 L 35,114 L 70,76 L 105,77 L 140,45 L 175,45 L 210,44 L 245,30 L 280,34 L 315,21 L 350,21 L 385,23 L 410,14 L 420,12"
-                    fill="none" stroke="#D4AF37" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" />
+              <line x1="0" y1="110" x2="420" y2="110" stroke="rgba(255,255,255,0.1)" stroke-dasharray="4 4" />
+              <path d="M 0,110 L 35,109 L 70,74 L 105,75 L 140,45 L 175,45 L 210,44 L 245,30 L 280,34 L 315,21 L 350,21 L 385,23 L 410,14 L 420,12 L 420,110 Z"
+                    fill="url(#nzbGoldGrad)" />
+              <path class="curve-stroke"
+                    d="M 0,110 L 35,109 L 70,74 L 105,75 L 140,45 L 175,45 L 210,44 L 245,30 L 280,34 L 315,21 L 350,21 L 385,23 L 410,14 L 420,12"
+                    fill="none" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
-            <div class="flex justify-between text-xs font-mono text-slate-400 mt-2">
+            <div class="flex justify-between text-xs font-mono text-zinc-400 mt-2 tabular-nums">
               <span>173 TRADES (124W / 49L)</span>
               <span>SHARPE 4.13 &bull; SORTINO 6.27</span>
             </div>
           </div>
+
+          <p class="text-[11px] text-zinc-500 mt-3 leading-normal">
+            *Historical backtest on AlgoBars with spread included. Past performance does not guarantee future results.
+          </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Dual Access & Pricing Options ($0 Affiliate Sponsored vs. $29/mo Founders Fee) -->
+  <!-- 2. Dual Access & Pricing Tiers -->
   <section id="pricing" class="max-w-7xl mx-auto px-6 py-16 border-t border-hairline">
-    <div class="max-w-3xl mb-12">
-      <span class="font-mono text-sm uppercase tracking-widest text-bullion">Two Ways to Deploy NZB</span>
-      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2 mb-3">Choose Your Access Path</h2>
-      <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
-        You can unlock <strong>NexusZone Breakout (NZB)</strong> at <strong>$0 cost</strong> by joining through our official Winners Circle affiliate link and meeting the minimum deposit requirement, or subscribe directly via our <strong>$29/month Founders Discount Fee</strong>.
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+      <div class="max-w-2xl">
+        <span class="font-mono text-xs uppercase tracking-widest text-bullion">Transparent Access</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-white mt-1.5">
+          Two Ways to Deploy NexusZone Breakout
+        </h2>
+      </div>
+      <p class="text-base text-zinc-400 max-w-md">
+        Deploy free under our broker sponsorship or subscribe directly on AlgoBars at our discounted Founders rate.
       </p>
     </div>
 
-    <div class="grid lg:grid-cols-2 gap-8">
-      <!-- Option 1: Free Sponsored Access -->
-      <div class="bg-surface border-2 border-bullion rounded-2xl p-8 flex flex-col justify-between relative shadow-xl">
+    <div class="grid lg:grid-cols-2 gap-6">
+      <!-- Free Affiliate Sponsored Plan -->
+      <div class="bg-surface border-2 border-bullion rounded-2xl p-7 sm:p-8 flex flex-col justify-between">
         <div>
-          <div class="flex justify-between items-center gap-3 mb-4">
+          <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
             <span class="font-mono text-xs uppercase tracking-wider bg-bullion text-obsidian font-bold px-3 py-1 rounded-full">
-              Most Popular &bull; Sponsored Access
+              Sponsored Partner Access
             </span>
-            <span class="font-mono text-sm text-emerald-400 font-bold">$0 / MONTH</span>
+            <span class="font-mono text-sm text-emerald-400 font-bold tabular-nums">$0 / MONTH</span>
           </div>
-          <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mb-2">Free Affiliate Partner Access</h3>
-          <div class="text-3xl font-extrabold text-bullion font-mono mb-4">$0 <span class="text-base font-sans font-normal text-slate-300">strategy fee (100% sponsored)</span></div>
-          <p class="text-base text-slate-200 leading-relaxed mb-6">
-            NexusZone Breakout is provided completely free of cost because it is sponsored by <strong>TradeXN Brokers</strong> and <strong>Algobars trading platform</strong> when you register through our Winners Circle link and meet the minimum deposit requirement.
+          <h3 class="font-display text-2xl font-bold text-white mb-1">Free via Winners Circle Link</h3>
+          <div class="text-3xl font-bold text-bullion font-mono tabular-nums mb-4">
+            $0 <span class="text-sm font-sans font-normal text-zinc-300">strategy fee (sponsored by TradeXN &amp; AlgoBars)</span>
+          </div>
+          <p class="text-base text-zinc-300 leading-relaxed mb-6">
+            Provided at zero software cost when you register through our official affiliate link, enter code <strong>KEEPITSIMPLE</strong>, and meet the <strong>$2,000 USD</strong> minimum deposit requirement.
           </p>
-          <ul class="space-y-3 text-base text-slate-200 mb-8">
-            <li class="flex gap-2.5"><span class="text-emerald-400 font-bold">&#10003;</span> <span>Sign up via <strong>algobars.com/i/winnerscircle</strong> with code <strong>KEEPITSIMPLE</strong></span></li>
-            <li class="flex gap-2.5"><span class="text-emerald-400 font-bold">&#10003;</span> <span>Meet the <strong>$2,000 USD minimum deposit</strong> requirement</span></li>
-            <li class="flex gap-2.5"><span class="text-emerald-400 font-bold">&#10003;</span> <span>100% cloud execution—no MT4/MT5, no VPS, no PC left on</span></li>
+          <ul class="space-y-3 text-base text-zinc-200 mb-8">
+            <li class="flex gap-2.5"><span class="text-emerald-400 font-bold">&#10003;</span> <span>Register at <strong>algobars.com/i/winnerscircle</strong> with code <strong>KEEPITSIMPLE</strong></span></li>
+            <li class="flex gap-2.5"><span class="text-emerald-400 font-bold">&#10003;</span> <span>Fund at least <strong>$2,000 USD</strong> (0.01 lot per $2,000 auto-scaled)</span></li>
+            <li class="flex gap-2.5"><span class="text-emerald-400 font-bold">&#10003;</span> <span>100% cloud execution—no MT4/MT5, VPS, or open PC needed</span></li>
             <li class="flex gap-2.5"><span class="text-emerald-400 font-bold">&#10003;</span> <span>Keep your trading account linked under our affiliate link for uninterrupted operation</span></li>
           </ul>
         </div>
         <a href="https://algobars.com/i/winnerscircle" target="_blank" rel="noopener noreferrer"
-           class="w-full bg-bullion hover:bg-bullionLight text-obsidian font-bold text-base sm:text-lg py-4 px-6 rounded-xl text-center transition">
+           class="btn-tactile w-full bg-bullion hover:bg-bullionLight text-obsidian font-bold text-base py-4 px-6 rounded-xl text-center">
           Join Free With Code KEEPITSIMPLE &rarr;
         </a>
       </div>
 
-      <!-- Option 2: $29/mo Founders Discount Fee -->
-      <div class="bg-surface border border-hairline rounded-2xl p-8 flex flex-col justify-between">
+      <!-- $29/mo Founders Discount Plan -->
+      <div class="bg-surface border border-hairline rounded-2xl p-7 sm:p-8 flex flex-col justify-between">
         <div>
-          <div class="flex justify-between items-center gap-3 mb-4">
-            <span class="font-mono text-xs uppercase tracking-wider bg-elevated text-bullionLight border border-hairline font-semibold px-3 py-1 rounded-full">
-              Founders Discount Tier
+          <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
+            <span class="font-mono text-xs uppercase tracking-wider bg-elevated text-bullionLight border border-goldLine font-semibold px-3 py-1 rounded-full">
+              Founders Discount Fee
             </span>
-            <span class="font-mono text-sm text-bullion font-bold">LIMITED FOUNDERS RATE</span>
+            <span class="font-mono text-sm text-bullion font-bold tabular-nums">$29 / MONTH</span>
           </div>
-          <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mb-2">Founders Monthly Subscription</h3>
-          <div class="text-3xl font-extrabold text-white font-mono mb-4">$29 <span class="text-base font-sans font-normal text-slate-300">/ month (Founders Discount Fee)</span></div>
-          <p class="text-base text-slate-200 leading-relaxed mb-6">
-            Prefer subscribing directly on the AlgoBars Marketplace without affiliate linkage? Lock in our discounted <strong>$29/month Founders Fee</strong> and deploy NexusZone Breakout on your compatible $2,000+ USD cloud account.
+          <h3 class="font-display text-2xl font-bold text-white mb-1">Direct Marketplace Subscription</h3>
+          <div class="text-3xl font-bold text-white font-mono tabular-nums mb-4">
+            $29 <span class="text-sm font-sans font-normal text-zinc-300">/ month (Founders discount rate)</span>
+          </div>
+          <p class="text-base text-zinc-300 leading-relaxed mb-6">
+            Prefer subscribing directly on the AlgoBars Marketplace without affiliate linkage? Lock in our discounted <strong>$29/month Founders Fee</strong> on your compatible $2,000+ USD cloud account.
           </p>
-          <ul class="space-y-3 text-base text-slate-200 mb-8">
+          <ul class="space-y-3 text-base text-zinc-200 mb-8">
             <li class="flex gap-2.5"><span class="text-bullion font-bold">&#10003;</span> <span>Full access to <strong>NexusZone Breakout v5.6</strong> (XAU/USD 15m)</span></li>
-            <li class="flex gap-2.5"><span class="text-bullion font-bold">&#10003;</span> <span>Discounted Founders rate of <strong>$29/month</strong> via AlgoBars Marketplace</span></li>
-            <li class="flex gap-2.5"><span class="text-bullion font-bold">&#10003;</span> <span>100% cloud execution with automatic breakeven &amp; 2% daily loss protection</span></li>
-            <li class="flex gap-2.5"><span class="text-bullion font-bold">&#10003;</span> <span>Requires a minimum $2,000 USD account balance (0.01 lot per $2,000)</span></li>
+            <li class="flex gap-2.5"><span class="text-bullion font-bold">&#10003;</span> <span>Discounted <strong>$29/month Founders Fee</strong> via AlgoBars Marketplace</span></li>
+            <li class="flex gap-2.5"><span class="text-bullion font-bold">&#10003;</span> <span>Automatic breakeven lock + 2% daily loss circuit breaker</span></li>
+            <li class="flex gap-2.5"><span class="text-bullion font-bold">&#10003;</span> <span>Requires a minimum $2,000 USD account balance</span></li>
           </ul>
         </div>
         <a href="https://algobars.com/i/winnerscircle" target="_blank" rel="noopener noreferrer"
-           class="w-full bg-elevated hover:bg-bullion hover:text-obsidian text-bullionLight font-bold text-base sm:text-lg py-4 px-6 rounded-xl border border-hairline text-center transition">
-          Get Founders Plan ($29/mo) on AlgoBars &rarr;
+           class="btn-tactile w-full bg-elevated hover:bg-bullion hover:text-obsidian text-bullionLight font-bold text-base py-4 px-6 rounded-xl border border-goldLine text-center">
+          Subscribe at $29/mo Founders Rate &rarr;
         </a>
       </div>
     </div>
   </section>
 
-  <!-- Marketplace Strategy Visuals & Message From NZB -->
+  <!-- 3. Asymmetric Bento: Strategy Blueprint, Fit Notice & Marketplace Visuals -->
   <section id="showcase" class="max-w-7xl mx-auto px-6 py-16 border-t border-hairline">
-    <div class="max-w-3xl mb-12">
-      <span class="font-mono text-sm uppercase tracking-widest text-bullion">Marketplace Briefing &amp; Execution Blueprint</span>
-      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2 mb-3">Inside NexusZone Breakout (NZB)</h2>
-      <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
-        Review our official marketplace infographics detailing NZB&rsquo;s bar-close breakout mechanics, v5.6 performance metrics, and operating philosophy.
+    <div class="max-w-3xl mb-10">
+      <span class="font-mono text-xs uppercase tracking-widest text-bullion">Strategy Mechanics &amp; Trader Fit</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-white mt-1.5 mb-3">
+        Disciplined Gold Execution Without Emotional Interference
+      </h2>
+      <p class="text-base text-zinc-300 leading-relaxed">
+        Built for disciplined traders starting with <strong>$2,000+ USD</strong> who want steady, rule-based XAU/USD trend capture—never grid averaging or martingale doubling.
       </p>
     </div>
 
-    <!-- Image 3: A Message From NZB (Featured Full-Width Showcase) -->
-    <div class="bg-surface border border-hairline rounded-2xl overflow-hidden mb-8">
-      <img src="Nexus Zone Breakout 3.jpeg" alt="A Message From NZB — Nexus Zone Breakout Automated Algorithmic Advisor"
-           class="w-full h-auto object-cover border-b border-hairline" />
-      <div class="p-6 sm:p-8">
-        <div class="font-mono text-xs uppercase tracking-widest text-bullion mb-2">A Message From NZB &bull; Automated Algorithmic Advisor</div>
-        <blockquote class="text-base sm:text-lg text-slate-200 space-y-3 leading-relaxed italic">
-          <p>&ldquo;I run a simple strategy, but I follow every rule with absolute discipline. I let the profits run. I don&rsquo;t grab profits halfway, and I never cut them early. I cut losses fast—but I let the profits flow. Because I am programmed, I have zero emotional bias or psychological hesitation.&rdquo;</p>
-          <p>&ldquo;My success is because I DON&rsquo;T trade all the time. I only trade when my setup is ready. When I am quiet, do not worry—I am waiting for the right setup, and I will execute it. I recommend you don&rsquo;t interfere with my work if you want to realize full profit potential. You have control—except I do not allow over-risking capital. If you want to earn more, add more capital. That is the only way.&rdquo;</p>
+    <!-- Fit Notice + NZB Manifesto Bento -->
+    <div class="grid lg:grid-cols-12 gap-6 mb-8">
+      <div class="lg:col-span-5 bg-surface border border-rose-500/30 rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-wider text-rose-400 font-bold">Important Fit Notice</span>
+          <h3 class="font-display text-xl font-bold text-white mt-2 mb-3">Who Should Not Use NZB</h3>
+          <p class="text-base text-zinc-300 leading-relaxed">
+            If you are a high-risk trader looking to over-leverage, or if you tend to panic and cut winning trades early, this strategy is not for you. We make this clear upfront because we want you to protect your capital and grow sustainably as part of the Winner&rsquo;s Circle.
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-hairline text-sm text-zinc-400">
+          Rule #1: Let winners hit take-profit and let automated stops protect downside.
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 bg-surface border border-hairline rounded-2xl p-6 sm:p-7">
+        <span class="font-mono text-xs uppercase tracking-wider text-bullion">A Message From NZB // Automated Algorithmic Advisor</span>
+        <blockquote class="mt-3 space-y-3 text-base text-zinc-200 leading-relaxed">
+          <p>&ldquo;I run a simple strategy, but I follow every rule with absolute discipline. I let the profits run. I don&rsquo;t grab profits halfway, and I never cut them early. I cut losses fast—but I let the profits flow.&rdquo;</p>
+          <p>&ldquo;My success is because I don&rsquo;t trade every day. I only trade when my setup is ready. When I am quiet, do not worry—I am waiting for the right setup. You have control—except I do not allow over-risking capital. If you want to earn more, add more capital.&rdquo;</p>
         </blockquote>
       </div>
     </div>
 
-    <!-- Images 1 & 2 Side-by-Side -->
-    <div class="grid lg:grid-cols-2 gap-8">
-      <div class="bg-surface border border-hairline rounded-2xl overflow-hidden flex flex-col justify-between">
-        <img src="Nexus Zone Breakout 1.jpeg" alt="NexusZone Breakout Exclusively for Gold XAUUSD 15m Execution Mechanics"
-             class="w-full h-auto object-cover border-b border-hairline" />
-        <div class="p-6">
-          <div class="font-mono text-xs text-bullion uppercase mb-1">01 // Breakout Logic &amp; Execution Mechanics</div>
-          <h3 class="text-xl font-bold text-white mb-2">Multi-Timeframe Gold Trend &amp; Zone Breakout</h3>
-          <p class="text-base text-slate-300 leading-relaxed">
-            Combines higher-timeframe Gold trend confirmation, dynamic volatility trend alignment, institutional supply &amp; demand zones, confirmed bar-close breakout (BOS), and automatic breakeven + ATR stop-loss protection.
-          </p>
-        </div>
+    <!-- 3 Marketplace Infographics Gallery -->
+    <div class="space-y-6">
+      <div class="bg-surface border border-hairline rounded-2xl overflow-hidden">
+        <img src="Nexus Zone Breakout 3.jpeg" alt="A Message From NZB — Nexus Zone Breakout Automated Algorithmic Advisor"
+             class="w-full h-auto object-cover" loading="lazy" />
       </div>
-
-      <div class="bg-surface border border-hairline rounded-2xl overflow-hidden flex flex-col justify-between">
-        <img src="Nexus Zone Breakout 2.jpeg" alt="NexusZone Breakout v5.6 Strategy Overview, Key Performance Metrics & Risk Management"
-             class="w-full h-auto object-cover border-b border-hairline" />
-        <div class="p-6">
-          <div class="font-mono text-xs text-bullion uppercase mb-1">02 // v5.6 Telemetry &amp; Risk Rules</div>
-          <h3 class="text-xl font-bold text-white mb-2">Annualized Growth &amp; Built-In Account Guards</h3>
-          <p class="text-base text-slate-300 leading-relaxed">
-            Tracks 102.5% annualized capital growth (+$2,050.72 net profit on $2,000), 2.20 profit factor, 72% win rate across 173 trades, 2% daily loss cap, max 5 trades/day, and dynamic balance-scaled lot sizing.
-          </p>
+      <div class="grid lg:grid-cols-2 gap-6">
+        <div class="bg-surface border border-hairline rounded-2xl overflow-hidden">
+          <img src="Nexus Zone Breakout 1.jpeg" alt="NexusZone Breakout Exclusively for Gold XAUUSD 15m Breakout Logic & Execution Mechanics"
+               class="w-full h-auto object-cover" loading="lazy" />
+          <div class="p-5 border-t border-hairline">
+            <div class="font-mono text-xs text-bullion uppercase">01 // Breakout Logic &amp; Mechanics</div>
+            <p class="text-sm text-zinc-300 mt-1">Higher-timeframe Gold trend confirmation + confirmed bar-close breakout (BOS) + auto-breakeven &amp; ATR stop-loss.</p>
+          </div>
+        </div>
+        <div class="bg-surface border border-hairline rounded-2xl overflow-hidden">
+          <img src="Nexus Zone Breakout 2.jpeg" alt="NexusZone Breakout v5.6 Strategy Overview, Key Performance Metrics & Risk Management"
+               class="w-full h-auto object-cover" loading="lazy" />
+          <div class="p-5 border-t border-hairline">
+            <div class="font-mono text-xs text-bullion uppercase">02 // v5.6 Audit &amp; Risk Rules</div>
+            <p class="text-sm text-zinc-300 mt-1">102.5% annualized growth (+$2,050.72 on $2,000), 2.20 profit factor, 72% win rate, 2% daily loss cap, max 5 trades/day.</p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Step-by-Step Onboarding Flow -->
+  <!-- 4. Step-by-Step Onboarding & Mississauga Office -->
   <section id="onboarding" class="max-w-7xl mx-auto px-6 py-16 border-t border-hairline">
-    <div class="max-w-3xl mb-12">
-      <span class="font-mono text-sm uppercase tracking-widest text-bullion">Direct Broker Onboarding</span>
-      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2 mb-3">Four-Step Account Activation</h2>
-      <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
-        You open and fund your account directly with <strong>TradeXN Brokers</strong> on the <strong>AlgoBars</strong> platform. Winners Circle does not collect your personal identity documents, banking details, or passwords.
+    <div class="max-w-3xl mb-10">
+      <span class="font-mono text-xs uppercase tracking-widest text-bullion">Direct Broker Onboarding</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-white mt-1.5 mb-3">
+        Four Steps to Go Live in the Cloud
+      </h2>
+      <p class="text-base text-zinc-300 leading-relaxed">
+        You register and fund directly with <strong>TradeXN Brokers</strong> on the <strong>AlgoBars</strong> platform. Winners Circle never collects your ID documents, banking details, or passwords.
       </p>
     </div>
 
     <div class="grid md:grid-cols-2 gap-6">
-      <div class="bg-surface border border-hairline p-7 rounded-2xl">
-        <div class="font-mono text-sm font-bold text-bullion mb-2">STEP 01 // PORTAL &amp; EMAIL VERIFICATION</div>
-        <h3 class="text-xl font-bold text-white mb-3">Click Sign Up &amp; Confirm Your Email</h3>
-        <p class="text-base text-slate-200 leading-relaxed">
-          Visit <a href="https://algobars.com/i/winnerscircle" target="_blank" rel="noopener noreferrer" class="text-bullion underline font-semibold">algobars.com/i/winnerscircle</a> and click <strong>&ldquo;Don&rsquo;t have an account? Sign up &rarr;&rdquo;</strong> at the bottom of the login card. Enter your email address to receive a verification link. Clicking that link displays a confirmation screen with a green check mark stating: <em>&ldquo;Winner Circle. Go back to Winner Circle. It has moved on to your details. You can close this page.&rdquo;</em>
+      <div class="bg-surface border border-hairline p-6 sm:p-7 rounded-2xl">
+        <div class="font-mono text-xs font-bold text-bullion mb-2">STEP 01 // EMAIL VERIFICATION</div>
+        <h3 class="text-xl font-bold text-white mb-2.5">Sign Up &amp; Confirm Your Email</h3>
+        <p class="text-base text-zinc-300 leading-relaxed">
+          Open <a href="https://algobars.com/i/winnerscircle" target="_blank" rel="noopener noreferrer" class="text-bullion underline font-semibold">algobars.com/i/winnerscircle</a> and click <strong>&ldquo;Don&rsquo;t have an account? Sign up &rarr;&rdquo;</strong>. Enter your email and click the verification link sent to your inbox—you will see a green check mark stating: <em>&ldquo;Winner Circle. Go back to Winner Circle. It has moved on to your details. You can close this page.&rdquo;</em>
         </p>
       </div>
 
-      <div class="bg-surface border border-hairline p-7 rounded-2xl">
-        <div class="font-mono text-sm font-bold text-bullion mb-2">STEP 02 // BROKER PROFILE &amp; REFERRAL CODE</div>
-        <h3 class="text-xl font-bold text-white mb-3">Enter Your Details &amp; Code: <span class="font-mono text-bullionLight">KEEPITSIMPLE</span></h3>
-        <p class="text-base text-slate-200 leading-relaxed">
-          Close the verification tab and return to your original signup page where the <strong>&ldquo;Your details&rdquo;</strong> form is open. Enter your Full Name, Username, Phone Number, and Password for <strong>TradeXN</strong>. <strong>Important:</strong> Enter the referral code <span class="font-mono font-bold text-bullion bg-bullion/15 border border-bullion/40 px-2.5 py-0.5 rounded">KEEPITSIMPLE</span> in the Referral Code box before clicking <strong>Create account</strong>. See the <a href="https://algobars.com/guide#g-account-profile" target="_blank" rel="noopener noreferrer" class="text-bullion underline">Account &amp; Profile Guide</a>.
+      <div class="bg-surface border border-hairline p-6 sm:p-7 rounded-2xl">
+        <div class="font-mono text-xs font-bold text-bullion mb-2">STEP 02 // PROFILE &amp; REFERRAL CODE</div>
+        <h3 class="text-xl font-bold text-white mb-2.5">Enter Details &amp; Code: <span class="font-mono text-bullionLight">KEEPITSIMPLE</span></h3>
+        <p class="text-base text-zinc-300 leading-relaxed">
+          Return to your original signup tab where <strong>&ldquo;Your details&rdquo;</strong> is open. Enter your Full Name, Username, Phone Number, and Password for <strong>TradeXN</strong>, and enter referral code <button type="button" data-copy="KEEPITSIMPLE" class="copy-code-btn font-mono font-bold text-bullion bg-bullion/15 border border-goldLine px-2 py-0.5 rounded cursor-pointer">KEEPITSIMPLE</button> before clicking <strong>Create account</strong>. See <a href="https://algobars.com/guide#g-account-profile" target="_blank" rel="noopener noreferrer" class="text-bullion underline">Account &amp; Profile Guide</a>.
         </p>
       </div>
 
-      <div class="bg-surface border border-hairline p-7 rounded-2xl">
-        <div class="font-mono text-sm font-bold text-bullion mb-2">STEP 03 // CAPITALIZATION</div>
-        <h3 class="text-xl font-bold text-white mb-3">Fund Your Live Account ($2,000+ USD)</h3>
-        <p class="text-base text-slate-200 leading-relaxed">
-          Complete broker verification directly with TradeXN and fund your account with a minimum of <strong>$2,000 USD</strong> via card, digital wallet, crypto transfer, or bank convert option. Because NexusZone Breakout starts at <strong>0.01 lot per $2,000</strong>, it will not deploy below $2,000. Review the <a href="https://algobars.com/guide#g-wallet-deposits" target="_blank" rel="noopener noreferrer" class="text-bullion underline">Wallet &amp; Deposits Guide</a>.
+      <div class="bg-surface border border-hairline p-6 sm:p-7 rounded-2xl">
+        <div class="font-mono text-xs font-bold text-bullion mb-2">STEP 03 // ACCOUNT FUNDING</div>
+        <h3 class="text-xl font-bold text-white mb-2.5">Deposit $2,000+ USD</h3>
+        <p class="text-base text-zinc-300 leading-relaxed">
+          Complete KYC directly with TradeXN and fund your account with at least <strong>$2,000 USD</strong> via card, wallet, crypto transfer, or bank convert option. Because NZB starts at <strong>0.01 lot per $2,000</strong>, it will not deploy below $2,000. See <a href="https://algobars.com/guide#g-wallet-deposits" target="_blank" rel="noopener noreferrer" class="text-bullion underline">Wallet &amp; Deposits Guide</a>.
         </p>
       </div>
 
-      <div class="bg-surface border border-hairline p-7 rounded-2xl">
-        <div class="font-mono text-sm font-bold text-bullion mb-2">STEP 04 // CLOUD DEPLOYMENT</div>
-        <h3 class="text-xl font-bold text-white mb-3">Email Username &amp; Deploy in the Cloud</h3>
-        <p class="text-base text-slate-200 leading-relaxed">
-          Email your new <strong>AlgoBars / TradeXN username</strong> to <a href="mailto:hello@winnerscircle.gold" class="text-bullion underline font-semibold">hello@winnerscircle.gold</a>. Once we verify your affiliate registration, we unlock <strong>NexusZone Breakout</strong> on your portal—enter your Max Drawdown ($400 per $2,000) and click Deploy. Follow the <a href="https://algobars.com/guide#cat-start-here" target="_blank" rel="noopener noreferrer" class="text-bullion underline">Start Here Guide</a> anytime.
+      <div class="bg-surface border border-hairline p-6 sm:p-7 rounded-2xl">
+        <div class="font-mono text-xs font-bold text-bullion mb-2">STEP 04 // CLOUD DEPLOYMENT</div>
+        <h3 class="text-xl font-bold text-white mb-2.5">Email Username &amp; Click Deploy</h3>
+        <p class="text-base text-zinc-300 leading-relaxed">
+          Email your new <strong>AlgoBars / TradeXN username</strong> to <a href="mailto:hello@winnerscircle.gold" class="text-bullion underline font-semibold">hello@winnerscircle.gold</a>. Once we verify your partner linkage, we unlock <strong>NexusZone Breakout</strong>—enter your Max Drawdown ($400 per $2,000) and click Deploy. See <a href="https://algobars.com/guide#cat-start-here" target="_blank" rel="noopener noreferrer" class="text-bullion underline">Start Here Guide</a>.
         </p>
       </div>
     </div>
 
-    <!-- Sponsorship & In-Person Office Walk-In Banners -->
-    <div class="mt-8 grid lg:grid-cols-2 gap-6">
-      <div class="bg-elevated border border-bullion/40 rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-5">
-        <p class="text-base sm:text-lg text-slate-100 leading-relaxed">
-          <strong>NexusZone Breakout</strong> is provided completely free of cost because it is sponsored by <strong>TradeXN Brokers</strong> and <strong>Algobars trading platform</strong> (or available at $29/month via our Founders Discount tier). To ensure uninterrupted free sponsored operation on your account, your trading account must remain linked under our official Winners Circle affiliate link.
+    <!-- In-Person Mississauga Office Walk-In Card -->
+    <div class="mt-6 bg-surface border border-goldLine rounded-2xl p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div>
+        <span class="font-mono text-xs uppercase tracking-widest text-bullion">Prefer In-Person Walkthrough?</span>
+        <h3 class="font-display text-xl sm:text-2xl font-bold text-white mt-1">
+          Visit the AlgoBars.com Office in Mississauga
+        </h3>
+        <p class="text-base text-zinc-300 mt-2 leading-relaxed">
+          <strong>Address:</strong> AlgoBars.com, 1325 Eglinton Ave E, Unit 209, Mississauga, ON L4W 4L9, Canada &bull;
+          <strong>Hours:</strong> Open 7 days a week, 11:00 AM – 5:00 PM.
+          <span class="text-bullionLight font-medium">Bring your laptop and mouse with you for easy, hands-on learning.</span>
         </p>
-        <div>
-          <a href="https://algobars.com/i/winnerscircle" target="_blank" rel="noopener noreferrer"
-             class="inline-block bg-bullion hover:bg-bullionLight text-obsidian font-bold text-base px-6 py-3 rounded-xl transition">
-            Sign Up With Code KEEPITSIMPLE &rarr;
-          </a>
-        </div>
       </div>
-
-      <div class="bg-surface border border-bullion/40 rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-4">
-        <div>
-          <div class="font-mono text-xs uppercase tracking-widest text-bullion mb-1">In-Person Onboarding &amp; Learning</div>
-          <h3 class="text-xl font-bold text-white mb-2">Visit the AlgoBars.com Office in Mississauga</h3>
-          <p class="text-base text-slate-200 leading-relaxed">
-            <strong>Address:</strong> AlgoBars.com, 1325 Eglinton Ave E, Unit 209, Mississauga, ON L4W 4L9, Canada<br/>
-            <strong>Hours:</strong> Open 7 days a week &bull; 11:00 AM – 5:00 PM<br/>
-            <strong>Tip:</strong> You can bring a <strong>laptop and mouse</strong> with you for easy, hands-on learning.
-          </p>
-        </div>
-        <div class="text-sm font-mono text-bullionLight">
-          Walk-ins welcome daily (11 AM – 5 PM)
-        </div>
-      </div>
+      <a href="https://algobars.com/i/winnerscircle" target="_blank" rel="noopener noreferrer"
+         class="btn-tactile shrink-0 bg-bullion hover:bg-bullionLight text-obsidian font-bold text-base px-6 py-3.5 rounded-xl text-center">
+        Open Portal &rarr;
+      </a>
     </div>
   </section>
 
-  <!-- Funding, Payment Methods & Kraken Crypto Guide -->
+  <!-- 5. Funding & Payment Methods (60fps Sliding-Pill Tab Switcher) -->
   <section id="funding" class="max-w-7xl mx-auto px-6 py-16 border-t border-hairline">
-    <div class="max-w-3xl mb-10">
-      <span class="font-mono text-sm uppercase tracking-widest text-bullion">Direct Custody &amp; Payment Options</span>
-      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2 mb-3">How to Fund Your AlgoBars / TradeXN Account</h2>
-      <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
-        All deposits, crypto transfers, card payments, and withdrawals are handled <strong>directly between you, your payment provider (such as Kraken), and TradeXN / AlgoBars</strong>. Winners Circle never handles, holds, or processes your funds.
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+      <div class="max-w-2xl">
+        <span class="font-mono text-xs uppercase tracking-widest text-bullion">Direct Custody &amp; Transfers</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-white mt-1.5">
+          Funding Methods &amp; Kraken Crypto Guide
+        </h2>
+      </div>
+      <p class="text-sm sm:text-base text-zinc-400 max-w-md">
+        All deposits and withdrawals occur directly between you, your payment provider (such as Kraken), and TradeXN / AlgoBars. Winners Circle never holds client funds.
       </p>
     </div>
 
-    <div class="grid lg:grid-cols-3 gap-6 mb-8">
-      <div class="bg-surface border border-hairline p-7 rounded-2xl flex flex-col justify-between">
-        <div>
-          <div class="font-mono text-xs uppercase tracking-wider text-bullion mb-2">METHOD 01 // INSTANT CARD &amp; WALLETS</div>
-          <h3 class="text-xl font-bold text-white mb-3">Visa, Mastercard, Apple Pay &amp; Google Pay</h3>
-          <p class="text-base text-slate-200 leading-relaxed mb-4">
-            Inside the AlgoBars / TradeXN deposit portal, you can fund your wallet instantly using major debit/credit cards and digital wallets:
-          </p>
-          <ul class="space-y-2 text-base text-slate-300">
-            <li>&bull; <strong>Visa &amp; Mastercard</strong> (Debit / Credit)</li>
-            <li>&bull; <strong>Apple Pay &amp; Google Pay</strong> (Instant checkout)</li>
-          </ul>
-        </div>
-        <div class="mt-5 pt-4 border-t border-hairline text-sm">
-          <a href="https://algobars.com/guide#g-wallet-deposits" target="_blank" rel="noopener noreferrer" class="text-bullion underline font-semibold">
-            View Wallet &amp; Deposits Guide &rarr;
+    <!-- 60fps Shared-Element Pill Tab Bar -->
+    <div class="relative inline-grid grid-cols-3 bg-surface border border-hairline p-1.5 rounded-xl mb-6 w-full max-w-xl" role="tablist">
+      <div id="funding-pill" class="tab-pill-indicator absolute top-1.5 bottom-1.5 left-1.5 w-[calc(33.333%-4px)] bg-elevated border border-goldLine rounded-lg pointer-events-none"></div>
+      <button type="button" role="tab" aria-selected="true" data-tab="0"
+              class="funding-tab relative z-10 py-2.5 px-3 text-xs sm:text-sm font-bold text-bullionLight text-center cursor-pointer transition-colors">
+        1. Instant Cards &amp; Wallets
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-tab="1"
+              class="funding-tab relative z-10 py-2.5 px-3 text-xs sm:text-sm font-bold text-zinc-400 hover:text-zinc-200 text-center cursor-pointer transition-colors">
+        2. Crypto via Kraken
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-tab="2"
+              class="funding-tab relative z-10 py-2.5 px-3 text-xs sm:text-sm font-bold text-zinc-400 hover:text-zinc-200 text-center cursor-pointer transition-colors">
+        3. Convert &amp; Bank
+      </button>
+    </div>
+
+    <!-- Tab Panels -->
+    <div class="bg-surface border border-hairline rounded-2xl p-6 sm:p-8 mb-6">
+      <!-- Panel 0: Cards -->
+      <div id="funding-panel-0" class="funding-panel space-y-4">
+        <div class="font-mono text-xs text-bullion uppercase">Instant Checkout Options</div>
+        <h3 class="text-2xl font-bold text-white">Visa, Mastercard, Apple Pay &amp; Google Pay</h3>
+        <p class="text-base text-zinc-300 leading-relaxed max-w-3xl">
+          Inside the AlgoBars / TradeXN deposit screen, select card or digital wallet checkout for immediate funding using <strong>Visa</strong>, <strong>Mastercard</strong>, <strong>Apple Pay</strong>, or <strong>Google Pay</strong>.
+        </p>
+        <div class="pt-2">
+          <a href="https://algobars.com/guide#g-wallet-deposits" target="_blank" rel="noopener noreferrer" class="text-bullion underline font-semibold text-base">
+            Open AlgoBars Wallet &amp; Deposits Guide &rarr;
           </a>
         </div>
       </div>
 
-      <div class="bg-surface border border-bullion/40 p-7 rounded-2xl flex flex-col justify-between">
-        <div>
-          <div class="font-mono text-xs uppercase tracking-wider text-bullion mb-2">METHOD 02 // CRYPTOCURRENCY TRANSFER</div>
-          <h3 class="text-xl font-bold text-white mb-3">Deposit Crypto via Kraken (Step-by-Step)</h3>
-          <p class="text-base text-slate-200 leading-relaxed mb-4">
-            AlgoBars / TradeXN accepts multiple cryptocurrencies across supported blockchain networks. To buy and transfer crypto via Kraken:
-          </p>
-          <ol class="space-y-2.5 text-sm sm:text-base text-slate-200 list-decimal list-inside">
-            <li><strong>Open a Kraken Account:</strong> Sign up using our invite link (<a href="https://proinvite.kraken.com/9f1e/eregb7dk" target="_blank" rel="noopener noreferrer" class="text-bullion underline font-semibold">proinvite.kraken.com/9f1e/eregb7dk</a>) to qualify for Kraken&rsquo;s referral bonus (<a href="https://www.kraken.com/ca/pro/referrals" target="_blank" rel="noopener noreferrer" class="text-slate-300 underline text-sm">official Kraken bonus terms</a>).</li>
-            <li><strong>Deposit &amp; Buy Crypto:</strong> Fund your Kraken account and purchase a supported coin (such as USDT or USDC).</li>
-            <li><strong>Match Coin &amp; Network:</strong> In AlgoBars / TradeXN Deposit, select the exact coin and matching network (e.g., ERC-20, TRC-20, Polygon, Arbitrum) and copy your deposit address.</li>
-            <li><strong>Send a Small Test Deposit First:</strong> If transferring crypto for the first time, <strong>always send the minimum small amount first</strong> to verify it arrives cleanly before sending your remaining funds.</li>
-          </ol>
-        </div>
-        <div class="mt-5 pt-4 border-t border-hairline flex flex-wrap gap-3 text-sm">
+      <!-- Panel 1: Kraken Crypto -->
+      <div id="funding-panel-1" class="funding-panel hidden space-y-5">
+        <div class="flex flex-wrap justify-between items-center gap-3">
+          <div>
+            <div class="font-mono text-xs text-bullion uppercase">Step-by-Step Crypto Funding</div>
+            <h3 class="text-2xl font-bold text-white mt-0.5">Buy &amp; Transfer Crypto via Kraken</h3>
+          </div>
           <a href="https://proinvite.kraken.com/9f1e/eregb7dk" target="_blank" rel="noopener noreferrer"
-             class="bg-elevated hover:bg-bullion hover:text-obsidian text-bullionLight font-bold px-4 py-2 rounded-lg border border-hairline transition">
-            Open Kraken Account &rarr;
-          </a>
-          <a href="https://algobars.com/guide#g-wallet-deposits" target="_blank" rel="noopener noreferrer"
-             class="text-bullion underline self-center font-semibold">
-            Deposit Guide
+             class="btn-tactile bg-bullion hover:bg-bullionLight text-obsidian font-bold text-sm px-5 py-2.5 rounded-lg">
+            Open Kraken Account (Referral Bonus) &rarr;
           </a>
         </div>
+
+        <ol class="grid md:grid-cols-2 gap-4 text-base text-zinc-200">
+          <li class="bg-obsidian border border-hairline p-4 rounded-xl">
+            <strong class="text-bullion block mb-1">1. Open Kraken via Invite Link</strong>
+            Register at <a href="https://proinvite.kraken.com/9f1e/eregb7dk" target="_blank" rel="noopener noreferrer" class="text-bullion underline">proinvite.kraken.com/9f1e/eregb7dk</a> to qualify for Kraken&rsquo;s new-user referral bonus (<a href="https://www.kraken.com/ca/pro/referrals" target="_blank" rel="noopener noreferrer" class="text-zinc-400 underline text-sm">official Kraken terms</a>).
+          </li>
+          <li class="bg-obsidian border border-hairline p-4 rounded-xl">
+            <strong class="text-bullion block mb-1">2. Purchase Supported Crypto</strong>
+            Deposit funds into your Kraken account and purchase a supported cryptocurrency such as <strong>USDT</strong> or <strong>USDC</strong>.
+          </li>
+          <li class="bg-obsidian border border-hairline p-4 rounded-xl">
+            <strong class="text-bullion block mb-1">3. Match Coin &amp; Blockchain Network</strong>
+            In AlgoBars / TradeXN Deposit, pick the exact coin and matching network (e.g., TRC-20, ERC-20, Polygon, Arbitrum) and copy your deposit address.
+          </li>
+          <li class="bg-obsidian border border-rose-500/40 p-4 rounded-xl">
+            <strong class="text-rose-400 block mb-1">4. Send a Small Minimum Test First</strong>
+            If sending crypto for the first time, <strong>always send the minimum small test amount first</strong> to confirm arrival before transferring your remaining balance.
+          </li>
+        </ol>
       </div>
 
-      <div class="bg-surface border border-hairline p-7 rounded-2xl flex flex-col justify-between">
-        <div>
-          <div class="font-mono text-xs uppercase tracking-wider text-bullion mb-2">METHOD 03 // BANK &amp; CONVERT</div>
-          <h3 class="text-xl font-bold text-white mb-3">Convert Option &amp; Bank Transfers</h3>
-          <p class="text-base text-slate-200 leading-relaxed mb-4">
-            Prefer funding from a bank account or converting fiat directly into trading balance? Inside the AlgoBars / TradeXN deposit dashboard, you can also select the <strong>Convert / Bank Transfer</strong> option.
-          </p>
-          <p class="text-base text-slate-300 leading-relaxed">
-            Processing timelines, supported currencies, and regional bank transfer instructions are maintained directly on the official TradeXN and AlgoBars portals so you always have current details.
-          </p>
-        </div>
-        <div class="mt-5 pt-4 border-t border-hairline space-y-2 text-sm">
-          <div>
-            <a href="https://tradexn.com/faqs/" target="_blank" rel="noopener noreferrer" class="text-bullion underline font-semibold">
-              TradeXN Deposit &amp; Withdrawal FAQs &rarr;
-            </a>
-          </div>
-          <div>
-            <a href="https://algobars.com/guide#g-wallet-deposits" target="_blank" rel="noopener noreferrer" class="text-slate-300 underline">
-              AlgoBars Wallet &amp; Deposits Guide &rarr;
-            </a>
-          </div>
+      <!-- Panel 2: Bank & Convert -->
+      <div id="funding-panel-2" class="funding-panel hidden space-y-4">
+        <div class="font-mono text-xs text-bullion uppercase">Bank &amp; Currency Conversion</div>
+        <h3 class="text-2xl font-bold text-white">Convert Option &amp; Bank Transfers</h3>
+        <p class="text-base text-zinc-300 leading-relaxed max-w-3xl">
+          Inside the AlgoBars / TradeXN deposit portal, you can also select the <strong>Convert / Bank Transfer</strong> pathway. Supported regions, settlement timelines, and fee schedules are maintained directly on TradeXN&rsquo;s official documentation.
+        </p>
+        <div class="flex flex-wrap gap-4 pt-2 text-base font-semibold">
+          <a href="https://tradexn.com/faqs/" target="_blank" rel="noopener noreferrer" class="text-bullion underline">
+            TradeXN Deposit &amp; Withdrawal FAQs &rarr;
+          </a>
+          <a href="https://algobars.com/guide#g-wallet-deposits" target="_blank" rel="noopener noreferrer" class="text-zinc-300 underline hover:text-bullion">
+            AlgoBars Wallet &amp; Deposits Guide &rarr;
+          </a>
         </div>
       </div>
     </div>
 
-    <div class="grid lg:grid-cols-2 gap-6">
-      <div class="bg-obsidian border border-rose-500/30 rounded-2xl p-6">
-        <h4 class="text-rose-400 font-bold uppercase tracking-wider text-sm mb-2">Important Crypto &amp; Network Transfer Notice</h4>
-        <p class="text-base text-slate-200 leading-relaxed">
-          When transferring cryptocurrency from Kraken (or any external wallet) to your AlgoBars / TradeXN deposit address, <strong>both the coin and the blockchain network must match</strong> (for example, sending USDT on TRC-20 to a TRC-20 address, or ERC-20 to an ERC-20 address). Sending funds over an unsupported or mismatched network can result in permanent loss. Always perform a small minimum test transfer first and review <a href="https://support.kraken.com/ca/articles/how-to-withdraw-cryptocurrencies-from-your-kraken-account" target="_blank" rel="noopener noreferrer" class="text-bullion underline">Kraken&rsquo;s Withdrawal Guide</a> and <a href="https://algobars.com/guide#g-wallet-deposits" target="_blank" rel="noopener noreferrer" class="text-bullion underline">AlgoBars Wallet Deposits</a> before moving larger amounts.
+    <!-- Broker Transparency Links Strip -->
+    <div class="bg-surface border border-hairline rounded-2xl p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div>
+        <div class="font-mono text-xs text-bullion uppercase">Broker Corporate &amp; Licensing Verification</div>
+        <p class="text-sm sm:text-base text-zinc-300 mt-1">
+          Verify TradeXN&rsquo;s live corporate registration, jurisdiction, terms, and integrated broker rules directly from official sources:
         </p>
       </div>
-
-      <div class="bg-surface border border-hairline rounded-2xl p-6">
-        <h4 class="text-bullion font-bold uppercase tracking-wider text-sm mb-2">Broker Corporate, Jurisdiction &amp; Licensing Links</h4>
-        <p class="text-base text-slate-200 leading-relaxed mb-4">
-          To ensure you always view current corporate registration, jurisdiction, and regulatory details directly from the source, please inspect TradeXN&rsquo;s official pages and AlgoBars&rsquo; Integrated Brokers guide:
-        </p>
-        <div class="flex flex-wrap gap-3 text-sm font-semibold">
-          <a href="https://tradexn.com/about-us/" target="_blank" rel="noopener noreferrer" class="bg-elevated hover:border-bullion border border-hairline text-bullionLight px-3.5 py-2 rounded-lg transition">
-            TradeXN About &amp; Registration &rarr;
-          </a>
-          <a href="https://tradexn.com/terms-and-conditions/" target="_blank" rel="noopener noreferrer" class="bg-elevated hover:border-bullion border border-hairline text-bullionLight px-3.5 py-2 rounded-lg transition">
-            TradeXN Terms &amp; Policies &rarr;
-          </a>
-          <a href="https://algobars.com/guide#g-integrated-brokers" target="_blank" rel="noopener noreferrer" class="bg-elevated hover:border-bullion border border-hairline text-bullionLight px-3.5 py-2 rounded-lg transition">
-            AlgoBars Integrated Brokers Guide &rarr;
-          </a>
-        </div>
+      <div class="flex flex-wrap gap-2.5 text-sm font-semibold shrink-0">
+        <a href="https://tradexn.com/about-us/" target="_blank" rel="noopener noreferrer" class="btn-tactile bg-elevated border border-hairline hover:border-bullion text-zinc-200 px-3.5 py-2 rounded-lg">
+          TradeXN About &rarr;
+        </a>
+        <a href="https://tradexn.com/terms-and-conditions/" target="_blank" rel="noopener noreferrer" class="btn-tactile bg-elevated border border-hairline hover:border-bullion text-zinc-200 px-3.5 py-2 rounded-lg">
+          Terms &amp; Policies &rarr;
+        </a>
+        <a href="https://algobars.com/guide#g-integrated-brokers" target="_blank" rel="noopener noreferrer" class="btn-tactile bg-elevated border border-hairline hover:border-bullion text-zinc-200 px-3.5 py-2 rounded-lg">
+          Integrated Brokers &rarr;
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- Full v5.6 Backtest Audit -->
-  <section id="performance" class="max-w-7xl mx-auto px-6 py-16 border-t border-hairline">
-    <div class="max-w-3xl mb-12">
-      <span class="font-mono text-sm uppercase tracking-widest text-bullion">AlgoBars Portal Audit // v5.6 Metrics</span>
-      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2 mb-3">1-Year Historical Backtest Results (v5.6)</h2>
-      <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
-        Evaluated on the AlgoBars portal on <strong>XAU/USD (15m)</strong> starting with <strong>$2,000 USD</strong> at <strong>0.01 lot</strong>, with realistic broker bid/ask spread embedded in every trade.
+  <!-- 6. Interactive Risk & Capital Scaling Calculator + 100-Tier Schedule -->
+  <section id="scaling" class="max-w-7xl mx-auto px-6 py-16 border-t border-hairline">
+    <div class="max-w-3xl mb-10">
+      <span class="font-mono text-xs uppercase tracking-widest text-bullion">Locked Position Sizing &amp; Drawdown Limits</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-white mt-1.5 mb-3">
+        Capital Scaling Schedule (0.01 to 1.00 Lot)
+      </h2>
+      <p class="text-base text-zinc-300 leading-relaxed">
+        Lot size is locked to your account balance at <strong>0.01 lot per $2,000 USD</strong> (continuing down to $1,500 to absorb normal drawdowns, and pausing below $1,500). Scale position size strictly by adjusting your balance in multiples of $2,000.
       </p>
     </div>
 
-    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-8 font-mono tabular-nums">
-      <div class="bg-surface border border-hairline p-5 rounded-2xl">
-        <div class="text-xs text-slate-400">NET PROFIT</div>
-        <div class="text-2xl font-bold text-emerald-400 mt-1">+$2,050.72</div>
-        <div class="text-xs text-slate-400 mt-1">+102.5% annualized</div>
+    <!-- Interactive Calculator -->
+    <div class="bg-surface border border-goldLine rounded-2xl p-6 sm:p-7 mb-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div>
+          <h3 class="text-xl font-bold text-white">Interactive Account Scaling Calculator</h3>
+          <p class="text-sm sm:text-base text-zinc-400 mt-0.5">Enter your deposit (minimum $2,000 USD) to see your exact settings and highlight your tier below.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <label for="calc-balance" class="text-sm sm:text-base font-semibold text-zinc-200">Balance (USD):</label>
+          <input id="calc-balance" type="number" min="2000" step="2000" value="2000"
+                 class="w-44 bg-obsidian border border-zinc-700 rounded-xl px-4 py-2.5 text-lg font-mono tabular-nums text-bullionLight font-bold focus:outline-none focus:border-bullion" />
+        </div>
       </div>
-      <div class="bg-surface border border-hairline p-5 rounded-2xl">
-        <div class="text-xs text-slate-400">PROFIT FACTOR</div>
-        <div class="text-2xl font-bold text-bullion mt-1">2.20</div>
-        <div class="text-xs text-slate-400 mt-1">Gross win / loss</div>
+
+      <div id="calc-warning" class="hidden mt-3 text-sm text-rose-400 font-semibold">
+        Minimum required starting balance is $2,000 USD. NZB will not deploy below $2,000.
       </div>
-      <div class="bg-surface border border-hairline p-5 rounded-2xl">
-        <div class="text-xs text-slate-400">WIN RATE</div>
-        <div class="text-2xl font-bold text-white mt-1">72%</div>
-        <div class="text-xs text-slate-400 mt-1">124 won / 49 lost</div>
+
+      <div class="grid sm:grid-cols-3 gap-4 mt-6 pt-6 border-t border-hairline font-mono tabular-nums">
+        <div class="bg-obsidian p-5 rounded-xl border border-hairline">
+          <div class="text-xs text-zinc-400 font-sans">Auto-Locked Lot Size</div>
+          <div id="calc-lot" class="text-2xl font-bold text-bullion mt-1">0.01 lot</div>
+          <div class="text-xs text-zinc-500 font-sans mt-1">0.01 lot per full $2,000</div>
+        </div>
+        <div class="bg-obsidian p-5 rounded-xl border border-hairline">
+          <div class="text-xs text-zinc-400 font-sans">Built-In Daily Loss Cap (2%)</div>
+          <div id="calc-daily" class="text-2xl font-bold text-white mt-1">$40.00 / day</div>
+          <div class="text-xs text-zinc-500 font-sans mt-1">Pauses until next day if hit</div>
+        </div>
+        <div class="bg-obsidian p-5 rounded-xl border border-hairline">
+          <div class="text-xs text-zinc-400 font-sans">Enter in Max Drawdown Field (20%)</div>
+          <div id="calc-maxdd" class="text-2xl font-bold text-emerald-400 mt-1">$400.00</div>
+          <div class="text-xs text-zinc-500 font-sans mt-1">User-entered value on Deploy</div>
+        </div>
       </div>
-      <div class="bg-surface border border-hairline p-5 rounded-2xl">
-        <div class="text-xs text-slate-400">MAX DRAWDOWN</div>
-        <div class="text-2xl font-bold text-rose-400 mt-1">-$371.28</div>
-        <div class="text-xs text-slate-400 mt-1">-10.0% (under $400 cap)</div>
+    </div>
+
+    <!-- 100-Tier Table -->
+    <div class="bg-surface border border-hairline rounded-2xl overflow-hidden">
+      <div class="p-5 sm:p-6 border-b border-hairline flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-white">Complete 100-Tier Scaling Schedule ($2,000 to $200,000)</h3>
+          <p class="text-xs sm:text-sm text-zinc-400">Scroll to inspect all tiers from 0.01 lot up to 1.00 lot.</p>
+        </div>
+        <span class="font-mono text-xs font-semibold text-bullion bg-bullion/10 px-3 py-1.5 rounded-full">
+          $2,000 : 0.01 LOT : $40 DAILY : $400 MAX DD
+        </span>
       </div>
-      <div class="bg-surface border border-hairline p-5 rounded-2xl">
-        <div class="text-xs text-slate-400">SHARPE / SORTINO</div>
-        <div class="text-2xl font-bold text-bullion
+      <div id="scaling-scroll-box" class="max-h-80 overflow-y-auto">
+        <table class="w-full text-left border-collapse text-sm sm:text-base font-mono tabular-nums">
+          <thead class="sticky top-0 bg-elevated text-zinc-200 text-xs font-sans uppercase">
+            <tr>
+              <th class="p-3.5 sm:p-4">Lot Size (Auto)</th>
+              <th class="p-3.5 sm:p-4">Account Size (USD)</th>
+              <th class="p-3.5 sm:p-4">Daily Loss Cap (2%)</th>
+              <th class="p-3.5 sm:p-4">User Max Drawdown (20%)</th>
+            </tr>
+          </thead>
+          <tbody id="scaling-table-body" class="divide-y divide-zinc-800/80 text-zinc-200">
+            <tr class="bg-bullion/10"><td class="p-3.5 sm:p-4 font-bold text-bullion">0.01 lot</td><td class="p-3.5 sm:p-4 font-semibold text-white">$2,000 USD</td><td class="p-3.5 sm:p-4">$40 (2%)</td><td class="p-3.5 sm:p-4 font-semibold text-emerald-400">$400 (20%)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Trader Education Blog & Free Resources -->
+  <section id="journal" class="max-w-7xl mx-auto px-6 py-16 border-t border-hairline">
+    <div class="max-w-3xl mb-10">
+      <span class="font-mono text-xs uppercase tracking-widest text-bullion">Desk Research &amp; Education</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-white mt-1.5 mb-3">
+        Trading Guides &amp; Free Learning Hub
+      </h2>
+      <p class="text-base text-zinc-300">
+        Read our core desk guides on Gold risk management, algorithmic strategy architecture, and trading psychology.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6 mb-10">
+      <article class="bg-surface border border-hairline rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:border-goldLine transition">
+        <div>
+          <span class="font-mono text-xs uppercase text-bullion">01 // COMMODITY RISK</span>
+          <h3 class="text-xl font-bold text-white mt-2 mb-2.5 leading-snug">
+            Risk Management in Gold Trading: Survival Before Profit
+          </h3>
+          <p class="text-sm sm:text-base text-zinc-400 leading-relaxed mb-6">
+            Position sizing math, ATR-based stop-losses, daily circuit breakers, and drawdown recovery asymmetry.
+          </p>
+        </div>
+        <button type="button" data-blog="0" class="open-blog-btn btn-tactile w-full bg-elevated hover:bg-bullion hover:text-obsidian text-bullionLight font-bold py-3 px-4 rounded-xl border border-hairline text-sm sm:text-base cursor-pointer">
+          Read Article &rarr;
+        </button>
+      </article>
+
+      <article class="bg-surface border border-hairline rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:border-goldLine transition">
+        <div>
+          <span class="font-mono text-xs uppercase text-bullion">02 // AUTOMATION</span>
+          <h3 class="text-xl font-bold text-white mt-2 mb-2.5 leading-snug">
+            How Algorithmic Strategies Work in Modern Markets
+          </h3>
+          <p class="text-sm sm:text-base text-zinc-400 leading-relaxed mb-6">
+            Multi-timeframe trend filtering, spread-realistic backtesting, avoiding curve-fitting, and cloud execution.
+          </p>
+        </div>
+        <button type="button" data-blog="1" class="open-blog-btn btn-tactile w-full bg-elevated hover:bg-bullion hover:text-obsidian text-bullionLight font-bold py-3 px-4 rounded-xl border border-hairline text-sm sm:text-base cursor-pointer">
+          Read Article &rarr;
+        </button>
+      </article>
+
+      <article class="bg-surface border border-hairline rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:border-goldLine transition">
+        <div>
+          <span class="font-mono text-xs uppercase text-bullion">03 // PSYCHOLOGY</span>
+          <h3 class="text-xl font-bold text-white mt-2 mb-2.5 leading-snug">
+            Trading Psychology: Conquering Fear &amp; Early Exits
+          </h3>
+          <p class="text-sm sm:text-base text-zinc-400 leading-relaxed mb-6">
+            Why cutting winners early destroys expectancy and how to think in 100-trade probabilities.
+          </p>
+        </div>
+        <button type="button" data-blog="2" class="open-blog-btn btn-tactile w-full bg-elevated hover:bg-bullion hover:text-obsidian text-bullionLight font-bold py-3 px-4 rounded-xl border border-hairline text-sm sm:text-base cursor-pointer">
+          Read Article &rarr;
+        </button>
+      </article>
+    </div>
+
+    <!-- Curated External Training Links -->
+    <div class="bg-surface border border-hairline rounded-2xl p-6">
+      <div class="font-mono text-xs uppercase tracking-widest text-bullion mb-4">Free External Trading Resources</div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+        <a href="https://algobars.tradexn.com/ai/explore/adm33c156b387/risk-management-essentials-trade-with-a-plan" target="_blank" rel="noopener noreferrer"
+           class="bg-obsidian border border-hairline hover:border-bullion p-4 rounded-xl transition block">
+          <div class="font-bold text-bullionLight mb-1">AlgoBars Risk Essentials</div>
+          <p class="text-zinc-400">Position sizing, drawdown rules, and trading with a plan.</p>
+        </a>
+        <a href="https://www.babypips.com/learn/forex" target="_blank" rel="noopener noreferrer"
+           class="bg-obsidian border border-hairline hover:border-bullion p-4 rounded-xl transition block">
+          <div class="font-bold text-bullionLight mb-1">BabyPips School</div>
+          <p class="text-zinc-400">Free structured curriculum on market structure and risk.</p>
+        </a>
+        <a href="https://www.cmegroup.com/education.html" target="_blank" rel="noopener noreferrer"
+           class="bg-obsidian border border-hairline hover:border-bullion p-4 rounded-xl transition block">
+          <div class="font-bold text-bullionLight mb-1">CME Group Education</div>
+          <p class="text-zinc-400">Institutional gold market mechanics and macro drivers.</p>
+        </a>
+        <a href="https://www.investopedia.com/trading-4427765" target="_blank" rel="noopener noreferrer"
+           class="bg-obsidian border border-hairline hover:border-bullion p-4 rounded-xl transition block">
+          <div class="font-bold text-bullionLight mb-1">Investopedia Trading</div>
+          <p class="text-zinc-400">Reference guides on margin, leverage, and order execution.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog Reader Modal -->
+  <div id="blog-modal" class="hidden fixed inset-0 z-50 bg-obsidian/90 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-surface border border-goldLine rounded-2xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl">
+      <div class="p-6 border-b border-hairline flex justify-between items-start gap-4">
+        <div>
+          <span id="modal-tag" class="font-mono text-xs uppercase tracking-wider text-bullion"></span>
+          <h3 id="modal-title" class="font-display text-2xl font-bold text-white mt-1"></h3>
+        </div>
+        <button id="modal-close-x" type="button" class="text-zinc-400 hover:text-white text-3xl leading-none px-2">&times;</button>
+      </div>
+      <div id="modal-body" class="p-6 sm:p-8 overflow-y-auto space-y-5 text-base text-zinc-200 leading-relaxed"></div>
+      <div class="p-4 border-t border-hairline flex justify-between items-center bg-obsidian/70 rounded-b-2xl">
+        <span class="text-xs sm:text-sm text-zinc-400">Educational content only — not financial advice.</span>
+        <button id="modal-close-btn" type="button" class="btn-tactile bg-bullion hover:bg-bullionLight text-obsidian font-bold px-5 py-2 rounded-xl text-sm">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. Objection-Handling FAQs & Official AlgoBars Guide Directory -->
+  <section id="faq" class="max-w-4xl mx-auto px-6 py-16 border-t border-hairline">
+    <div class="mb-10">
+      <span class="font-mono text-xs uppercase tracking-widest text-bullion">Documentation &amp; Support</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-white mt-1.5 mb-2">
+        Frequently Asked Questions
+      </h2>
+      <p class="text-base text-zinc-300">
+        For any additional platform, wallet, or broker questions not covered below, refer directly to the official <a href="https://algobars.com/guide#cat-start-here" target="_blank" rel="noopener noreferrer" class="text-bullion underline font-semibold">AlgoBars Help Center Guide</a>.
+      </p>
+    </div>
+
+    <div class="space-y-3.5">
+      <details class="group bg-surface border border-hairline rounded-2xl p-6" open>
+        <summary class="flex justify-between items-center text-base sm:text-lg font-bold text-white cursor-pointer list-none">
+          <span>How much does NexusZone Breakout cost?</span>
+          <span class="text-bullion group-open:rotate-45 transition-transform text-2xl">+</span>
+        </summary>
+        <p class="text-base text-zinc-300 mt-3.5 leading-relaxed">
+          You have two choices: get it at <strong>$0/month (completely free)</strong> by joining through our official Winners Circle affiliate link (<a href="https://algobars.com/i/winnerscircle" target="_blank" rel="noopener noreferrer" class="text-bullion underline">algobars.com/i/winnerscircle</a>) with referral code <strong>KEEPITSIMPLE</strong> and meeting the $2,000 USD minimum deposit requirement (sponsored by TradeXN Brokers and AlgoBars), OR subscribe directly on the AlgoBars Marketplace at our <strong>$29/month Founders Discount Fee</strong>.
+        </p>
+      </details>
+
+      <details class="group bg-surface border border-hairline rounded-2xl p-6">
+        <summary class="flex justify-between items-center text-base sm:text-lg font-bold text-white cursor-pointer list-none">
+          <span>What happens after I click Sign Up on the Winners Circle portal?</span>
+          <span class="text-bullion group-open:rotate-45 transition-transform text-2xl">+</span>
+        </summary>
+        <p class="text-base text-zinc-300 mt-3.5 leading-relaxed">
+          After clicking <strong>Sign up &rarr;</strong> and entering your email address, you receive a verification email. Clicking the link confirms your email with a green check mark stating: <em>&ldquo;Winner Circle. Go back to Winner Circle. It has moved on to your details. You can close this page.&rdquo;</em> Return to your original signup tab, enter your details for TradeXN, and enter referral code <strong>KEEPITSIMPLE</strong> before clicking <strong>Create account</strong>. See <a href="https://algobars.com/guide#g-account-profile" target="_blank" rel="noopener noreferrer" class="text-bullion underline">Account &amp; Profile Guide</a>.
+        </p>
+      </details>
+
+      <details class="group bg-surface border border-hairline rounded-2xl p-6">
+        <summary class="flex justify-between items-center text-base sm:text-lg font-bold text-white cursor-pointer list-none">
+          <span>What payment methods are accepted, and how do I fund via Kraken?</span>
+          <span class="text-bullion group-open:rotate-45 transition-transform text-2xl">+</span>
+        </summary>
+        <p class="text-base text-zinc-300 mt-3.5 leading-relaxed">
+          AlgoBars / TradeXN supports <strong>Visa, Mastercard, Apple Pay, Google Pay</strong>, a <strong>Convert / Bank Transfer</strong> option, and <strong>Cryptocurrency deposits</strong>. For crypto via Kraken, sign up at <a href="https://proinvite.kraken.com/9f1e/eregb7dk" target="_blank" rel="noopener noreferrer" class="text-bullion underline">proinvite.kraken.com/9f1e/eregb7dk</a>, match the exact coin and blockchain network in AlgoBars, and <strong>send a small minimum test transfer first</strong>. See <a href="https://algobars.com/guide#g-wallet-deposits" target="_blank" rel="noopener noreferrer" class="text-bullion underline">Wallet &amp; Deposits Guide</a>.
+        </p>
+      </details>
+
+      <details class="group bg-surface border border-hairline rounded-2xl p-6">
+        <summary class="flex justify-between items-center text-base sm:text-lg font-bold text-white cursor-pointer list-none">
+          <span>Where can I verify TradeXN registration and official AlgoBars guides?</span>
+          <span class="text-bullion group-open:rotate-45 transition-transform text-2xl">+</span>
+        </summary>
+        <p class="text-base text-zinc-300 mt-3.5 leading-relaxed">
+          Inspect live corporate and platform documentation directly at:<br/>
+          &bull; <a href="https://algobars.com/guide#cat-start-here" target="_blank" rel="noopener noreferrer" class="text-bullion underline">AlgoBars Start Here Guide</a><br/>
+          &bull; <a href="https://algobars.com/guide#g-wallet-deposits" target="_blank" rel="noopener noreferrer" class="text-bullion underline">AlgoBars Wallet &amp; Deposits Guide</a><br/>
+          &bull; <a href="https://algobars.com/guide#g-account-profile" target="_blank" rel="noopener noreferrer" class="text-bullion underline">AlgoBars Account &amp; Profile Guide</a><br/>
+          &bull; <a href="https://algobars.com/guide#g-integrated-brokers" target="_blank" rel="noopener noreferrer" class="text-bullion underline">AlgoBars Integrated Brokers Guide</a><br/>
+          &bull; <a href="https://tradexn.com/about-us/" target="_blank" rel="noopener noreferrer" class="text-bullion underline">TradeXN Official About &amp; Registration</a> &amp; <a href="https://tradexn.com/faqs/" target="_blank" rel="noopener noreferrer" class="text-bullion underline">TradeXN FAQs</a>
+        </p>
+      </details>
+    </div>
+  </section>
+
+  <!-- 9. Final Conversion Callout & Risk Footer -->
+  <footer class="border-t border-hairline bg-surface mt-8">
+    <div class="max-w-7xl mx-auto px-6 py-14 space-y-8 text-sm sm:text-base text-zinc-300 leading-relaxed">
+      <!-- Final CTA Box -->
+      <div class="bg-obsidian border border-goldLine rounded-2xl p-7 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-bullion">Ready to Deploy?</span>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
+            Start Automated XAU/USD Execution Today
+          </h3>
+          <p class="text-zinc-400 mt-1.5">
+            Register with code <strong class="text-bullion">KEEPITSIMPLE</strong> for $0 sponsored access ($2,000+ min deposit) or choose the $29/mo Founders plan.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <a href="https://algobars.com/i/winnerscircle" target="_blank" rel="noopener noreferrer"
+             class="btn-tactile bg-bullion hover:bg-bullionLight text-obsidian font-bold px-6 py-3.5 rounded-xl">
+            Join Now &rarr;
+          </a>
+          <a href="https://algobars.tradexn.com/ai/explore/adm33c156b387/risk-management-essentials-trade-with-a-plan" target="_blank" rel="noopener noreferrer"
+             class="btn-tactile bg-elevated hover:border-bullion text-zinc-200 font-semibold px-5 py-3.5 rounded-xl border border-hairline">
+            Risk Guide &rarr;
+          </a>
+        </div>
+      </div>
+
+      <div class="space-y-4 text-xs sm:text-sm text-zinc-400">
+        <p>
+          <strong class="text-zinc-200">High-Risk Trading &amp; Non-Advisory Disclaimer:</strong> Trading leveraged Gold (XAU/USD) CFDs and foreign exchange carries substantial risk and can result in the loss of all invested capital. Every person trades strictly at their own risk. Winners Circle is not a registered financial advisor or broker-dealer; all metrics, backtest results, and articles are for educational purposes only and do not constitute financial advice.
+        </p>
+        <p>
+          <strong class="text-zinc-200">Custody, Pricing &amp; Affiliate Disclosure:</strong> NexusZone Breakout is available either via a $29/month Founders Discount subscription on AlgoBars or at $0/month when sponsored by TradeXN Brokers and AlgoBars through our official Winners Circle affiliate link (referral code <strong>KEEPITSIMPLE</strong>) with a minimum $2,000 USD deposit. All deposits, Kraken crypto transfers, card payments, and withdrawals occur directly between you and the respective financial/brokerage provider; Winners Circle never holds or processes client funds.
+        </p>
+      </div>
+
+      <div class="pt-5 border-t border-hairline flex flex-col sm:flex-row justify-between gap-2 text-xs sm:text-sm text-zinc-500">
+        <span>&copy; 2026 Winners Circle. All rights reserved.</span>
+        <span>Support: <a href="mailto:hello@winnerscircle.gold" class="underline hover:text-zinc-200">hello@winnerscircle.gold</a> &bull; Office: 1325 Eglinton Ave E Unit 209, Mississauga ON (7 Days, 11am–5pm)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Q&A Assistant Widget -->
+  <div id="nexus-chat-widget" class="fixed bottom-5 right-5 z-50">
+    <div id="chat-window" class="hidden w-80 sm:w-[26rem] bg-surface border border-goldLine rounded-2xl shadow-2xl overflow-hidden mb-3 flex flex-col max-h-[33rem]">
+      <div class="bg-elevated px-5 py-3.5 flex justify-between items-center border-b border-hairline">
+        <div>
+          <div class="text-sm font-bold text-bullion">NexusZone Assistant</div>
+          <div class="text-xs text-zinc-400">Pricing ($0 or $29/mo), Funding, Scaling &amp; Guides</div>
+        </div>
+        <button id="chat-close" type="button" class="text-zinc-400 hover:text-white text-2xl leading-none px-2">&times;</button>
+      </div>
+
+      <div id="chat-messages" class="p-4 space-y-3 overflow-y-auto text-sm leading-relaxed flex-1 bg-obsidian/85">
+        <div class="bg-elevated text-zinc-100 p-3.5 rounded-xl rounded-tl-none border border-hairline">
+          Hi! Ask me about <strong>NexusZone Breakout (NZB)</strong>—free sponsored access with code <strong>KEEPITSIMPLE</strong>, the <strong>$29/mo Founders Fee</strong>, Kraken crypto funding, or check the <a href="https://algobars.com/guide#cat-start-here" target="_blank" rel="noopener noreferrer" class="text-bullion underline">Official AlgoBars Guide</a>.
+        </div>
+      </div>
+
+      <div class="px-3 py-2 bg-surface border-t border-hairline flex flex-wrap gap-1.5">
+        <button type="button" class="quick-q text-xs font-semibold bg-elevated hover:bg-bullion hover:text-obsidian text-bullionLight px-2.5 py-1 rounded-full border border-hairline transition" data-q="How much does it cost and how do I sign up?">Free vs $29/mo</button>
+        <button type="button" class="quick-q text-xs font-semibold bg-elevated hover:bg-bullion hover:text-obsidian text-bullionLight px-2.5 py-1 rounded-full border border-hairline transition" data-q="How do I deposit with card or Kraken crypto?">Kraken &amp; Funding</button>
+        <button type="button" class="quick-q text-xs font-semibold bg-elevated hover:bg-bullion hover:text-obsidian text-bullionLight px-2.5 py-1 rounded-full border border-hairline transition" data-q="What are the v5.6 backtest results?">v5.6 Metrics</button>
+        <button type="button" class="quick-q text-xs font-semibold bg-elevated hover:bg-bullion hover:text-obsidian text-bullionLight px-2.5 py-1 rounded-full border border-hairline transition" data-q="Where is the office and AlgoBars guide?">Office &amp; Guide</button>
+      </div>
+
+      <form id="chat-form" class="p-3 bg-surface border-t border-hairline flex gap-2">
+        <input id="chat-input" type="text" placeholder="Ask a question..." autocomplete="off"
+               class="flex-1 bg-obsidian border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-bullion" />
+        <button type="submit" class="btn-tactile bg-bullion hover:bg-bullionLight text-obsidian font-bold px-4 py-2 rounded-xl text-sm">
+          Send
+        </button>
+      </form>
+    </div>
+
+    <button id="chat-toggle" type="button"
+            class="btn-tactile ml-auto flex items-center gap-2 bg-bullion hover:bg-bullionLight text-obsidian font-bold px-4 py-3 rounded-full shadow-xl">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+        <path fill-rule="evenodd" d="M18 10c0 3.866-3.582 7-8 7a8.841 8.841 0 01-4.083-.98L2 17l1.338-3.123C2.493 12.767 2 11.434 2 10c0-3.866 3.582-7 8-7s8 3.134 8 7zM7 9H5v2h2V9zm8 0h-2v2h2V9zM9 9h2v2H9V9z" clip-rule="evenodd" />
+      </svg>
+      <span class="text-sm font-bold">Ask NZB AI</span>
+    </button>
+  </div>
+
+  <!-- Core 60fps UI & Conversion Logic -->
+  <script>
+    (function () {
+      // 1. One-Click Referral Code Copy with Tactile Feedback
+      document.querySelectorAll('.copy-code-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const code = btn.getAttribute('data-copy') || 'KEEPITSIMPLE';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(code);
+          }
+          const badge = btn.querySelector('.copy-badge') || btn.querySelector('span:last-child');
+          if (badge) {
+            const orig = badge.textContent;
+            badge.textContent = 'Copied!';
+            badge.classList.add('text-emerald-400');
+            setTimeout(function () {
+              badge.textContent = orig;
+              badge.classList.remove('text-emerald-400');
+            }, 1600);
+          }
+        });
+      });
+
+      // 2. 60fps Shared-Element Pill Tab Switcher for Funding Methods
+      const tabs = document.querySelectorAll('.funding-tab');
+      const panels = document.querySelectorAll('.funding-panel');
+      const pill = document.getElementById('funding-pill');
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const idx = parseInt(tab.getAttribute('data-tab'), 10);
+          if (pill) {
+            pill.style.transform = 'translate3d(' + (idx * 100) + '%, 0, 0)';
+          }
+          tabs.forEach(function (t, i) {
+            const active = i === idx;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.classList.toggle('text-bullionLight', active);
+            t.classList.toggle('text-zinc-400', !active);
+          });
+          panels.forEach(function (p, i) {
+            p.classList.toggle('hidden', i !== idx);
+          });
+        });
+      });
+
+      // 3. Populate 100-Tier Scaling Schedule + Sync with Calculator
+      const tbody = document.getElementById('scaling-table-body');
+      function renderScalingTable(activeStep) {
+        if (!tbody) return;
+        let rowsHtml = '';
+        for (let step = 1; step <= 100; step++) {
+          const lot = (step * 0.01).toFixed(2);
+          const balance = step * 2000;
+          const dailyLoss = step * 40;
+          const maxDD = step * 400;
+          const isMatch = step === activeStep;
+          rowsHtml += `
+            <tr id="tier-row-${step}" class="${isMatch ? 'bg-bullion/15' : 'hover:bg-elevated/60'}">
+              <td class="p-3.5 sm:p-4 font-bold text-bullion">${lot} lot</td>
+              <td class="p-3.5 sm:p-4 font-semibold text-white">$${balance.toLocaleString()} USD</td>
+              <td class="p-3.5 sm:p-4 text-zinc-200">$${dailyLoss.toLocaleString()} (2%)</td>
+              <td class="p-3.5 sm:p-4 font-semibold text-emerald-400">$${maxDD.toLocaleString()} (20%)</td>
+            </tr>
+          `;
+        }
+        tbody.innerHTML = rowsHtml;
+      }
+      renderScalingTable(1);
+
+      const calcInput = document.getElementById('calc-balance');
+      const calcLot = document.getElementById('calc-lot');
+      const calcDaily = document.getElementById('calc-daily');
+      const calcMaxDD = document.getElementById('calc-maxdd');
+      const calcWarning = document.getElementById('calc-warning');
+
+      if (calcInput) {
+        calcInput.addEventListener('input', function () {
+          const val = parseFloat(calcInput.value) || 0;
+          if (val < 2000) {
+            calcWarning.classList.remove('hidden');
+            calcLot.textContent = '0.00 (Min $2,000)';
+            calcDaily.textContent = '$0.00';
+            calcMaxDD.textContent = '$0.00';
+            renderScalingTable(0);
+            return;
+          }
+          calcWarning.classList.add('hidden');
+          const steps = Math.floor(val / 2000);
+          const lot = (steps * 0.01).toFixed(2);
+          const daily = val * 0.02;
+          const maxdd = steps * 400;
+          calcLot.textContent = lot + ' lot';
+          calcDaily.textContent = '$' + daily.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' / day';
+          calcMaxDD.textContent = '$' + maxdd.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+          renderScalingTable(Math.min(steps, 100));
+        });
+      }
+
+      // 4. Blog Modal
+      const blogArticles = [
+        {
+          tag: "01 // COMMODITY RISK",
+          title: "Risk Management in Gold Trading: Survival Before Profit",
+          body: `
+            <p>In professional commodity trading, profitability is never the starting point—<strong>capital preservation is</strong>. Gold (XAU/USD) can move $25 to $60+ per ounce in a single session around macroeconomic releases or central bank decisions. Without strict position sizing, even a strong breakout setup can inflict severe account damage.</p>
+            <h4 class="text-lg font-bold text-bullion pt-2">1. Position Sizing by Formula</h4>
+            <p>Keep position size locked to account equity—such as 0.01 lot per $2,000 USD—so a normal sequence of five consecutive losses leaves over 90% of capital intact to capture the next sustained trend.</p>
+            <h4 class="text-lg font-bold text-bullion pt-2">2. ATR-Adjusted Stops &amp; Daily Circuit Breakers</h4>
+            <p>Anchoring stops beyond volatility noise using Average True Range (ATR) multiples and enforcing a 2% daily loss cap prevents abnormal chop or news spikes from compounding into deep drawdowns.</p>
+          `
+        },
+        {
+          tag: "02 // AUTOMATION",
+          title: "How Algorithmic Strategies Work in Modern Markets",
+          body: `
+            <p>Algorithmic trading uses pre-programmed rules to validate multi-timeframe trend conditions, size positions mathematically, and execute entries and exits without manual hesitation.</p>
+            <h4 class="text-lg font-bold text-bullion pt-2">1. Spread-Realistic Backtesting</h4>
+            <p>Authentic testing embeds bid/ask spreads on every entry and exit and evaluates signals strictly on closed bars to prevent look-ahead bias.</p>
+            <h4 class="text-lg font-bold text-bullion pt-2">2. Cloud-Native Execution</h4>
+            <p>Modern cloud platforms like AlgoBars execute strategy logic directly on server infrastructure linked to your broker—eliminating VPS fees, desktop terminal crashes, and local latency.</p>
+          `
+        },
+        {
+          tag: "03 // PSYCHOLOGY",
+          title: "Trading Psychology: Conquering Fear & Early Exits",
+          body: `
+            <p>Behavioral finance research shows humans feel the pain of a loss roughly twice as intensely as an equal gain—tempting discretionary traders to close winning trades early before take-profit targets are hit.</p>
+            <h4 class="text-lg font-bold text-bullion pt-2">Thinking in 100-Trade Probabilities</h4>
+            <p>In breakout strategies, letting winning trades reach full multi-R targets drives net annual expectancy. Rules-based automation removes emotional overrides so every setup plays out according to plan.</p>
+          `
+        }
+      ];
+
+      const modal = document.getElementById('blog-modal');
+      document.querySelectorAll('.open-blog-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const art = blogArticles[parseInt(btn.getAttribute('data-blog'), 10)];
+          if (!art || !modal) return;
+          document.getElementById('modal-tag').textContent = art.tag;
+          document.getElementById('modal-title').textContent = art.title;
+          document.getElementById('modal-body').innerHTML = art.body;
+          modal.classList.remove('hidden');
+          document.body.classList.add('overflow-hidden');
+        });
+      });
+      function closeBlog() {
+        if (!modal) return;
+        modal.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+      }
+      document.getElementById('modal-close-x').addEventListener('click', closeBlog);
+      document.getElementById('modal-close-btn').addEventListener('click', closeBlog);
+      modal.addEventListener('click', function (e) { if (e.target === modal) closeBlog(); });
+
+      // 5. Q&A Assistant
+      const chatToggle = document.getElementById('chat-toggle');
+      const chatWindow = document.getElementById('chat-window');
+      const chatClose = document.getElementById('chat-close');
+      const chatForm = document.getElementById('chat-form');
+      const chatInput = document.getElementById('chat-input');
+      const chatMessages = document.getElementById('chat-messages');
+
+      chatToggle.addEventListener('click', function () { chatWindow.classList.toggle('hidden'); });
+      chatClose.addEventListener('click', function () { chatWindow.classList.add('hidden'); });
+
+      const kb = [
+        {
+          keys: ['sign up', 'start', 'join', 'register', 'cost', 'fee', 'price', '29', 'free', 'keepitsimple'],
+          answer: 'Get <strong>NexusZone Breakout (NZB)</strong> either:<br/>1) <strong>FREE ($0/mo):</strong> Sign up at <strong>algobars.com/i/winnerscircle</strong> with code <strong>KEEPITSIMPLE</strong>, deposit $2,000+ USD, and email your username to <strong>hello@winnerscircle.gold</strong>.<br/>2) <strong>$29/mo Founders Fee:</strong> Subscribe directly via AlgoBars Marketplace.'
+        },
+        {
+          keys: ['fund', 'deposit', 'kraken', 'crypto', 'visa', 'mastercard', 'apple pay', 'google pay', 'card', 'bank', 'convert'],
+          answer: 'Fund on AlgoBars / TradeXN via <strong>Visa, Mastercard, Apple Pay, Google Pay</strong>, <strong>Convert / Bank Transfer</strong>, or <strong>Crypto</strong>. For Kraken crypto, use <a href="https://proinvite.kraken.com/9f1e/eregb7dk" target="_blank" rel="noopener noreferrer" class="text-bullion underline">proinvite.kraken.com/9f1e/eregb7dk</a>, match coin &amp; network, and send a <strong>small minimum test transfer first</strong>.'
+        },
+        {
+          keys: ['backtest', 'result', 'profit', 'win', 'metric', 'sharpe', 'v5.6', 'audit'],
+          answer: 'v5.6 Audit (XAU/USD 15m, $2,000 base): <strong>102.5% annualized growth (+$2,050.72 net)</strong>, <strong>173 trades</strong>, <strong>72% win rate (124W / 49L)</strong>, <strong>2.20 profit factor</strong>, <strong>4.13 Sharpe</strong>, <strong>6.27 Sortino</strong>, and <strong>-10.0% (-$371.28) max drawdown</strong>.'
+        },
+        {
+          keys: ['guide', 'office', 'mississauga', 'address', 'visit', 'laptop', 'hours'],
+          answer: 'Visit <strong>AlgoBars.com</strong> at <strong>1325 Eglinton Ave E, Unit 209, Mississauga, ON L4W 4L9</strong> (Open 7 days, 11am–5pm; bring your laptop &amp; mouse!). Official docs: <a href="https://algobars.com/guide#cat-start-here" target="_blank" rel="noopener noreferrer" class="text-bullion underline">algobars.com/guide</a>.'
+        }
+      ];
+
+      function appendMsg(html, isUser) {
+        const div = document.createElement('div');
+        div.className = isUser
+          ? 'bg-bullion text-obsidian font-semibold p-3 rounded-xl rounded-tr-none ml-8'
+          : 'bg-elevated text-zinc-100 p-3 rounded-xl rounded-tl-none mr-4 border border-hairline';
+        div.innerHTML = html;
+        chatMessages.appendChild(div);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+
+      function answerQuestion(q) {
+        appendMsg(q, true);
+        const lower = q.toLowerCase();
+        let bestMatch = null;
+        let bestScore = 0;
+        for (let i = 0; i < kb.length; i++) {
+          let score = 0;
+          for (let j = 0; j < kb[i].keys.length; j++) {
+            if (lower.indexOf(kb[i].keys[j]) !== -1) score++;
+          }
+          if (score > bestScore) { bestScore = score; bestMatch = kb[i].answer; }
+        }
+        setTimeout(function () {
+          appendMsg(bestMatch || 'For full platform, deposit, and broker details, visit the official <a href="https://algobars.com/guide#cat-start-here" target="_blank" rel="noopener noreferrer" class="text-bullion underline">AlgoBars Help Center Guide</a> or email <a href="mailto:hello@winnerscircle.gold" class="text-bullion underline">hello@winnerscircle.gold</a>.', false);
+        }, 160);
+      }
+
+      chatForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const q = chatInput.value.trim();
+        if (!q) return;
+        chatInput.value = '';
+        answerQuestion(q);
+      });
+
+      document.querySelectorAll('.quick-q').forEach(function (btn) {
+        btn.addEventListener('click', function () { answerQuestion(btn.getAttribute('data-q')); });
+      });
+    })();
+  </script>
+
+  <!-- Google Website Translator: English, Spanish, Urdu, Arabic, Hindi -->
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      if (window.google && google.translate) {
+        new google.translate.TranslateElement({
+          pageLanguage: 'en',
+          includedLanguages: 'en,es,ur,ar,hi',
+          autoDisplay: false
+        }, 'google_translate_element');
+      }
+    }
+  </script>
+  <script async defer src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+</body>
+</html>
+
