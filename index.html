@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Winners Circle | NexusZone Breakout (NZB) — Cloud Gold Execution</title>
+  <title>Winners Circle | NexusZone Breakout (NZB) — Developed by Aethelion Group Inc.</title>
 
-  <!-- Font In Logo Pairing: Space Grotesk (Geometric Display), Plus Jakarta Sans (Body), JetBrains Mono (Tabular Telemetry) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
@@ -60,7 +59,6 @@
       scroll-margin-top: 88px;
     }
 
-    /* 60fps GPU-Composited Staggered Entrances (MotionSites Physics) */
     @keyframes heroEnter {
       from {
         opacity: 0;
@@ -78,7 +76,6 @@
     .stagger-4 { animation: heroEnter 0.52s var(--ease-out-expo) 0.22s both; }
     .stagger-5 { animation: heroEnter 0.55s var(--ease-out-expo) 0.28s both; }
 
-    /* Tactile 60fps button press & hover */
     .btn-tactile {
       transition: transform 0.18s var(--ease-out-expo), background-color 0.2s ease, border-color 0.2s ease;
       will-change: transform;
@@ -90,13 +87,11 @@
       transform: scale3d(0.98, 0.98, 1);
     }
 
-    /* 60fps Shared-Element Pill Tab Slider */
     .tab-pill-indicator {
       transition: transform 0.32s var(--ease-out-expo);
       will-change: transform;
     }
 
-    /* Equity Curve SVG Draw */
     @keyframes drawCurve {
       from { stroke-dashoffset: 620; }
       to { stroke-dashoffset: 0; }
@@ -107,7 +102,6 @@
       animation: drawCurve 1.35s var(--ease-out-expo) 0.3s both;
     }
 
-    /* Accessibility: Respect OS Reduced Motion */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -154,7 +148,7 @@
           NZB CLOUD v5.6: ACTIVE
         </span>
         <span class="hidden sm:inline text-zinc-700">|</span>
-        <span class="hidden sm:inline">PAIR: <strong class="text-zinc-200">XAU/USD (15M)</strong></span>
+        <span class="hidden sm:inline">DEVELOPED BY <strong class="text-zinc-200">AETHELION GROUP INC.</strong></span>
       </div>
       <div class="flex items-center gap-4">
         <button type="button" data-copy="KEEPITSIMPLE" class="copy-code-btn inline-flex items-center gap-1.5 text-bullionLight hover:text-bullion transition cursor-pointer" title="Click to copy referral code">
@@ -162,8 +156,8 @@
           <span class="text-[11px] bg-elevated border border-goldLine px-1.5 py-0.5 rounded text-zinc-300">Copy</span>
         </button>
         <span class="hidden md:inline text-zinc-700">|</span>
-        <a href="https://algobars.com/guide#cat-start-here" target="_blank" rel="noopener noreferrer" class="hidden md:inline text-zinc-300 hover:text-bullion transition">
-          Platform Guide &rarr;
+        <a href="https://algobars.com/contact" target="_blank" rel="noopener noreferrer" class="hidden md:inline text-zinc-300 hover:text-bullion transition">
+          AlgoBars Support &rarr;
         </a>
       </div>
     </div>
@@ -177,9 +171,12 @@
           <rect x="14" y="2" width="16.97" height="16.97" rx="2" transform="rotate(45 14 2)" stroke="currentColor" stroke-width="2"/>
           <circle cx="14" cy="14" r="3.5" fill="currentColor"/>
         </svg>
-        <span class="font-display text-lg sm:text-xl font-bold tracking-tight text-white">
-          WINNERS<span class="text-bullion">CIRCLE</span>
-        </span>
+        <div class="flex flex-col">
+          <span class="font-display text-lg sm:text-xl font-bold tracking-tight text-white leading-none">
+            WINNERS<span class="text-bullion">CIRCLE</span>
+          </span>
+          <span class="text-[10px] font-mono tracking-wider text-zinc-400 uppercase mt-0.5">by Aethelion Group Inc.</span>
+        </div>
       </a>
 
       <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-zinc-300">
@@ -188,7 +185,7 @@
         <a href="#onboarding" class="hover:text-bullion transition">4-Step Setup</a>
         <a href="#funding" class="hover:text-bullion transition">Funding</a>
         <a href="#scaling" class="hover:text-bullion transition">Risk &amp; Scaling</a>
-        <a href="#journal" class="hover:text-bullion transition">Education</a>
+        <a href="#support-scope" class="hover:text-bullion transition">Support</a>
         <a href="#faq" class="hover:text-bullion transition">FAQs</a>
       </nav>
 
@@ -202,15 +199,14 @@
     </div>
   </header>
 
-  <!-- 1. Above-the-Fold Hero (Land-book Framing + MotionSites Stagger) -->
+  <!-- 1. Hero Section -->
   <section id="top" class="max-w-7xl mx-auto px-6 pt-12 pb-16 lg:pt-16 lg:pb-20">
     <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-      <!-- Left Conversion Column -->
       <div class="lg:col-span-7 space-y-6">
         <div class="stagger-1 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-goldLine bg-surface text-xs font-mono uppercase tracking-wider text-bullionLight">
-          <span>100% Cloud Gold Automation</span>
+          <span>Developed by Aethelion Group Inc.</span>
           <span class="text-bullion">&bull;</span>
-          <span>No VPS or MT4/MT5</span>
+          <span>AlgoBars Cloud</span>
         </div>
 
         <h1 class="stagger-2 font-display text-4xl sm:text-5xl lg:text-[3.35rem] font-bold tracking-[-0.025em] text-white leading-[1.08]">
@@ -218,10 +214,9 @@
         </h1>
 
         <p class="stagger-3 text-lg text-zinc-300 leading-relaxed max-w-2xl">
-          <strong>NexusZone Breakout (NZB)</strong> runs 24/5 in the AlgoBars cloud on <strong>XAU/USD (15m)</strong>—combining multi-timeframe trend filters, auto-breakeven locks, and a 2% daily circuit breaker for accounts starting at <strong>$2,000+ USD</strong>.
+          <strong>NexusZone Breakout (NZB)</strong> by <span class="text-bullionLight font-semibold">winnerscircle.gold</span> (developed by <strong>Aethelion Group Inc.</strong>) runs 24/5 in the <strong>AlgoBars</strong> trading platform cloud on <strong>XAU/USD (15m)</strong> with <strong>TradeXN</strong> as the integrated broker—built for disciplined accounts starting at <strong>$2,000+ USD</strong>.
         </p>
 
-        <!-- Primary CTA + 1-Click Referral Copy -->
         <div class="stagger-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
           <a href="https://algobars.com/i/winnerscircle" target="_blank" rel="noopener noreferrer"
              class="btn-tactile bg-bullion hover:bg-bullionLight text-obsidian font-bold text-base px-7 py-4 rounded-xl text-center shadow-lg shadow-bullion/10">
@@ -235,7 +230,6 @@
           </button>
         </div>
 
-        <!-- Compact Proof Strip -->
         <div class="stagger-5 pt-3 border-t border-hairline grid grid-cols-3 gap-4 max-w-lg font-mono tabular-nums">
           <div>
             <div class="text-xs text-zinc-400">MIN CAPITAL</div>
@@ -252,7 +246,7 @@
         </div>
       </div>
 
-      <!-- Right Visual Anchor: v5.6 Telemetry Bento Card -->
+      <!-- Right Visual Anchor: v5.6 Telemetry Card -->
       <div class="lg:col-span-5 stagger-4">
         <div class="bg-surface border border-goldLine rounded-2xl p-6 sm:p-7 shadow-2xl">
           <div class="flex justify-between items-center border-b border-hairline pb-4 mb-5">
@@ -280,7 +274,6 @@
             </div>
           </div>
 
-          <!-- Animated Equity Curve -->
           <div class="bg-obsidian border border-hairline rounded-xl p-4">
             <div class="flex justify-between text-xs font-mono text-zinc-400 mb-2 tabular-nums">
               <span>BASE: $2,000.00</span>
@@ -324,12 +317,11 @@
         </h2>
       </div>
       <p class="text-base text-zinc-400 max-w-md">
-        Deploy free under our broker sponsorship or subscribe directly on AlgoBars at our discounted Founders rate.
+        Deploy free under broker/platform sponsorship or subscribe directly on AlgoBars at our discounted Founders rate.
       </p>
     </div>
 
     <div class="grid lg:grid-cols-2 gap-6">
-      <!-- Free Affiliate Sponsored Plan -->
       <div class="bg-surface border-2 border-bullion rounded-2xl p-7 sm:p-8 flex flex-col justify-between">
         <div>
           <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
@@ -348,7 +340,7 @@
           <ul class="space-y-3 text-base text-zinc-200 mb-8">
             <li class="flex gap-2.5"><span class="text-emerald-400 font-bold">&#10003;</span> <span>Register at <strong>algobars.com/i/winnerscircle</strong> with code <strong>KEEPITSIMPLE</strong></span></li>
             <li class="flex gap-2.5"><span class="text-emerald-400 font-bold">&#10003;</span> <span>Fund at least <strong>$2,000 USD</strong> (0.01 lot per $2,000 auto-scaled)</span></li>
-            <li class="flex gap-2.5"><span class="text-emerald-400 font-bold">&#10003;</span> <span>100% cloud execution—no MT4/MT5, VPS, or open PC needed</span></li>
+            <li class="flex gap-2.5"><span class="text-emerald-400 font-bold">&#10003;</span> <span>100% cloud execution on AlgoBars—no MT4/MT5, VPS, or open PC needed</span></li>
             <li class="flex gap-2.5"><span class="text-emerald-400 font-bold">&#10003;</span> <span>Keep your trading account linked under our affiliate link for uninterrupted operation</span></li>
           </ul>
         </div>
@@ -358,7 +350,6 @@
         </a>
       </div>
 
-      <!-- $29/mo Founders Discount Plan -->
       <div class="bg-surface border border-hairline rounded-2xl p-7 sm:p-8 flex flex-col justify-between">
         <div>
           <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
@@ -397,11 +388,10 @@
         Disciplined Gold Execution Without Emotional Interference
       </h2>
       <p class="text-base text-zinc-300 leading-relaxed">
-        Built for disciplined traders starting with <strong>$2,000+ USD</strong> who want steady, rule-based XAU/USD trend capture—never grid averaging or martingale doubling.
+        Developed by <strong>Aethelion Group Inc.</strong> for disciplined traders starting with <strong>$2,000+ USD</strong> who want steady, rule-based XAU/USD trend capture—never grid averaging or martingale doubling.
       </p>
     </div>
 
-    <!-- Fit Notice + NZB Manifesto Bento -->
     <div class="grid lg:grid-cols-12 gap-6 mb-8">
       <div class="lg:col-span-5 bg-surface border border-rose-500/30 rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
         <div>
@@ -452,15 +442,15 @@
     </div>
   </section>
 
-  <!-- 4. Step-by-Step Onboarding & Mississauga Office -->
+  <!-- 4. Step-by-Step Onboarding & AlgoBars Mississauga Office -->
   <section id="onboarding" class="max-w-7xl mx-auto px-6 py-16 border-t border-hairline">
     <div class="max-w-3xl mb-10">
-      <span class="font-mono text-xs uppercase tracking-widest text-bullion">Direct Broker Onboarding</span>
+      <span class="font-mono text-xs uppercase tracking-widest text-bullion">Direct Platform &amp; Broker Onboarding</span>
       <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-white mt-1.5 mb-3">
-        Four Steps to Go Live in the Cloud
+        Four Steps to Go Live on AlgoBars
       </h2>
       <p class="text-base text-zinc-300 leading-relaxed">
-        You register and fund directly with <strong>TradeXN Brokers</strong> on the <strong>AlgoBars</strong> platform. Winners Circle never collects your ID documents, banking details, or passwords.
+        <strong>AlgoBars</strong> is the cloud trading platform and <strong>TradeXN</strong> is the broker. Neither Winners Circle nor Aethelion Group Inc. collects your ID documents, banking details, or passwords.
       </p>
     </div>
 
@@ -485,7 +475,7 @@
         <div class="font-mono text-xs font-bold text-bullion mb-2">STEP 03 // ACCOUNT FUNDING</div>
         <h3 class="text-xl font-bold text-white mb-2.5">Deposit $2,000+ USD</h3>
         <p class="text-base text-zinc-300 leading-relaxed">
-          Complete KYC directly with TradeXN and fund your account with at least <strong>$2,000 USD</strong> via card, wallet, crypto transfer, or bank convert option. Because NZB starts at <strong>0.01 lot per $2,000</strong>, it will not deploy below $2,000. See <a href="https://algobars.com/guide#g-wallet-deposits" target="_blank" rel="noopener noreferrer" class="text-bullion underline">Wallet &amp; Deposits Guide</a>.
+          Complete KYC directly with <strong>TradeXN</strong> (the broker) and fund your account with at least <strong>$2,000 USD</strong> via card, wallet, crypto transfer, or bank convert option. Because NZB starts at <strong>0.01 lot per $2,000</strong>, it will not deploy below $2,000. See <a href="https://algobars.com/guide#g-wallet-deposits" target="_blank" rel="noopener noreferrer" class="text-bullion underline">Wallet &amp; Deposits Guide</a>.
         </p>
       </div>
 
@@ -493,32 +483,34 @@
         <div class="font-mono text-xs font-bold text-bullion mb-2">STEP 04 // CLOUD DEPLOYMENT</div>
         <h3 class="text-xl font-bold text-white mb-2.5">Email Username &amp; Click Deploy</h3>
         <p class="text-base text-zinc-300 leading-relaxed">
-          Email your new <strong>AlgoBars / TradeXN username</strong> to <a href="mailto:hello@winnerscircle.gold" class="text-bullion underline font-semibold">hello@winnerscircle.gold</a>. Once we verify your partner linkage, we unlock <strong>NexusZone Breakout</strong>—enter your Max Drawdown ($400 per $2,000) and click Deploy. See <a href="https://algobars.com/guide#cat-start-here" target="_blank" rel="noopener noreferrer" class="text-bullion underline">Start Here Guide</a>.
+          Email your new <strong>AlgoBars / TradeXN username</strong> to <a href="mailto:hello@winnerscircle.gold" class="text-bullion underline font-semibold">hello@winnerscircle.gold</a> so we can unlock <strong>NexusZone Breakout</strong> on your portal—then enter your Max Drawdown ($400 per $2,000) and click Deploy. For trading platform help, visit <a href="https://algobars.com/contact" target="_blank" rel="noopener noreferrer" class="text-bullion underline">algobars.com/contact</a>.
         </p>
       </div>
     </div>
 
-    <!-- In-Person Mississauga Office Walk-In Card -->
+    <!-- AlgoBars Mississauga Office Card (Clearly attributed to AlgoBars trading platform) -->
     <div class="mt-6 bg-surface border border-goldLine rounded-2xl p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
       <div>
-        <span class="font-mono text-xs uppercase tracking-widest text-bullion">Prefer In-Person Walkthrough?</span>
+        <span class="font-mono text-xs uppercase tracking-widest text-bullion">AlgoBars Trading Platform &bull; In-Person Office</span>
         <h3 class="font-display text-xl sm:text-2xl font-bold text-white mt-1">
-          Visit the AlgoBars.com Office in Mississauga
+          Visit the AlgoBars Mississauga Office
         </h3>
         <p class="text-base text-zinc-300 mt-2 leading-relaxed">
-          <strong>Address:</strong> AlgoBars.com, 1325 Eglinton Ave E, Unit 209, Mississauga, ON L4W 4L9, Canada &bull;
+          <strong>AlgoBars Office Address:</strong> 1325 Eglinton Ave E, Unit 209, Mississauga, ON L4W 4L9, Canada <em>(operated by AlgoBars trading platform, not Aethelion Group Inc. or WinnersCircle.gold)</em> &bull;
           <strong>Hours:</strong> Open 7 days a week, 11:00 AM – 5:00 PM.
-          <span class="text-bullionLight font-medium">Bring your laptop and mouse with you for easy, hands-on learning.</span>
+          <span class="text-bullionLight font-medium">Bring your laptop and mouse with you for easy, hands-on platform learning.</span>
         </p>
       </div>
-      <a href="https://algobars.com/i/winnerscircle" target="_blank" rel="noopener noreferrer"
-         class="btn-tactile shrink-0 bg-bullion hover:bg-bullionLight text-obsidian font-bold text-base px-6 py-3.5 rounded-xl text-center">
-        Open Portal &rarr;
-      </a>
+      <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+        <a href="https://algobars.com/contact" target="_blank" rel="noopener noreferrer"
+           class="btn-tactile bg-bullion hover:bg-bullionLight text-obsidian font-bold text-base px-6 py-3.5 rounded-xl text-center">
+          Contact AlgoBars &rarr;
+        </a>
+      </div>
     </div>
   </section>
 
-  <!-- 5. Funding & Payment Methods (60fps Sliding-Pill Tab Switcher) -->
+  <!-- 5. Funding & Payment Methods -->
   <section id="funding" class="max-w-7xl mx-auto px-6 py-16 border-t border-hairline">
     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
       <div class="max-w-2xl">
@@ -528,11 +520,10 @@
         </h2>
       </div>
       <p class="text-sm sm:text-base text-zinc-400 max-w-md">
-        All deposits and withdrawals occur directly between you, your payment provider (such as Kraken), and TradeXN / AlgoBars. Winners Circle never holds client funds.
+        All deposits and withdrawals occur directly between you, your payment provider (such as Kraken), <strong>AlgoBars</strong> (trading platform), and <strong>TradeXN</strong> (broker). Winners Circle and Aethelion Group Inc. never hold client funds.
       </p>
     </div>
 
-    <!-- 60fps Shared-Element Pill Tab Bar -->
     <div class="relative inline-grid grid-cols-3 bg-surface border border-hairline p-1.5 rounded-xl mb-6 w-full max-w-xl" role="tablist">
       <div id="funding-pill" class="tab-pill-indicator absolute top-1.5 bottom-1.5 left-1.5 w-[calc(33.333%-4px)] bg-elevated border border-goldLine rounded-lg pointer-events-none"></div>
       <button type="button" role="tab" aria-selected="true" data-tab="0"
@@ -549,9 +540,7 @@
       </button>
     </div>
 
-    <!-- Tab Panels -->
     <div class="bg-surface border border-hairline rounded-2xl p-6 sm:p-8 mb-6">
-      <!-- Panel 0: Cards -->
       <div id="funding-panel-0" class="funding-panel space-y-4">
         <div class="font-mono text-xs text-bullion uppercase">Instant Checkout Options</div>
         <h3 class="text-2xl font-bold text-white">Visa, Mastercard, Apple Pay &amp; Google Pay</h3>
@@ -565,7 +554,6 @@
         </div>
       </div>
 
-      <!-- Panel 1: Kraken Crypto -->
       <div id="funding-panel-1" class="funding-panel hidden space-y-5">
         <div class="flex flex-wrap justify-between items-center gap-3">
           <div>
@@ -598,7 +586,6 @@
         </ol>
       </div>
 
-      <!-- Panel 2: Bank & Convert -->
       <div id="funding-panel-2" class="funding-panel hidden space-y-4">
         <div class="font-mono text-xs text-bullion uppercase">Bank &amp; Currency Conversion</div>
         <h3 class="text-2xl font-bold text-white">Convert Option &amp; Bank Transfers</h3>
@@ -616,23 +603,23 @@
       </div>
     </div>
 
-    <!-- Broker Transparency Links Strip -->
+    <!-- Platform & Broker Official Links Strip -->
     <div class="bg-surface border border-hairline rounded-2xl p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
       <div>
-        <div class="font-mono text-xs text-bullion uppercase">Broker Corporate &amp; Licensing Verification</div>
+        <div class="font-mono text-xs text-bullion uppercase">Platform (AlgoBars) &amp; Broker (TradeXN) Verification</div>
         <p class="text-sm sm:text-base text-zinc-300 mt-1">
-          Verify TradeXN&rsquo;s live corporate registration, jurisdiction, terms, and integrated broker rules directly from official sources:
+          Verify TradeXN&rsquo;s corporate registration and licensing details or contact AlgoBars trading platform support directly:
         </p>
       </div>
       <div class="flex flex-wrap gap-2.5 text-sm font-semibold shrink-0">
         <a href="https://tradexn.com/about-us/" target="_blank" rel="noopener noreferrer" class="btn-tactile bg-elevated border border-hairline hover:border-bullion text-zinc-200 px-3.5 py-2 rounded-lg">
-          TradeXN About &rarr;
-        </a>
-        <a href="https://tradexn.com/terms-and-conditions/" target="_blank" rel="noopener noreferrer" class="btn-tactile bg-elevated border border-hairline hover:border-bullion text-zinc-200 px-3.5 py-2 rounded-lg">
-          Terms &amp; Policies &rarr;
+          TradeXN (Broker) Info &rarr;
         </a>
         <a href="https://algobars.com/guide#g-integrated-brokers" target="_blank" rel="noopener noreferrer" class="btn-tactile bg-elevated border border-hairline hover:border-bullion text-zinc-200 px-3.5 py-2 rounded-lg">
           Integrated Brokers &rarr;
+        </a>
+        <a href="https://algobars.com/contact" target="_blank" rel="noopener noreferrer" class="btn-tactile bg-elevated border border-goldLine hover:border-bullion text-bullionLight px-3.5 py-2 rounded-lg">
+          AlgoBars Contact &rarr;
         </a>
       </div>
     </div>
@@ -650,7 +637,6 @@
       </p>
     </div>
 
-    <!-- Interactive Calculator -->
     <div class="bg-surface border border-goldLine rounded-2xl p-6 sm:p-7 mb-6">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
         <div>
@@ -687,7 +673,6 @@
       </div>
     </div>
 
-    <!-- 100-Tier Table -->
     <div class="bg-surface border border-hairline rounded-2xl overflow-hidden">
       <div class="p-5 sm:p-6 border-b border-hairline flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -716,7 +701,66 @@
     </div>
   </section>
 
-  <!-- 7. Trader Education Blog & Free Resources -->
+  <!-- 7. Clear Support Scope & Entity Roles -->
+  <section id="support-scope" class="max-w-7xl mx-auto px-6 py-16 border-t border-hairline">
+    <div class="max-w-3xl mb-10">
+      <span class="font-mono text-xs uppercase tracking-widest text-bullion">Support Routing &amp; Corporate Roles</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-white mt-1.5 mb-3">
+        Who Handles What &amp; Where to Get Support
+      </h2>
+      <p class="text-base text-zinc-300 leading-relaxed">
+        <strong>Winners Circle (winnerscircle.gold)</strong> is developed by <strong>Aethelion Group Inc.</strong> We provide support strictly for questions related to the <strong>NexusZone Breakout (NZB)</strong> strategy and other products or services offered by Winners Circle and Aethelion Group Inc. All trading platform and trading-related questions are handled directly by <strong>AlgoBars</strong>.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Entity 1: Winners Circle / Aethelion Group Inc. -->
+      <div class="bg-surface border border-goldLine rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-wider text-bullion font-bold">Strategy Developer</span>
+          <h3 class="font-display text-xl font-bold text-white mt-1.5 mb-2">Winners Circle &amp; Aethelion Group Inc.</h3>
+          <p class="text-sm sm:text-base text-zinc-300 leading-relaxed mb-4">
+            Supports <strong>only</strong> questions related to the <strong>NexusZone Breakout</strong> strategy, strategy unlocking after signup, and any other products or services provided by Winners Circle and Aethelion Group Inc.
+          </p>
+        </div>
+        <div class="pt-4 border-t border-hairline text-sm">
+          <a href="mailto:hello@winnerscircle.gold" class="text-bullion underline font-semibold">hello@winnerscircle.gold &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Entity 2: AlgoBars Trading Platform -->
+      <div class="bg-surface border border-hairline rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-wider text-emerald-400 font-bold">Trading Platform</span>
+          <h3 class="font-display text-xl font-bold text-white mt-1.5 mb-2">AlgoBars.com</h3>
+          <p class="text-sm sm:text-base text-zinc-300 leading-relaxed mb-4">
+            Handles <strong>all trading platform and trading-related questions</strong>, cloud terminal settings, wallet deposits, and in-person visits at the <strong>AlgoBars Mississauga Office</strong> (1325 Eglinton Ave E, Unit 209, Mississauga, ON; 7 days, 11am–5pm).
+          </p>
+        </div>
+        <div class="pt-4 border-t border-hairline flex flex-wrap gap-3 text-sm">
+          <a href="https://algobars.com/contact" target="_blank" rel="noopener noreferrer" class="text-bullion underline font-semibold">algobars.com/contact &rarr;</a>
+          <a href="https://algobars.com/guide#cat-start-here" target="_blank" rel="noopener noreferrer" class="text-zinc-300 underline hover:text-bullion">Platform Guide</a>
+        </div>
+      </div>
+
+      <!-- Entity 3: TradeXN Broker -->
+      <div class="bg-surface border border-hairline rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-wider text-zinc-400 font-bold">Integrated Broker</span>
+          <h3 class="font-display text-xl font-bold text-white mt-1.5 mb-2">TradeXN Brokers</h3>
+          <p class="text-sm sm:text-base text-zinc-300 leading-relaxed mb-4">
+            Handles brokerage account opening, KYC identity verification, trade execution, spreads, leverage, and withdrawals.
+          </p>
+        </div>
+        <div class="pt-4 border-t border-hairline flex flex-wrap gap-3 text-sm">
+          <a href="https://tradexn.com/about-us/" target="_blank" rel="noopener noreferrer" class="text-bullion underline font-semibold">About TradeXN &rarr;</a>
+          <a href="https://tradexn.com/faqs/" target="_blank" rel="noopener noreferrer" class="text-zinc-300 underline hover:text-bullion">Broker FAQs</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Trader Education Blog & Free Resources -->
   <section id="journal" class="max-w-7xl mx-auto px-6 py-16 border-t border-hairline">
     <div class="max-w-3xl mb-10">
       <span class="font-mono text-xs uppercase tracking-widest text-bullion">Desk Research &amp; Education</span>
@@ -823,7 +867,7 @@
     </div>
   </div>
 
-  <!-- 8. Objection-Handling FAQs & Official AlgoBars Guide Directory -->
+  <!-- 9. FAQs & Official AlgoBars Guide Directory -->
   <section id="faq" class="max-w-4xl mx-auto px-6 py-16 border-t border-hairline">
     <div class="mb-10">
       <span class="font-mono text-xs uppercase tracking-widest text-bullion">Documentation &amp; Support</span>
@@ -831,28 +875,29 @@
         Frequently Asked Questions
       </h2>
       <p class="text-base text-zinc-300">
-        For any additional platform, wallet, or broker questions not covered below, refer directly to the official <a href="https://algobars.com/guide#cat-start-here" target="_blank" rel="noopener noreferrer" class="text-bullion underline font-semibold">AlgoBars Help Center Guide</a>.
+        For any trading platform or trading-related questions not answered below, please contact <a href="https://algobars.com/contact" target="_blank" rel="noopener noreferrer" class="text-bullion underline font-semibold">AlgoBars Support</a> or refer to the <a href="https://algobars.com/guide#cat-start-here" target="_blank" rel="noopener noreferrer" class="text-bullion underline font-semibold">AlgoBars Help Center Guide</a>.
       </p>
     </div>
 
     <div class="space-y-3.5">
       <details class="group bg-surface border border-hairline rounded-2xl p-6" open>
         <summary class="flex justify-between items-center text-base sm:text-lg font-bold text-white cursor-pointer list-none">
-          <span>How much does NexusZone Breakout cost?</span>
+          <span>Who developed Winners Circle, and who handles support?</span>
           <span class="text-bullion group-open:rotate-45 transition-transform text-2xl">+</span>
         </summary>
         <p class="text-base text-zinc-300 mt-3.5 leading-relaxed">
-          You have two choices: get it at <strong>$0/month (completely free)</strong> by joining through our official Winners Circle affiliate link (<a href="https://algobars.com/i/winnerscircle" target="_blank" rel="noopener noreferrer" class="text-bullion underline">algobars.com/i/winnerscircle</a>) with referral code <strong>KEEPITSIMPLE</strong> and meeting the $2,000 USD minimum deposit requirement (sponsored by TradeXN Brokers and AlgoBars), OR subscribe directly on the AlgoBars Marketplace at our <strong>$29/month Founders Discount Fee</strong>.
+          <strong>Winners Circle (winnerscircle.gold)</strong> is developed by <strong>Aethelion Group Inc.</strong> Winners Circle provides support <strong>only</strong> for questions related to the <strong>NexusZone Breakout (NZB)</strong> strategy and other products or services offered by Winners Circle and Aethelion Group Inc. (<a href="mailto:hello@winnerscircle.gold" class="text-bullion underline">hello@winnerscircle.gold</a>).<br/><br/>
+          <strong>AlgoBars</strong> is the trading platform and <strong>TradeXN</strong> is the broker. For all trading platform and trading-related questions—or to visit the <strong>AlgoBars Mississauga Office</strong> (1325 Eglinton Ave E, Unit 209, Mississauga, ON; 7 days, 11am–5pm)—please contact AlgoBars directly at <a href="https://algobars.com/contact" target="_blank" rel="noopener noreferrer" class="text-bullion underline font-semibold">algobars.com/contact</a>.
         </p>
       </details>
 
       <details class="group bg-surface border border-hairline rounded-2xl p-6">
         <summary class="flex justify-between items-center text-base sm:text-lg font-bold text-white cursor-pointer list-none">
-          <span>What happens after I click Sign Up on the Winners Circle portal?</span>
+          <span>How much does NexusZone Breakout cost?</span>
           <span class="text-bullion group-open:rotate-45 transition-transform text-2xl">+</span>
         </summary>
         <p class="text-base text-zinc-300 mt-3.5 leading-relaxed">
-          After clicking <strong>Sign up &rarr;</strong> and entering your email address, you receive a verification email. Clicking the link confirms your email with a green check mark stating: <em>&ldquo;Winner Circle. Go back to Winner Circle. It has moved on to your details. You can close this page.&rdquo;</em> Return to your original signup tab, enter your details for TradeXN, and enter referral code <strong>KEEPITSIMPLE</strong> before clicking <strong>Create account</strong>. See <a href="https://algobars.com/guide#g-account-profile" target="_blank" rel="noopener noreferrer" class="text-bullion underline">Account &amp; Profile Guide</a>.
+          You have two choices: get it at <strong>$0/month (completely free)</strong> by joining through our official Winners Circle affiliate link (<a href="https://algobars.com/i/winnerscircle" target="_blank" rel="noopener noreferrer" class="text-bullion underline">algobars.com/i/winnerscircle</a>) with referral code <strong>KEEPITSIMPLE</strong> and meeting the $2,000 USD minimum deposit requirement (sponsored by TradeXN Brokers and AlgoBars), OR subscribe directly on the AlgoBars Marketplace at our <strong>$29/month Founders Discount Fee</strong>.
         </p>
       </details>
 
@@ -868,11 +913,12 @@
 
       <details class="group bg-surface border border-hairline rounded-2xl p-6">
         <summary class="flex justify-between items-center text-base sm:text-lg font-bold text-white cursor-pointer list-none">
-          <span>Where can I verify TradeXN registration and official AlgoBars guides?</span>
+          <span>Where can I find AlgoBars guides and TradeXN broker registration details?</span>
           <span class="text-bullion group-open:rotate-45 transition-transform text-2xl">+</span>
         </summary>
         <p class="text-base text-zinc-300 mt-3.5 leading-relaxed">
-          Inspect live corporate and platform documentation directly at:<br/>
+          Inspect live platform and broker documentation directly at:<br/>
+          &bull; <a href="https://algobars.com/contact" target="_blank" rel="noopener noreferrer" class="text-bullion underline font-semibold">AlgoBars Contact &amp; Platform Support (algobars.com/contact)</a><br/>
           &bull; <a href="https://algobars.com/guide#cat-start-here" target="_blank" rel="noopener noreferrer" class="text-bullion underline">AlgoBars Start Here Guide</a><br/>
           &bull; <a href="https://algobars.com/guide#g-wallet-deposits" target="_blank" rel="noopener noreferrer" class="text-bullion underline">AlgoBars Wallet &amp; Deposits Guide</a><br/>
           &bull; <a href="https://algobars.com/guide#g-account-profile" target="_blank" rel="noopener noreferrer" class="text-bullion underline">AlgoBars Account &amp; Profile Guide</a><br/>
@@ -883,10 +929,9 @@
     </div>
   </section>
 
-  <!-- 9. Final Conversion Callout & Risk Footer -->
+  <!-- 10. Final Conversion Callout & Risk Footer -->
   <footer class="border-t border-hairline bg-surface mt-8">
     <div class="max-w-7xl mx-auto px-6 py-14 space-y-8 text-sm sm:text-base text-zinc-300 leading-relaxed">
-      <!-- Final CTA Box -->
       <div class="bg-obsidian border border-goldLine rounded-2xl p-7 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div>
           <span class="font-mono text-xs uppercase tracking-widest text-bullion">Ready to Deploy?</span>
@@ -902,25 +947,28 @@
              class="btn-tactile bg-bullion hover:bg-bullionLight text-obsidian font-bold px-6 py-3.5 rounded-xl">
             Join Now &rarr;
           </a>
-          <a href="https://algobars.tradexn.com/ai/explore/adm33c156b387/risk-management-essentials-trade-with-a-plan" target="_blank" rel="noopener noreferrer"
+          <a href="https://algobars.com/contact" target="_blank" rel="noopener noreferrer"
              class="btn-tactile bg-elevated hover:border-bullion text-zinc-200 font-semibold px-5 py-3.5 rounded-xl border border-hairline">
-            Risk Guide &rarr;
+            AlgoBars Support &rarr;
           </a>
         </div>
       </div>
 
       <div class="space-y-4 text-xs sm:text-sm text-zinc-400">
         <p>
-          <strong class="text-zinc-200">High-Risk Trading &amp; Non-Advisory Disclaimer:</strong> Trading leveraged Gold (XAU/USD) CFDs and foreign exchange carries substantial risk and can result in the loss of all invested capital. Every person trades strictly at their own risk. Winners Circle is not a registered financial advisor or broker-dealer; all metrics, backtest results, and articles are for educational purposes only and do not constitute financial advice.
+          <strong class="text-zinc-200">Corporate &amp; Entity Disclosure:</strong> Winners Circle (<strong>winnerscircle.gold</strong>) is developed and operated by <strong>Aethelion Group Inc.</strong> <strong>AlgoBars</strong> (<a href="https://algobars.com" target="_blank" rel="noopener noreferrer" class="underline hover:text-zinc-200">algobars.com</a>) is an independent trading platform, and <strong>TradeXN</strong> (<a href="https://tradexn.com" target="_blank" rel="noopener noreferrer" class="underline hover:text-zinc-200">tradexn.com</a>) is the executing broker. The Mississauga office at 1325 Eglinton Ave E, Unit 209, Mississauga, ON L4W 4L9 (open 7 days, 11am–5pm) is the <strong>AlgoBars Mississauga Office</strong>, not an office of Aethelion Group Inc. or WinnersCircle.gold. Winners Circle and Aethelion Group Inc. provide support solely for the NexusZone Breakout strategy and their own products/services; all trading platform and trading-related inquiries should be directed to <a href="https://algobars.com/contact" target="_blank" rel="noopener noreferrer" class="underline hover:text-zinc-200">https://algobars.com/contact</a>.
         </p>
         <p>
-          <strong class="text-zinc-200">Custody, Pricing &amp; Affiliate Disclosure:</strong> NexusZone Breakout is available either via a $29/month Founders Discount subscription on AlgoBars or at $0/month when sponsored by TradeXN Brokers and AlgoBars through our official Winners Circle affiliate link (referral code <strong>KEEPITSIMPLE</strong>) with a minimum $2,000 USD deposit. All deposits, Kraken crypto transfers, card payments, and withdrawals occur directly between you and the respective financial/brokerage provider; Winners Circle never holds or processes client funds.
+          <strong class="text-zinc-200">High-Risk Trading &amp; Non-Advisory Disclaimer:</strong> Trading leveraged Gold (XAU/USD) CFDs and foreign exchange carries substantial risk and can result in the loss of all invested capital. Every person trades strictly at their own risk. Neither Winners Circle nor Aethelion Group Inc. is a registered financial advisor or broker-dealer; all metrics, backtest results, and articles are for educational purposes only and do not constitute financial advice.
+        </p>
+        <p>
+          <strong class="text-zinc-200">Custody, Pricing &amp; Affiliate Disclosure:</strong> NexusZone Breakout is available either via a $29/month Founders Discount subscription on AlgoBars or at $0/month when sponsored by TradeXN Brokers and AlgoBars through our official Winners Circle affiliate link (referral code <strong>KEEPITSIMPLE</strong>) with a minimum $2,000 USD deposit. All deposits, Kraken crypto transfers, card payments, and withdrawals occur directly between you and the respective financial/brokerage provider; Winners Circle and Aethelion Group Inc. never hold or process client funds.
         </p>
       </div>
 
       <div class="pt-5 border-t border-hairline flex flex-col sm:flex-row justify-between gap-2 text-xs sm:text-sm text-zinc-500">
-        <span>&copy; 2026 Winners Circle. All rights reserved.</span>
-        <span>Support: <a href="mailto:hello@winnerscircle.gold" class="underline hover:text-zinc-200">hello@winnerscircle.gold</a> &bull; Office: 1325 Eglinton Ave E Unit 209, Mississauga ON (7 Days, 11am–5pm)</span>
+        <span>&copy; 2026 Winners Circle &bull; Developed by <strong>Aethelion Group Inc.</strong> All rights reserved.</span>
+        <span>NZB Strategy Support: <a href="mailto:hello@winnerscircle.gold" class="underline hover:text-zinc-200">hello@winnerscircle.gold</a> &bull; Trading Platform Support: <a href="https://algobars.com/contact" target="_blank" rel="noopener noreferrer" class="underline hover:text-zinc-200">algobars.com/contact</a></span>
       </div>
     </div>
   </footer>
@@ -931,26 +979,26 @@
       <div class="bg-elevated px-5 py-3.5 flex justify-between items-center border-b border-hairline">
         <div>
           <div class="text-sm font-bold text-bullion">NexusZone Assistant</div>
-          <div class="text-xs text-zinc-400">Pricing ($0 or $29/mo), Funding, Scaling &amp; Guides</div>
+          <div class="text-xs text-zinc-400">NZB Strategy by Aethelion Group Inc.</div>
         </div>
         <button id="chat-close" type="button" class="text-zinc-400 hover:text-white text-2xl leading-none px-2">&times;</button>
       </div>
 
       <div id="chat-messages" class="p-4 space-y-3 overflow-y-auto text-sm leading-relaxed flex-1 bg-obsidian/85">
         <div class="bg-elevated text-zinc-100 p-3.5 rounded-xl rounded-tl-none border border-hairline">
-          Hi! Ask me about <strong>NexusZone Breakout (NZB)</strong>—free sponsored access with code <strong>KEEPITSIMPLE</strong>, the <strong>$29/mo Founders Fee</strong>, Kraken crypto funding, or check the <a href="https://algobars.com/guide#cat-start-here" target="_blank" rel="noopener noreferrer" class="text-bullion underline">Official AlgoBars Guide</a>.
+          Hi! I answer questions about the <strong>NexusZone Breakout (NZB)</strong> strategy (developed by <strong>Aethelion Group Inc.</strong>). For trading platform or trading-related questions, please contact <strong>AlgoBars</strong> at <a href="https://algobars.com/contact" target="_blank" rel="noopener noreferrer" class="text-bullion underline">algobars.com/contact</a>.
         </div>
       </div>
 
       <div class="px-3 py-2 bg-surface border-t border-hairline flex flex-wrap gap-1.5">
         <button type="button" class="quick-q text-xs font-semibold bg-elevated hover:bg-bullion hover:text-obsidian text-bullionLight px-2.5 py-1 rounded-full border border-hairline transition" data-q="How much does it cost and how do I sign up?">Free vs $29/mo</button>
+        <button type="button" class="quick-q text-xs font-semibold bg-elevated hover:bg-bullion hover:text-obsidian text-bullionLight px-2.5 py-1 rounded-full border border-hairline transition" data-q="Who provides support and where is the AlgoBars office?">Support &amp; Office</button>
         <button type="button" class="quick-q text-xs font-semibold bg-elevated hover:bg-bullion hover:text-obsidian text-bullionLight px-2.5 py-1 rounded-full border border-hairline transition" data-q="How do I deposit with card or Kraken crypto?">Kraken &amp; Funding</button>
         <button type="button" class="quick-q text-xs font-semibold bg-elevated hover:bg-bullion hover:text-obsidian text-bullionLight px-2.5 py-1 rounded-full border border-hairline transition" data-q="What are the v5.6 backtest results?">v5.6 Metrics</button>
-        <button type="button" class="quick-q text-xs font-semibold bg-elevated hover:bg-bullion hover:text-obsidian text-bullionLight px-2.5 py-1 rounded-full border border-hairline transition" data-q="Where is the office and AlgoBars guide?">Office &amp; Guide</button>
       </div>
 
       <form id="chat-form" class="p-3 bg-surface border-t border-hairline flex gap-2">
-        <input id="chat-input" type="text" placeholder="Ask a question..." autocomplete="off"
+        <input id="chat-input" type="text" placeholder="Ask about NZB strategy..." autocomplete="off"
                class="flex-1 bg-obsidian border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-bullion" />
         <button type="submit" class="btn-tactile bg-bullion hover:bg-bullionLight text-obsidian font-bold px-4 py-2 rounded-xl text-sm">
           Send
@@ -970,7 +1018,6 @@
   <!-- Core 60fps UI & Conversion Logic -->
   <script>
     (function () {
-      // 1. One-Click Referral Code Copy with Tactile Feedback
       document.querySelectorAll('.copy-code-btn').forEach(function (btn) {
         btn.addEventListener('click', function () {
           const code = btn.getAttribute('data-copy') || 'KEEPITSIMPLE';
@@ -990,7 +1037,6 @@
         });
       });
 
-      // 2. 60fps Shared-Element Pill Tab Switcher for Funding Methods
       const tabs = document.querySelectorAll('.funding-tab');
       const panels = document.querySelectorAll('.funding-panel');
       const pill = document.getElementById('funding-pill');
@@ -1013,7 +1059,6 @@
         });
       });
 
-      // 3. Populate 100-Tier Scaling Schedule + Sync with Calculator
       const tbody = document.getElementById('scaling-table-body');
       function renderScalingTable(activeStep) {
         if (!tbody) return;
@@ -1066,7 +1111,6 @@
         });
       }
 
-      // 4. Blog Modal
       const blogArticles = [
         {
           tag: "01 // COMMODITY RISK",
@@ -1087,7 +1131,7 @@
             <h4 class="text-lg font-bold text-bullion pt-2">1. Spread-Realistic Backtesting</h4>
             <p>Authentic testing embeds bid/ask spreads on every entry and exit and evaluates signals strictly on closed bars to prevent look-ahead bias.</p>
             <h4 class="text-lg font-bold text-bullion pt-2">2. Cloud-Native Execution</h4>
-            <p>Modern cloud platforms like AlgoBars execute strategy logic directly on server infrastructure linked to your broker—eliminating VPS fees, desktop terminal crashes, and local latency.</p>
+            <p>Modern cloud platforms like AlgoBars execute strategy logic directly on server infrastructure linked to your broker (TradeXN)—eliminating VPS fees, desktop terminal crashes, and local latency.</p>
           `
         },
         {
@@ -1122,7 +1166,6 @@
       document.getElementById('modal-close-btn').addEventListener('click', closeBlog);
       modal.addEventListener('click', function (e) { if (e.target === modal) closeBlog(); });
 
-      // 5. Q&A Assistant
       const chatToggle = document.getElementById('chat-toggle');
       const chatWindow = document.getElementById('chat-window');
       const chatClose = document.getElementById('chat-close');
@@ -1136,7 +1179,11 @@
       const kb = [
         {
           keys: ['sign up', 'start', 'join', 'register', 'cost', 'fee', 'price', '29', 'free', 'keepitsimple'],
-          answer: 'Get <strong>NexusZone Breakout (NZB)</strong> either:<br/>1) <strong>FREE ($0/mo):</strong> Sign up at <strong>algobars.com/i/winnerscircle</strong> with code <strong>KEEPITSIMPLE</strong>, deposit $2,000+ USD, and email your username to <strong>hello@winnerscircle.gold</strong>.<br/>2) <strong>$29/mo Founders Fee:</strong> Subscribe directly via AlgoBars Marketplace.'
+          answer: 'Get <strong>NexusZone Breakout (NZB)</strong> (developed by <strong>Aethelion Group Inc.</strong>) either:<br/>1) <strong>FREE ($0/mo):</strong> Sign up at <strong>algobars.com/i/winnerscircle</strong> with code <strong>KEEPITSIMPLE</strong>, deposit $2,000+ USD, and email your username to <strong>hello@winnerscircle.gold</strong>.<br/>2) <strong>$29/mo Founders Fee:</strong> Subscribe directly via AlgoBars Marketplace.'
+        },
+        {
+          keys: ['support', 'contact', 'office', 'mississauga', 'address', 'visit', 'aethelion', 'algobars', 'tradexn', 'broker', 'platform'],
+          answer: '<strong>Winners Circle &amp; Aethelion Group Inc.</strong> (<strong>hello@winnerscircle.gold</strong>) support <strong>only</strong> questions related to the <strong>NexusZone Breakout</strong> strategy and their own products/services.<br/><br/>For all trading platform and trading-related questions—or to visit the <strong>AlgoBars Mississauga Office</strong> (1325 Eglinton Ave E, Unit 209, Mississauga, ON; 7 days, 11am–5pm)—contact <strong>AlgoBars</strong> at <a href="https://algobars.com/contact" target="_blank" rel="noopener noreferrer" class="text-bullion underline font-semibold">algobars.com/contact</a>. (<strong>TradeXN</strong> is the broker.)'
         },
         {
           keys: ['fund', 'deposit', 'kraken', 'crypto', 'visa', 'mastercard', 'apple pay', 'google pay', 'card', 'bank', 'convert'],
@@ -1145,10 +1192,6 @@
         {
           keys: ['backtest', 'result', 'profit', 'win', 'metric', 'sharpe', 'v5.6', 'audit'],
           answer: 'v5.6 Audit (XAU/USD 15m, $2,000 base): <strong>102.5% annualized growth (+$2,050.72 net)</strong>, <strong>173 trades</strong>, <strong>72% win rate (124W / 49L)</strong>, <strong>2.20 profit factor</strong>, <strong>4.13 Sharpe</strong>, <strong>6.27 Sortino</strong>, and <strong>-10.0% (-$371.28) max drawdown</strong>.'
-        },
-        {
-          keys: ['guide', 'office', 'mississauga', 'address', 'visit', 'laptop', 'hours'],
-          answer: 'Visit <strong>AlgoBars.com</strong> at <strong>1325 Eglinton Ave E, Unit 209, Mississauga, ON L4W 4L9</strong> (Open 7 days, 11am–5pm; bring your laptop &amp; mouse!). Official docs: <a href="https://algobars.com/guide#cat-start-here" target="_blank" rel="noopener noreferrer" class="text-bullion underline">algobars.com/guide</a>.'
         }
       ];
 
@@ -1175,7 +1218,7 @@
           if (score > bestScore) { bestScore = score; bestMatch = kb[i].answer; }
         }
         setTimeout(function () {
-          appendMsg(bestMatch || 'For full platform, deposit, and broker details, visit the official <a href="https://algobars.com/guide#cat-start-here" target="_blank" rel="noopener noreferrer" class="text-bullion underline">AlgoBars Help Center Guide</a> or email <a href="mailto:hello@winnerscircle.gold" class="text-bullion underline">hello@winnerscircle.gold</a>.', false);
+          appendMsg(bestMatch || 'Winners Circle &amp; Aethelion Group Inc. support NZB strategy questions at <a href="mailto:hello@winnerscircle.gold" class="text-bullion underline">hello@winnerscircle.gold</a>. For all trading platform and trading-related questions, please contact <strong>AlgoBars</strong> at <a href="https://algobars.com/contact" target="_blank" rel="noopener noreferrer" class="text-bullion underline font-semibold">algobars.com/contact</a>.', false);
         }, 160);
       }
 
@@ -1209,4 +1252,3 @@
 
 </body>
 </html>
-
