@@ -1,0 +1,66 @@
+[
+  {
+    "id": "topic-001",
+    "keyword": "cloud automated gold trading without vps or mt5",
+    "title": "Cloud Automated Gold Trading Without a VPS or MT5 Setup",
+    "intent": "commercial-informational",
+    "status": "pending",
+    "createdAt": "2026-12-10T00:00:00.000Z"
+  },
+  {
+    "id": "topic-002",
+    "keyword": "how to calculate max drawdown and position size for xauusd",
+    "title": "How to Calculate Max Drawdown & Lot Size for XAU/USD Trading",
+    "intent": "informational",
+    "status": "pending",
+    "createdAt": "2026-12-10T00:00:00.000Z"
+  },
+  {
+    "id": "topic-003",
+    "keyword": "why grid and martingale gold bots fail in trending markets",
+    "title": "Why Grid & Martingale Gold Bots Fail in Strong XAU/USD Trends",
+    "intent": "informational",
+    "status": "pending",
+    "createdAt": "2026-12-10T00:00:00.000Z"
+  },
+  {
+    "id": "topic-004",
+    "keyword": "best timeframe for automated gold breakout trading",
+    "title": "Why the 15-Minute Chart Excels for Automated Gold Breakouts",
+    "intent": "informational",
+    "status": "pending",
+    "createdAt": "2026-12-10T00:00:00.000Z"
+  },
+  {
+    "id": "topic-005",
+    "keyword": "how to fund a trading account with crypto safely test transfer",
+    "title": "How to Fund a Trading Account With Crypto Safely Using Test Transfers",
+    "intent": "how-to",
+    "status": "pending",
+    "createdAt": "2026-12-10T00:00:00.000Z"
+  },
+  {
+    "id": "topic-006",
+    "keyword": "2 percent daily loss limit rule in automated trading",
+    "title": "How a 2% Daily Loss Limit Protects Automated Trading Accounts",
+    "intent": "informational",
+    "status": "pending",
+    "createdAt": "2026-12-10T00:00:00.000Z"
+  },
+  {
+    "id": "topic-007",
+    "keyword": "automatic breakeven stop loss rules in gold trading",
+    "title": "Automatic Breakeven Stop-Loss Rules in XAU/USD Breakout Trading",
+    "intent": "informational",
+    "status": "pending",
+    "createdAt": "2026-12-10T00:00:00.000Z"
+  },
+  {
+    "id": "topic-008",
+    "keyword": "evaluating trading strategy performance across 100 trades",
+    "title": "Why You Must Evaluate Automated Strategies Across 100+ Trades",
+    "intent": "informational",
+    "status": "pending",
+    "createdAt": "2026-12-10T00:00:00.000Z"
+  }
+]
