@@ -1,0 +1,61 @@
+name: Autonomous SEO Blog Publisher
+
+on:
+  schedule:
+    # Runs daily at 13:00 UTC (8:00 AM EST / 9:00 AM EDT)
+    - cron: '0 13 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Pipeline mode (publish = write 1 post, research = refill queue only)'
+        required: true
+        default: 'publish'
+        type: choice
+        options:
+          - publish
+          - research
+
+permissions:
+  contents: write
+
+jobs:
+  auto-blog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run Site Indexer
+        run: node scripts/seo-engine/indexer.mjs
+
+      - name: Refill Keyword Queue (if needed)
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node scripts/seo-engine/research.mjs
+
+      - name: Generate & Publish SEO Article + Featured Image
+        if: ${{ github.event.inputs.mode != 'research' }}
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: node scripts/seo-engine/run-pipeline.mjs
+
+      - name: Commit & Push New Content to Main
+        run: |
+          git config user.name "winnerscircle-seo-bot"
+          git config user.email "hello@winnerscircle.gold"
+          git add blog/ images/blog/ data/ sitemap.xml robots.txt
+          if git diff --staged --quiet; then
+            echo "No new blog changes to commit."
+          else
+            git commit -m "chore(seo): auto-publish SEO article and update sitemap"
+            git push
+          fi
+          
