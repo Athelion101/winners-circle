@@ -2,18 +2,32 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ROOT = process.cwd();
-const QUEUE_FILE = path.join(ROOT, 'data', 'topic-queue.json');
-const LINKS_FILE = path.join(ROOT, 'data', 'internal-links.json');
-const BLOG_DIR = path.join(ROOT, 'blog');
-const IMG_DIR = path.join(ROOT, 'images', 'blog');
-const SITEMAP_FILE = path.join(ROOT, 'sitemap.xml');
+const SITE_URL = 'https://winnerscircle.gold';
+const BRAND_NAME = 'Winners Circle';
+const COMPANY_NAME = 'Aethelion Group Inc.';
+const CONTACT_EMAIL = 'hello@winnerscircle.gold';
+const PARTNER_URL = 'https://algobars.com/i/winnerscircle';
+const REFERRAL_CODE = 'KEEPITSIMPLE';
 
-function slugify(text) {
-  return text
+const QUEUE_PATH = path.join(ROOT, 'data', 'topic-queue.json');
+const LINKS_PATH = path.join(ROOT, 'data', 'internal-links.json');
+const BLOG_DIR = path.join(ROOT, 'blog');
+const SITEMAP_PATH = path.join(ROOT, 'sitemap.xml');
+
+const OPENAI_API_KEY = process.env.OPENAI_API_KEY || '';
+const ANTHROPIC_API_KEY = process.env.ANTHROPIC_API_KEY || '';
+
+if (!OPENAI_API_KEY && !ANTHROPIC_API_KEY) {
+  console.error('Missing API key: set OPENAI_API_KEY (and optionally ANTHROPIC_API_KEY) in GitHub Secrets.');
+  process.exit(1);
+}
+
+function slugify(str) {
+  return str
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
-    .slice(0, 75);
+    .slice(0, 80);
 }
 
 function escapeHtml(str = '') {
@@ -21,400 +35,495 @@ function escapeHtml(str = '') {
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
-async function generateArticleJSON(topic, internalLinks) {
-  const systemPrompt = `You are a Principal Financial Content Architect writing for Winners Circle (https://winnerscircle.gold), developed by Aethelion Group Inc.
+function injectInternalLinks(html, links, currentSlug) {
+  let updated = html;
+  let count = 0;
+  for (const item of links) {
+    if (count >= 4) break;
+    if (!item.anchor || !item.url) continue;
+    if (item.url.includes(currentSlug)) continue;
+    const escaped = item.anchor.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const regex = new RegExp(`(?<!<[^>]*)\\b(${escaped})\\b(?![^<]*<\\/a>)`, 'i');
+    if (regex.test(updated)) {
+      updated = updated.replace(
+        regex,
+        `<a href="${escapeHtml(item.url)}" class="text-amber-400 underline decoration-amber-500/50 hover:text-amber-300">$1</a>`
+      );
+      count++;
+    }
+  }
+  return updated;
+}
 
-STRICT ENTITY & COMPLIANCE RULES:
-- Winners Circle (winnerscircle.gold) is developed by Aethelion Group Inc. and supports ONLY questions related to the NexusZone Breakout (NZB) strategy and Winners Circle / Aethelion Group Inc. products (hello@winnerscircle.gold).
-- AlgoBars (https://algobars.com) is the cloud trading platform (contact: https://algobars.com/contact; AlgoBars Mississauga Office: 1325 Eglinton Ave E, Unit 209, Mississauga, ON, open 7 days 11am-5pm).
-- TradeXN (https://tradexn.com) is the executing broker.
-- Product facts: NexusZone Breakout (NZB) v5.6 runs 24/5 in the AlgoBars cloud on XAU/USD (15m) with no MT4/MT5 or VPS required. Minimum capital is $2,000 USD (0.01 lot per $2,000 up to 1.00 lot at $200,000). Built-in 2% daily loss cap ($40 per $2,000) and 20% user-entered Max Drawdown ($400 per $2,000). Available at $0/mo strategy fee via https://algobars.com/i/winnerscircle with referral code KEEPITSIMPLE ($2,000+ min deposit) OR $29/mo Founders Discount fee.
-- NEVER guarantee profits or use hype. Include calm, authoritative, institutional analysis.
-- ANTI-FLUFF RULE: Never use banned AI clichés ("delve", "tapestry", "in conclusion", "ever-evolving landscape", "testament", "game-changer", "realm"). Keep paragraphs concise (2-4 sentences).
-- INTERNAL LINKS: Naturally weave 3 to 5 links from the provided Internal Link Index into the HTML body using descriptive anchor text.
+async function generateArticleJSON(topic) {
+  const systemPrompt = `You are a senior quantitative gold-trading researcher writing for ${BRAND_NAME} (${SITE_URL}), developed by ${COMPANY_NAME}.
+Write authoritative, educational, risk-disciplined SEO articles about XAU/USD (Gold) algorithmic trading, breakout structure, supply/demand zones, drawdown control, and cloud execution.
 
-Return strictly valid JSON with keys:
+STRICT FACTUAL & COMPLIANCE RULES:
+- Strategy name: NexusZone Breakout (NZB) v5.6 on Gold (XAU/USD, 15m timeframe), using 4h and 1h trend filters with confirmed 15m supply/demand breakouts.
+- Execution infrastructure: 100% cloud-hosted on AlgoBars with TradeXN as the executing broker (no MT4/MT5 desktop terminals, no VPS servers, no 24/7 PC uptime required).
+- Risk parameters: Locked 0.01 lot per $2,000 USD base deposit, max 1 open position at a time (no grid, no martingale), 2% daily loss cap, and 20% user-set Max Drawdown ($400 per $2,000).
+- Verified v5.6 historical backtest metrics ($2,000 base, 0.01 lot, spread included): +102.5% annualized (+$2,050.72 net), 2.20 Profit Factor, 72% win rate across 173 trades (124W/49L), 4.13 Sharpe, 6.27 Sortino, -10.0% (-$371.28) max drawdown. Always note clearly that historical backtest results do not guarantee future performance and leveraged CFD trading involves high risk.
+- Access & pricing: $0/month sponsored access via ${PARTNER_URL} using referral code ${REFERRAL_CODE} with a $2,000+ USD minimum deposit (or $29/month Founders subscription). Support email: ${CONTACT_EMAIL}.
+- Never fabricate statistics, never promise guaranteed profits, and never confuse AlgoBars or TradeXN corporate addresses with ${COMPANY_NAME}.
+
+Return ONLY valid JSON matching this exact schema:
 {
-  "title": "SEO title under 60 chars including primary keyword",
-  "slug": "kebab-case-url-slug",
-  "metaDescription": "150-160 character compelling meta description",
-  "primaryKeyword": "string",
-  "secondaryKeywords": ["kw1", "kw2", "kw3", "kw4"],
-  "imageAlt": "Descriptive SEO alt text for the featured image",
-  "imagePrompt": "Detailed visual prompt for a flat modern dark matte obsidian (#09090B) and brushed bullion gold (#D4AF37) editorial fintech illustration representing this topic with ZERO text or letters inside the image.",
-  "contentHtml": "1500-2200 words of rich semantic HTML using <h2>, <h3>, <p>, <ul>, <li>, <table>, <thead>, <tbody>, <tr>, <th>, <td>, and <blockquote> tags. Include a Key Takeaways box at top, a comparison or metrics table, 3-5 internal links, and a detailed FAQ section at the bottom.",
+  "title": "SEO-optimized H1 title (55-68 chars)",
+  "metaDescription": "Compelling meta description (145-158 chars)",
+  "excerpt": "2-sentence summary for the blog index card",
+  "category": "Gold Automation | Risk Engineering | Market Structure | Cloud Execution",
+  "readTime": "6 min read",
+  "imagePrompt": "Editorial dark-gold institutional financial data visualization prompt (no text overlays, no watermarks)",
+  "bodyHtml": "Clean semantic HTML using <h2>, <h3>, <p>, <ul>, <li>, <table>, <thead>, <tbody>, <tr>, <th>, <td>, <strong>, <blockquote>. Target 1,100-1,400 words. Do NOT include <h1> or <html>/<body> wrappers.",
   "faqs": [
-    { "question": "string", "answer": "string" }
+    { "question": "Clear question", "answer": "Direct, factual answer" },
+    { "question": "Clear question", "answer": "Direct, factual answer" },
+    { "question": "Clear question", "answer": "Direct, factual answer" }
   ]
 }`;
 
-  const userPrompt = `Write a comprehensive, authoritative SEO article targeting:
-Primary Keyword: "${topic.keyword}"
-Working Title: "${topic.title}"
+  const userPrompt = `Write a comprehensive, deeply practical SEO article targeting the keyword: "${topic.keyword}"
+Suggested angle: ${topic.angle || topic.title || topic.keyword}
+Target search intent: ${topic.intent || 'Informational / Commercial Investigation'}`;
 
-Available Internal Link Index (inject 3-5 relevant links naturally):
-${JSON.stringify(internalLinks, null, 2)}`;
-
-  if (process.env.ANTHROPIC_API_KEY) {
+  if (ANTHROPIC_API_KEY) {
     const res = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': process.env.ANTHROPIC_API_KEY,
+        'content-type': 'application/json',
+        'x-api-key': ANTHROPIC_API_KEY,
         'anthropic-version': '2023-06-01'
       },
       body: JSON.stringify({
         model: 'claude-sonnet-4-6',
-        max_tokens: 4500,
-        temperature: 0.4,
+        max_tokens: 4096,
         system: systemPrompt,
         messages: [{ role: 'user', content: userPrompt }]
       })
     });
-    if (!res.ok) throw new Error(`Anthropic writer error: ${res.status} ${await res.text()}`);
+    if (!res.ok) {
+      throw new Error(`Anthropic API error ${res.status}: ${await res.text()}`);
+    }
     const data = await res.json();
-    const raw = data.content[0].text.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
-    return JSON.parse(raw);
+    const text = data.content?.[0]?.text || '';
+    const cleaned = text.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+    return JSON.parse(cleaned);
   }
 
-  if (process.env.OPENAI_API_KEY) {
-    const res = await fetch('https://api.openai.com/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${process.env.OPENAI_API_KEY}`
-      },
-      body: JSON.stringify({
-        model: 'gpt-4o',
-        response_format: { type: 'json_object' },
-        temperature: 0.4,
-        messages: [
-          { role: 'system', content: systemPrompt },
-          { role: 'user', content: userPrompt }
-        ]
-      })
-    });
-    if (!res.ok) throw new Error(`OpenAI writer error: ${res.status} ${await res.text()}`);
-    const data = await res.json();
-    return JSON.parse(data.choices[0].message.content);
-  }
-
-  throw new Error('Missing OPENAI_API_KEY or ANTHROPIC_API_KEY.');
-}
-
-async function generateFeaturedImage(imagePrompt, slug) {
-  fs.mkdirSync(IMG_DIR, { recursive: true });
-  const fileName = `${slug}.png`;
-  const filePath = path.join(IMG_DIR, fileName);
-
-  if (!process.env.OPENAI_API_KEY) {
-    console.log('No OPENAI_API_KEY found for image generation; falling back to default brand visual.');
-    return '/Nexus%20Zone%20Breakout%201.jpeg';
-  }
-
-  const res = await fetch('https://api.openai.com/v1/images/generations', {
+  const res = await fetch('https://api.openai.com/v1/chat/completions', {
     method: 'POST',
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${process.env.OPENAI_API_KEY}`
+      'content-type': 'application/json',
+      authorization: `Bearer ${OPENAI_API_KEY}`
     },
     body: JSON.stringify({
-      model: 'gpt-image-1',
-      prompt: `${imagePrompt} Strict rule: do not render any words, text, numbers, or letters anywhere in the image.`,
-      size: '1536x1024',
-      quality: 'medium'
+      model: 'gpt-4o',
+      response_format: { type: 'json_object' },
+      temperature: 0.4,
+      messages: [
+        { role: 'system', content: systemPrompt },
+        { role: 'user', content: userPrompt }
+      ]
     })
   });
 
   if (!res.ok) {
-    console.warn(`Image API warning (${res.status}): using fallback visual.`);
-    return '/Nexus%20Zone%20Breakout%201.jpeg';
+    throw new Error(`OpenAI Chat API error ${res.status}: ${await res.text()}`);
   }
-
   const data = await res.json();
-  const item = data.data?.[0];
-  if (item?.b64_json) {
-    fs.writeFileSync(filePath, Buffer.from(item.b64_json, 'base64'));
-    return `/images/blog/${fileName}`;
-  }
-  if (item?.url) {
-    const imgRes = await fetch(item.url);
-    const buf = Buffer.from(await imgRes.arrayBuffer());
-    fs.writeFileSync(filePath, buf);
-    return `/images/blog/${fileName}`;
-  }
-
-  return '/Nexus%20Zone%20Breakout%201.jpeg';
+  const content = data.choices?.[0]?.message?.content || '{}';
+  return JSON.parse(content);
 }
 
-function buildPostHtml(article, imageUrl, publishDate) {
-  const canonicalUrl = `https://winnerscircle.gold/blog/${article.slug}/`;
-  const fullImageUrl = `https://winnerscircle.gold${imageUrl}`;
+async function generateFeaturedImage(prompt, outPath) {
+  if (!OPENAI_API_KEY) {
+    console.log('Skipping featured image generation (OPENAI_API_KEY not set).');
+    return false;
+  }
 
-  const articleSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: article.title,
-    description: article.metaDescription,
-    image: [fullImageUrl],
-    datePublished: publishDate,
-    dateModified: publishDate,
-    author: {
-      '@type': 'Organization',
-      name: 'Winners Circle — Aethelion Group Inc.',
-      url: 'https://winnerscircle.gold'
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: 'Aethelion Group Inc.',
-      url: 'https://winnerscircle.gold'
-    },
-    mainEntityOfPage: {
-      '@type': 'WebPage',
-      '@id': canonicalUrl
+  const fullPrompt = `${prompt}. Ultra-clean institutional financial art direction, matte obsidian black #0A0B0E background, refined brushed champagne gold #D4AF37 accents, subtle geometric candlestick and liquidity zone depth, studio lighting, 16:9 aspect ratio, strictly no words, no letters, no numbers, no logos.`;
+
+  try {
+    const res = await fetch('https://api.openai.com/v1/images/generations', {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        authorization: `Bearer ${OPENAI_API_KEY}`
+      },
+      body: JSON.stringify({
+        model: 'gpt-image-1',
+        prompt: fullPrompt,
+        n: 1,
+        size: '1536x1024',
+        quality: 'medium'
+      })
+    });
+
+    if (!res.ok) {
+      console.warn(`Image API warning ${res.status}: ${await res.text()}`);
+      return false;
     }
-  };
 
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: (article.faqs || []).map((f) => ({
-      '@type': 'Question',
-      name: f.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: f.answer
-      }
-    }))
-  };
+    const data = await res.json();
+    const b64 = data.data?.[0]?.b64_json;
+    if (b64) {
+      fs.writeFileSync(outPath, Buffer.from(b64, 'base64'));
+      return true;
+    }
+
+    const imgUrl = data.data?.[0]?.url;
+    if (imgUrl) {
+      const imgRes = await fetch(imgUrl);
+      const arr = await imgRes.arrayBuffer();
+      fs.writeFileSync(outPath, Buffer.from(arr));
+      return true;
+    }
+  } catch (err) {
+    console.warn('Featured image generation failed gracefully:', err.message);
+  }
+  return false;
+}
+
+function buildArticleHtml(article, slug, dateIso, hasImage, linkedBodyHtml) {
+  const canonicalUrl = `${SITE_URL}/blog/${slug}/`;
+  const imageUrl = hasImage ? `${SITE_URL}/blog/${slug}/featured.png` : `${SITE_URL}/og-image.png`;
+  const humanDate = new Date(dateIso + 'T12:00:00Z').toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric'
+  });
+
+  const faqSchema = (article.faqs || []).map((f) => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: f.answer
+    }
+  }));
+
+  const structuredData = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: article.title,
+      description: article.metaDescription,
+      image: imageUrl,
+      datePublished: dateIso,
+      dateModified: dateIso,
+      author: {
+        '@type': 'Organization',
+        name: BRAND_NAME,
+        url: SITE_URL
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: COMPANY_NAME,
+        url: SITE_URL
+      },
+      mainEntityOfPage: canonicalUrl
+    },
+    ...(faqSchema.length
+      ? [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: faqSchema
+          }
+        ]
+      : [])
+  ];
+
+  const faqHtml = (article.faqs || [])
+    .map(
+      (f) => `
+      <div class="rounded-xl border border-amber-500/20 bg-zinc-900/70 p-6">
+        <h3 class="text-lg font-semibold text-amber-300 mb-2">${escapeHtml(f.question)}</h3>
+        <p class="text-zinc-300 leading-relaxed">${escapeHtml(f.answer)}</p>
+      </div>`
+    )
+    .join('\n');
 
   return `<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${escapeHtml(article.title)} | Winners Circle</title>
+  <title>${escapeHtml(article.title)} | ${BRAND_NAME}</title>
   <meta name="description" content="${escapeHtml(article.metaDescription)}" />
-  <meta name="keywords" content="${escapeHtml([article.primaryKeyword, ...(article.secondaryKeywords || [])].join(', '))}" />
   <link rel="canonical" href="${canonicalUrl}" />
-
   <meta property="og:type" content="article" />
   <meta property="og:title" content="${escapeHtml(article.title)}" />
   <meta property="og:description" content="${escapeHtml(article.metaDescription)}" />
   <meta property="og:url" content="${canonicalUrl}" />
-  <meta property="og:image" content="${fullImageUrl}" />
+  <meta property="og:image" content="${imageUrl}" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${escapeHtml(article.title)}" />
   <meta name="twitter:description" content="${escapeHtml(article.metaDescription)}" />
-  <meta name="twitter:image" content="${fullImageUrl}" />
-
-  <script type="application/ld+json">${JSON.stringify(articleSchema)}</script>
-  <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <meta name="twitter:image" content="${imageUrl}" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            obsidian: '#09090B',
-            surface: '#111115',
-            elevated: '#18181E',
-            bullion: '#D4AF37',
-            bullionLight: '#F3E5AB',
-            hairline: 'rgba(255, 255, 255, 0.08)',
-            goldLine: 'rgba(212, 175, 55, 0.24)'
-          },
-          fontFamily: {
-            display: ['Space Grotesk', 'system-ui', 'sans-serif'],
-            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace']
-          }
-        }
-      }
-    };
-  </script>
+  <script type="application/ld+json">${JSON.stringify(structuredData)}</script>
   <style>
-    html { font-size: 16.5px; background-color: #09090B; color: #F4F4F5; }
-    .article-prose h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.65rem; font-weight: 700; color: #FFFFFF; margin-top: 2.25rem; margin-bottom: 0.85rem; letter-spacing: -0.02em; }
-    .article-prose h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem; font-weight: 700; color: #F3E5AB; margin-top: 1.65rem; margin-bottom: 0.65rem; }
-    .article-prose p { color: #D4D4D8; line-height: 1.75; margin-bottom: 1.15rem; }
-    .article-prose ul, .article-prose ol { margin-bottom: 1.25rem; padding-left: 1.35rem; color: #D4D4D8; space-y: 0.5rem; }
-    .article-prose ul { list-style-type: disc; }
-    .article-prose ol { list-style-type: decimal; }
-    .article-prose li { margin-bottom: 0.45rem; line-height: 1.7; }
-    .article-prose a { color: #D4AF37; text-decoration: underline; font-weight: 600; }
-    .article-prose a:hover { color: #F3E5AB; }
-    .article-prose blockquote { background: #111115; border-left: 4px solid #D4AF37; padding: 1.1rem 1.35rem; border-radius: 0 0.75rem 0.75rem 0; margin: 1.5rem 0; color: #F4F4F5; }
-    .article-prose table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; background: #111115; border: 1px solid rgba(255,255,255,0.08); border-radius: 0.75rem; overflow: hidden; font-size: 0.95rem; }
-    .article-prose th { background: #18181E; color: #F3E5AB; text-align: left; padding: 0.85rem 1rem; border-bottom: 1px solid rgba(212,175,55,0.24); }
-    .article-prose td { padding: 0.85rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.06); color: #E4E4E7; }
+    body { background-color: #09090b; color: #e4e4e7; font-family: system-ui, -apple-system, sans-serif; }
+    .prose h2 { color: #fcd34d; font-size: 1.55rem; font-weight: 700; margin-top: 2.25rem; margin-bottom: 0.85rem; }
+    .prose h3 { color: #fde68a; font-size: 1.2rem; font-weight: 600; margin-top: 1.6rem; margin-bottom: 0.6rem; }
+    .prose p { color: #d4d4d8; line-height: 1.78; margin-bottom: 1.15rem; }
+    .prose ul { list-style: disc; padding-left: 1.5rem; margin-bottom: 1.25rem; color: #d4d4d8; }
+    .prose li { margin-bottom: 0.5rem; line-height: 1.7; }
+    .prose strong { color: #fafafa; font-weight: 600; }
+    .prose blockquote { border-left: 3px solid #f59e0b; padding-left: 1rem; color: #fef3c7; background: rgba(245,158,11,0.06); padding: 0.9rem 1.1rem; border-radius: 0.5rem; margin: 1.5rem 0; }
+    .prose table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.92rem; }
+    .prose th { background: rgba(245,158,11,0.14); color: #fcd34d; text-align: left; padding: 0.75rem; border: 1px solid rgba(245,158,11,0.25); }
+    .prose td { padding: 0.75rem; border: 1px solid #27272a; color: #e4e4e7; }
   </style>
 </head>
-<body class="bg-obsidian text-zinc-100 font-sans antialiased">
-
-  <header class="border-b border-hairline bg-obsidian/95 backdrop-blur-md sticky top-0 z-40">
-    <div class="max-w-5xl mx-auto px-6 py-4 flex flex-wrap justify-between items-center gap-4">
-      <a href="/" class="flex items-center gap-2.5">
-        <span class="w-2.5 h-2.5 rotate-45 bg-bullion inline-block"></span>
-        <span class="font-display text-lg font-bold tracking-tight text-white">WINNERS<span class="text-bullion">CIRCLE</span></span>
+<body class="min-h-screen flex flex-col">
+  <header class="border-b border-zinc-800/90 bg-zinc-950/90 sticky top-0 z-30 backdrop-blur">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5 text-amber-400 font-bold tracking-wide text-lg">
+        <span>WINNERS CIRCLE</span>
       </a>
-      <nav class="flex items-center gap-5 text-sm text-zinc-300">
-        <a href="/" class="hover:text-bullion transition">Home</a>
-        <a href="/blog/" class="text-bullion font-semibold">Research Blog</a>
-        <a href="/#scaling" class="hover:text-bullion transition">Scaling</a>
-        <a href="https://algobars.com/i/winnerscircle" target="_blank" rel="noopener noreferrer"
-           class="bg-bullion hover:bg-bullionLight text-obsidian font-bold px-4 py-2 rounded-lg transition">
-          Deploy NZB &rarr;
-        </a>
+      <nav class="flex items-center gap-6 text-sm text-zinc-300">
+        <a href="/" class="hover:text-amber-400 transition">Home</a>
+        <a href="/blog/" class="text-amber-400 font-medium">Research &amp; Blog</a>
+        <a href="${PARTNER_URL}" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-lg bg-amber-500 text-zinc-950 font-semibold hover:bg-amber-400 transition">Join Free</a>
       </nav>
     </div>
   </header>
 
-  <main class="max-w-4xl mx-auto px-6 py-12">
-    <div class="mb-6 flex flex-wrap items-center gap-3 text-xs font-mono text-zinc-400">
-      <a href="/blog/" class="text-bullion hover:underline">&larr; All Research Articles</a>
-      <span>&bull;</span>
-      <span>PUBLISHED: ${publishDate.slice(0, 10)}</span>
-      <span>&bull;</span>
-      <span>BY AETHELION GROUP INC.</span>
+  <main class="flex-1 max-w-3xl mx-auto px-4 py-12 w-full">
+    <div class="mb-6 flex flex-wrap items-center gap-3 text-xs uppercase tracking-wider text-amber-400/90">
+      <span class="px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30">${escapeHtml(article.category || 'Gold Automation')}</span>
+      <span class="text-zinc-400">${humanDate}</span>
+      <span class="text-zinc-500">&bull;</span>
+      <span class="text-zinc-400">${escapeHtml(article.readTime || '6 min read')}</span>
     </div>
 
-    <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.12] mb-5">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight mb-6">
       ${escapeHtml(article.title)}
     </h1>
 
-    <p class="text-lg text-zinc-300 leading-relaxed mb-8">
-      ${escapeHtml(article.metaDescription)}
-    </p>
+    ${
+      hasImage
+        ? `<figure class="mb-8 overflow-hidden rounded-2xl border border-amber-500/25 bg-zinc-900">
+             <img src="./featured.png" alt="${escapeHtml(article.title)}" class="w-full h-auto object-cover" loading="eager" />
+           </figure>`
+        : ''
+    }
 
-    <figure class="mb-10 rounded-2xl overflow-hidden border border-goldLine bg-surface">
-      <img src="${imageUrl}" alt="${escapeHtml(article.imageAlt || article.title)}" class="w-full h-auto object-cover" />
-    </figure>
-
-    <article class="article-prose">
-      ${article.contentHtml}
+    <article class="prose max-w-none">
+      ${linkedBodyHtml}
     </article>
 
-    <!-- Conversion Callout -->
-    <div class="mt-12 bg-surface border border-goldLine rounded-2xl p-7 flex flex-col md:flex-row md:items-center justify-between gap-6">
-      <div>
-        <span class="font-mono text-xs uppercase tracking-widest text-bullion">NexusZone Breakout (NZB) Cloud</span>
-        <h2 class="font-display text-2xl font-bold text-white mt-1">Deploy Automated XAU/USD Execution</h2>
-        <p class="text-sm sm:text-base text-zinc-300 mt-1.5">
-          Unlock NZB at <strong>$0/month</strong> via our partner link with code <strong class="text-bullion">KEEPITSIMPLE</strong> ($2,000+ USD min deposit) or subscribe at <strong>$29/mo</strong> Founders rate.
-        </p>
+    ${
+      faqHtml
+        ? `<section class="mt-14 pt-10 border-t border-zinc-800">
+             <h2 class="text-2xl font-bold text-white mb-6">Frequently Asked Questions</h2>
+             <div class="space-y-4">${faqHtml}</div>
+           </section>`
+        : ''
+    }
+
+    <aside class="mt-14 rounded-2xl border border-amber-500/30 bg-gradient-to-br from-zinc-900 via-zinc-900 to-amber-950/20 p-7">
+      <p class="text-xs font-semibold uppercase tracking-wider text-amber-400 mb-2">Founding Sponsored Access</p>
+      <h2 class="text-2xl font-bold text-white mb-3">Run NexusZone Breakout (NZB) 100% in the Cloud</h2>
+      <p class="text-zinc-300 text-sm leading-relaxed mb-5">
+        Unlock $0/month sponsored strategy access (normally $29/mo) with built-in 0.01 lot sizing per $2,000 USD, a 2% daily loss cap, and a 20% Max Drawdown guardrail on AlgoBars &amp; TradeXN.
+      </p>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="${PARTNER_URL}" target="_blank" rel="noopener" class="px-5 py-2.5 rounded-xl bg-amber-500 text-zinc-950 font-bold text-sm hover:bg-amber-400 transition">
+          Register with Code ${REFERRAL_CODE}
+        </a>
+        <a href="/" class="px-5 py-2.5 rounded-xl border border-zinc-700 text-zinc-200 text-sm hover:border-amber-400 hover:text-amber-300 transition">
+          View v5.6 Telemetry Audit
+        </a>
       </div>
-      <a href="https://algobars.com/i/winnerscircle" target="_blank" rel="noopener noreferrer"
-         class="shrink-0 bg-bullion hover:bg-bullionLight text-obsidian font-bold px-6 py-3.5 rounded-xl text-center transition">
-        Start With Code KEEPITSIMPLE &rarr;
-      </a>
+    </aside>
+
+    <div class="mt-10 rounded-xl border border-zinc-800 bg-zinc-950 p-5 text-xs text-zinc-400 leading-relaxed">
+      <strong class="text-zinc-300">Risk Disclosure:</strong> Trading leveraged gold CFDs (XAU/USD) carries a high level of risk and may not be suitable for all investors. Historical v5.6 backtest metrics (+102.5% annualized on $2,000 base, 2.20 Profit Factor, -10.0% max drawdown) reflect simulated past performance with spread included and do not guarantee future results. Developed by ${COMPANY_NAME}. Questions: <a href="mailto:${CONTACT_EMAIL}" class="text-amber-400 underline">${CONTACT_EMAIL}</a>.
     </div>
   </main>
 
-  <footer class="border-t border-hairline bg-surface mt-14">
-    <div class="max-w-5xl mx-auto px-6 py-10 space-y-4 text-xs sm:text-sm text-zinc-400 leading-relaxed">
-      <p>
-        <strong class="text-zinc-200">Corporate &amp; Support Notice:</strong> Winners Circle (winnerscircle.gold) is developed by <strong>Aethelion Group Inc.</strong> and provides support solely for the NexusZone Breakout strategy and its own services (<a href="mailto:hello@winnerscircle.gold" class="underline text-bullion">hello@winnerscircle.gold</a>). <strong>AlgoBars</strong> (<a href="https://algobars.com/contact" target="_blank" rel="noopener noreferrer" class="underline">algobars.com/contact</a>) is the trading platform and <strong>TradeXN</strong> is the broker.
-      </p>
-      <p>
-        <strong class="text-zinc-200">Risk Disclaimer:</strong> Trading leveraged Gold (XAU/USD) CFDs involves high risk and can result in the loss of all invested capital. Content is for educational purposes only and is not financial advice.
-      </p>
-    </div>
+  <footer class="border-t border-zinc-800/80 py-8 text-center text-xs text-zinc-500">
+    &copy; ${new Date().getFullYear()} ${BRAND_NAME} &bull; Developed by ${COMPANY_NAME} &bull; <a href="/blog/" class="hover:text-amber-400">Blog Index</a>
   </footer>
-
 </body>
 </html>`;
 }
 
-function rebuildBlogIndexAndSitemap() {
-  fs.mkdirSync(BLOG_DIR, { recursive: true });
-  const posts = [];
-
-  for (const entry of fs.readdirSync(BLOG_DIR, { withFileTypes: true })) {
-    if (!entry.isDirectory()) continue;
-    const postFile = path.join(BLOG_DIR, entry.name, 'index.html');
-    if (!fs.existsSync(postFile)) continue;
-
-    const html = fs.readFileSync(postFile, 'utf8');
-    const titleMatch = html.match(/<title>(.*?)\s*\|\s*Winners Circle<\/title>/i);
-    const descMatch = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i);
-    const dateMatch = html.match(/PUBLISHED:\s*(\d{4}-\d{2}-\d{2})/);
-    const imgMatch = html.match(/<meta\s+property="og:image"\s+content="https:\/\/winnerscircle\.gold([^"]*)"/i);
-
-    posts.push({
-      slug: entry.name,
-      title: titleMatch ? titleMatch[1] : entry.name,
-      description: descMatch ? descMatch[1] : '',
-      date: dateMatch ? dateMatch[1] : new Date().toISOString().slice(0, 10),
-      image: imgMatch ? imgMatch[1] : '/Nexus%20Zone%20Breakout%201.jpeg'
-    });
-  }
-
-  posts.sort((a, b) => b.date.localeCompare(a.date));
-
-  const cardsHtml = posts
+function buildBlogIndexHtml(posts) {
+  const cards = posts
     .map(
       (p) => `
-      <article class="bg-surface border border-hairline hover:border-goldLine rounded-2xl overflow-hidden flex flex-col justify-between transition">
-        <div>
-          <img src="${p.image}" alt="${p.title}" class="w-full h-48 object-cover border-b border-hairline" loading="lazy" />
-          <div class="p-6">
-            <div class="font-mono text-xs text-bullion mb-2">${p.date}</div>
-            <h2 class="font-display text-xl font-bold text-white mb-2.5 leading-snug">${p.title}</h2>
-            <p class="text-sm text-zinc-400 leading-relaxed">${p.description}</p>
+      <a href="/blog/${escapeHtml(p.slug)}/" class="group block rounded-2xl border border-zinc-800 bg-zinc-900/70 hover:border-amber-500/40 transition overflow-hidden">
+        ${
+          p.hasImage
+            ? `<div class="aspect-video overflow-hidden bg-zinc-950 border-b border-zinc-800">
+                 <img src="/blog/${escapeHtml(p.slug)}/featured.png" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300" loading="lazy" />
+               </div>`
+            : ''
+        }
+        <div class="p-6">
+          <div class="flex items-center gap-2 text-xs text-amber-400 mb-2">
+            <span>${escapeHtml(p.category || 'Gold Automation')}</span>
+            <span class="text-zinc-600">&bull;</span>
+            <span class="text-zinc-400">${escapeHtml(p.date)}</span>
           </div>
+          <h2 class="text-xl font-bold text-white group-hover:text-amber-300 transition mb-2">${escapeHtml(p.title)}</h2>
+          <p class="text-sm text-zinc-400 leading-relaxed">${escapeHtml(p.excerpt || p.metaDescription || '')}</p>
         </div>
-        <div class="px-6 pb-6">
-          <a href="/blog/${p.slug}/" class="inline-block w-full text-center bg-elevated hover:bg-bullion hover:text-obsidian text-bullionLight font-bold py-3 px-4 rounded-xl border border-hairline text-sm transition">
-            Read Full Guide &rarr;
-          </a>
-        </div>
-      </article>`
+      </a>`
     )
     .join('\n');
 
-  const indexHtml = `<!DOCTYPE html>
-<html lang="en">
+  return `<!DOCTYPE html>
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gold Automation &amp; Risk Research Blog | Winners Circle</title>
-  <meta name="description" content="Quantitative research, XAU/USD risk management guides, and cloud algorithmic trading insights by Winners Circle and Aethelion Group Inc." />
-  <link rel="canonical" href="https://winnerscircle.gold/blog/" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+  <title>Gold Algorithmic Trading Research &amp; Insights | ${BRAND_NAME}</title>
+  <meta name="description" content="Quantitative research, XAU/USD breakout engineering, drawdown mathematics, and cloud execution guides from ${BRAND_NAME}." />
+  <link rel="canonical" href="${SITE_URL}/blog/" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: { obsidian: '#09090B', surface: '#111115', elevated: '#18181E', bullion: '#D4AF37', bullionLight: '#F3E5AB', hairline: 'rgba(255,255,255,0.08)', goldLine: 'rgba(212,175,55,0.24)' },
-          fontFamily: { display: ['Space Grotesk', 'sans-serif'], sans: ['Plus Jakarta Sans', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] }
-        }
-      }
-    };
-  </script>
+  <style>body { background-color: #09090b; color: #e4e4e7; font-family: system-ui, -apple-system, sans-serif; }</style>
 </head>
-<body class="bg-obsidian text-zinc-100 font-sans antialiased">
-  <header class="border-b border-hairline bg-obsidian/95 sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-      <a href="/" class="flex items-center gap-2.5">
-        <span class="w-2.5 h-2.5 rotate-45 bg-bullion inline-block"></span>
-        <span class="font-display text-xl font-bold text-white">WINNERS<span class="text-bullion">CIRCLE</span></span>
-      </a>
-      <a href="https://algobars.com/i/winnerscircle" target="_blank" rel="noopener noreferrer" class="bg-bullion hover:bg-bullionLight text-obsidian font-bold text-sm px-4 py-2.5 rounded-lg">
-        Deploy NZB &rarr;
-      </a>
+<body class="min-h-screen flex flex-col">
+  <header class="border-b border-zinc-800/90 bg-zinc-950/90 sticky top-0 z-30 backdrop-blur">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="/" class="text-amber-400 font-bold tracking-wide text-lg">WINNERS CIRCLE</a>
+      <nav class="flex items-center gap-6 text-sm text-zinc-300">
+        <a href="/" class="hover:text-amber-400 transition">Home</a>
+        <a href="/blog/" class="text-amber-400 font-medium">Research &amp; Blog</a>
+        <a href="${PARTNER_URL}" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-lg bg-amber-500 text-zinc-950 font-semibold hover:bg-amber-400 transition">Join Free</a>
+      </nav>
     </div>
   </header>
-  <main class="max-w-7xl mx-auto px-6 py-14">
-    <div class="max-w-3xl mb-12">
-      <span class="font-mono text-xs uppercase tracking-widest te
+
+  <main class="flex-1 max-w-5xl mx-auto px-4 py-14 w-full">
+    <div class="max-w-2xl mb-12">
+      <p class="text-xs font-semibold uppercase tracking-widest text-amber-400 mb-2">Quantitative Gold Research</p>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">Algorithmic XAU/USD Engineering &amp; Risk Notes</h1>
+      <p class="text-zinc-400 leading-relaxed">Institutional-grade breakdowns of supply/demand breakout structure, position sizing discipline, and cloud automation on Gold.</p>
+    </div>
+
+    <div class="grid gap-8 md:grid-cols-2">
+      ${cards || '<p class="text-zinc-400">Articles publishing shortly.</p>'}
+    </div>
+  </main>
+
+  <footer class="border-t border-zinc-800/80 py-8 text-center text-xs text-zinc-500">
+    &copy; ${new Date().getFullYear()} ${BRAND_NAME} &bull; Developed by ${COMPANY_NAME}
+  </footer>
+</body>
+</html>`;
+}
+
+function updateSitemap(posts) {
+  const today = new Date().toISOString().slice(0, 10);
+  const urls = [
+    { loc: `${SITE_URL}/`, lastmod: today, priority: '1.0' },
+    { loc: `${SITE_URL}/blog/`, lastmod: today, priority: '0.9' },
+    ...posts.map((p) => ({
+      loc: `${SITE_URL}/blog/${p.slug}/`,
+      lastmod: p.date || today,
+      priority: '0.8'
+    }))
+  ];
+
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls
+  .map(
+    (u) => `  <url>
+    <loc>${u.loc}</loc>
+    <lastmod>${u.lastmod}</lastmod>
+    <priority>${u.priority}</priority>
+  </url>`
+  )
+  .join('\n')}
+</urlset>
+`;
+  fs.writeFileSync(SITEMAP_PATH, xml, 'utf8');
+}
+
+async function main() {
+  if (!fs.existsSync(QUEUE_PATH)) {
+    throw new Error('data/topic-queue.json not found.');
+  }
+
+  const queue = JSON.parse(fs.readFileSync(QUEUE_PATH, 'utf8'));
+  const nextIndex = queue.findIndex((t) => t.status === 'queued' || !t.status);
+
+  if (nextIndex === -1) {
+    console.log('No queued topics remaining.');
+    return;
+  }
+
+  const topic = queue[nextIndex];
+  console.log(`Generating SEO article for keyword: "${topic.keyword}"`);
+
+  const article = await generateArticleJSON(topic);
+  const slug = slugify(topic.slug || article.title || topic.keyword);
+  const dateIso = new Date().toISOString().slice(0, 10);
+
+  const postDir = path.join(BLOG_DIR, slug);
+  fs.mkdirSync(postDir, { recursive: true });
+
+  const imagePath = path.join(postDir, 'featured.png');
+  const hasImage = await generateFeaturedImage(article.imagePrompt || article.title, imagePath);
+
+  const links = fs.existsSync(LINKS_PATH) ? JSON.parse(fs.readFileSync(LINKS_PATH, 'utf8')) : [];
+  const linkedBodyHtml = injectInternalLinks(article.bodyHtml || '', links, slug);
+
+  const html = buildArticleHtml(article, slug, dateIso, hasImage, linkedBodyHtml);
+  fs.writeFileSync(path.join(postDir, 'index.html'), html, 'utf8');
+
+  queue[nextIndex] = {
+    ...topic,
+    status: 'published',
+    slug,
+    title: article.title,
+    publishedAt: dateIso
+  };
+  fs.writeFileSync(QUEUE_PATH, JSON.stringify(queue, null, 2) + '\n', 'utf8');
+
+  const manifestPath = path.join(BLOG_DIR, 'posts.json');
+  const existingPosts = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, 'utf8')) : [];
+  const updatedPosts = [
+    {
+      slug,
+      title: article.title,
+      metaDescription: article.metaDescription,
+      excerpt: article.excerpt,
+      category: article.category || 'Gold Automation',
+      date: dateIso,
+      hasImage
+    },
+    ...existingPosts.filter((p) => p.slug !== slug)
+  ];
+  fs.writeFileSync(manifestPath, JSON.stringify(updatedPosts, null, 2) + '\n', 'utf8');
+
+  fs.writeFileSync(path.join(BLOG_DIR, 'index.html'), buildBlogIndexHtml(updatedPosts), 'utf8');
+  updateSitemap(updatedPosts);
+
+  if (topic.anchorText) {
+    const updatedLinks = [
+      ...links.filter((l) => l.url !== `/blog/${slug}/`),
+      { anchor: topic.anchorText, url: `/blog/${slug}/` }
+    ];
+    fs.writeFileSync(LINKS_PATH, JSON.stringify(updatedLinks, null, 2) + '\n', 'utf8');
+  }
+
+  console.log(`Published /blog/${slug}/ (featured image: ${hasImage ? 'yes' : 'no'})`);
+}
+
+main().catch((err) => {
+  console.error('Pipeline failed:', err);
+  process.exit(1);
+});
