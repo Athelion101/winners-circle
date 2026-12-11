@@ -1,66 +1,72 @@
 [
   {
-    "id": "topic-001",
-    "keyword": "cloud automated gold trading without vps or mt5",
-    "title": "Cloud Automated Gold Trading Without a VPS or MT5 Setup",
-    "intent": "commercial-informational",
-    "status": "pending",
-    "createdAt": "2026-12-10T00:00:00.000Z"
+    "keyword": "automated gold trading without vps",
+    "slug": "automated-gold-trading-without-vps",
+    "angle": "How Cloud Execution Eliminates MT4/MT5 Terminal & VPS Failure Points for XAU/USD Traders",
+    "anchorText": "automated gold trading without a VPS",
+    "status": "queued"
   },
   {
-    "id": "topic-002",
-    "keyword": "how to calculate max drawdown and position size for xauusd",
-    "title": "How to Calculate Max Drawdown & Lot Size for XAU/USD Trading",
-    "intent": "informational",
-    "status": "pending",
-    "createdAt": "2026-12-10T00:00:00.000Z"
+    "keyword": "xauusd 15 minute breakout strategy",
+    "slug": "xauusd-15-minute-breakout-strategy",
+    "angle": "Engineering a Multi-Timeframe Supply & Demand Breakout Strategy on 15m Gold",
+    "anchorText": "XAU/USD 15-minute breakout strategy",
+    "status": "queued"
   },
   {
-    "id": "topic-003",
-    "keyword": "why grid and martingale gold bots fail in trending markets",
-    "title": "Why Grid & Martingale Gold Bots Fail in Strong XAU/USD Trends",
-    "intent": "informational",
-    "status": "pending",
-    "createdAt": "2026-12-10T00:00:00.000Z"
+    "keyword": "why grid and martingale gold bots fail",
+    "slug": "why-grid-and-martingale-gold-bots-fail",
+    "angle": "The Mathematics of Drawdown: Why Single-Position Risk Caps Outlast Martingale Gold EAs",
+    "anchorText": "why grid and martingale gold bots fail",
+    "status": "queued"
   },
   {
-    "id": "topic-004",
-    "keyword": "best timeframe for automated gold breakout trading",
-    "title": "Why the 15-Minute Chart Excels for Automated Gold Breakouts",
-    "intent": "informational",
-    "status": "pending",
-    "createdAt": "2026-12-10T00:00:00.000Z"
+    "keyword": "how to calculate lot size for gold 2000 account",
+    "slug": "how-to-calculate-lot-size-for-gold-2000-account",
+    "angle": "Position Sizing Discipline on XAU/USD: Why 0.01 Lot per $2,000 Protects Against Volatility Spikes",
+    "anchorText": "calculating safe gold lot sizes for a $2,000 account",
+    "status": "queued"
   },
   {
-    "id": "topic-005",
-    "keyword": "how to fund a trading account with crypto safely test transfer",
-    "title": "How to Fund a Trading Account With Crypto Safely Using Test Transfers",
-    "intent": "how-to",
-    "status": "pending",
-    "createdAt": "2026-12-10T00:00:00.000Z"
+    "keyword": "best daily loss limit for gold trading",
+    "slug": "best-daily-loss-limit-for-gold-trading",
+    "angle": "How a Hard-Coded 2% Daily Loss Circuit Breaker Prevents Emotional and Algorithmic Tilt on XAU/USD",
+    "anchorText": "2% daily loss limit for gold trading",
+    "status": "queued"
   },
   {
-    "id": "topic-006",
-    "keyword": "2 percent daily loss limit rule in automated trading",
-    "title": "How a 2% Daily Loss Limit Protects Automated Trading Accounts",
-    "intent": "informational",
-    "status": "pending",
-    "createdAt": "2026-12-10T00:00:00.000Z"
+    "keyword": "how to read profit factor and sharpe ratio in trading",
+    "slug": "how-to-read-profit-factor-and-sharpe-ratio-in-trading",
+    "angle": "Auditing Algorithmic Gold Performance: Breaking Down Profit Factor, Sharpe, and Sortino Ratios",
+    "anchorText": "auditing Profit Factor and Sharpe Ratio in algorithmic trading",
+    "status": "queued"
   },
   {
-    "id": "topic-007",
-    "keyword": "automatic breakeven stop loss rules in gold trading",
-    "title": "Automatic Breakeven Stop-Loss Rules in XAU/USD Breakout Trading",
-    "intent": "informational",
-    "status": "pending",
-    "createdAt": "2026-12-10T00:00:00.000Z"
+    "keyword": "cloud algorithmic trading vs mt5 expert advisors",
+    "slug": "cloud-algorithmic-trading-vs-mt5-expert-advisors",
+    "angle": "Cloud-Native Trading Engines vs. Legacy Desktop MT5 EAs: Latency, Uptime, and Risk Control",
+    "anchorText": "cloud algorithmic trading vs. MT5 Expert Advisors",
+    "status": "queued"
   },
   {
-    "id": "topic-008",
-    "keyword": "evaluating trading strategy performance across 100 trades",
-    "title": "Why You Must Evaluate Automated Strategies Across 100+ Trades",
-    "intent": "informational",
-    "status": "pending",
-    "createdAt": "2026-12-10T00:00:00.000Z"
+    "keyword": "london and new york session gold breakout volatility",
+    "slug": "london-and-new-york-session-gold-breakout-volatility",
+    "angle": "Liquidity Windows in XAU/USD: Capturing High-Probability Breakouts During London & NY Overlaps",
+    "anchorText": "London and New York session gold breakouts",
+    "status": "queued"
+  },
+  {
+    "keyword": "max drawdown management in automated trading",
+    "slug": "max-drawdown-management-in-automated-trading",
+    "angle": "Surviving Losing Streaks: How a 20% Hard Max Drawdown Guardrail Preserves Trading Capital",
+    "anchorText": "max drawdown management in automated trading",
+    "status": "queued"
+  },
+  {
+    "keyword": "supply and demand zones in gold trading",
+    "slug": "supply-and-demand-zones-in-gold-trading",
+    "angle": "Identifying Institutional Order Flow and Break of Structure (BOS) in XAU/USD",
+    "anchorText": "supply and demand zones in XAU/USD",
+    "status": "queued"
   }
 ]
