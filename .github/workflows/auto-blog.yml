@@ -2,7 +2,6 @@ name: Autonomous SEO Blog Publisher
 
 on:
   schedule:
-    # Runs daily at 13:00 UTC (8:00 AM EST / 9:00 AM EDT)
     - cron: '0 13 * * *'
   workflow_dispatch:
     inputs:
@@ -44,18 +43,17 @@ jobs:
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
         run: node scripts/seo-engine/run-pipeline.mjs
 
       - name: Commit & Push New Content to Main
         run: |
           git config user.name "winnerscircle-seo-bot"
           git config user.email "hello@winnerscircle.gold"
-          git add blog/ images/blog/ data/ sitemap.xml robots.txt
-          if git diff --staged --quiet; then
-            echo "No new blog changes to commit."
-          else
-            git commit -m "chore(seo): auto-publish SEO article and update sitemap"
-            git push
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No new changes to commit."
+            exit 0
           fi
-          
+          git commit -m "chore(seo): publish automated blog post [skip ci]"
+          git pull --rebase origin main
+          git push origin main

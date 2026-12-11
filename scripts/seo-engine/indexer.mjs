@@ -2,59 +2,47 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ROOT = process.cwd();
-const BLOG_DIR = path.join(ROOT, 'blog');
-const LINKS_FILE = path.join(ROOT, 'data', 'internal-links.json');
+const LINKS_PATH = path.join(ROOT, 'data', 'internal-links.json');
+const MANIFEST_PATH = path.join(ROOT, 'blog', 'posts.json');
 
-function extractTag(html, regex) {
-  const match = html.match(regex);
-  return match ? match[1].replace(/\s+/g, ' ').trim() : '';
-}
+const BASE_LINKS = [
+  { anchor: 'NexusZone Breakout', url: '/' },
+  { anchor: 'Winners Circle', url: '/' },
+  { anchor: 'XAU/USD automated strategy', url: '/' },
+  { anchor: 'AlgoBars cloud execution', url: '/' },
+  { anchor: 'Gold Trading Research & Blog', url: '/blog/' }
+];
 
 function run() {
-  const existing = fs.existsSync(LINKS_FILE)
-    ? JSON.parse(fs.readFileSync(LINKS_FILE, 'utf8'))
+  fs.mkdirSync(path.dirname(LINKS_PATH), { recursive: true });
+  const existing = fs.existsSync(LINKS_PATH)
+    ? JSON.parse(fs.readFileSync(LINKS_PATH, 'utf8'))
     : [];
 
-  // Preserve core homepage section links
-  const coreLinks = existing.filter(
-    (item) =>
-      item.url === 'https://winnerscircle.gold/' ||
-      item.url.startsWith('https://winnerscircle.gold/#')
-  );
+  const posts = fs.existsSync(MANIFEST_PATH)
+    ? JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8'))
+    : [];
 
-  const blogLinks = [];
-  if (fs.existsSync(BLOG_DIR)) {
-    const entries = fs.readdirSync(BLOG_DIR, { withFileTypes: true });
-    for (const entry of entries) {
-      if (!entry.isDirectory()) continue;
-      const postPath = path.join(BLOG_DIR, entry.name, 'index.html');
-      if (!fs.existsSync(postPath)) continue;
+  const map = new Map();
+  for (const item of [...BASE_LINKS, ...(Array.isArray(existing) ? existing : [])]) {
+    if (item?.anchor && item?.url) {
+      map.set(item.url + '::' + item.anchor.toLowerCase(), item);
+    }
+  }
 
-      const html = fs.readFileSync(postPath, 'utf8');
-      const title =
-        extractTag(html, /<title>(.*?)<\/title>/i).replace(/\s*\|\s*Winners Circle.*$/i, '') ||
-        entry.name;
-      const summary =
-        extractTag(html, /<meta\s+name="description"\s+content="([^"]*)"/i) ||
-        `Desk research guide on ${title}.`;
-      const keywordsRaw = extractTag(html, /<meta\s+name="keywords"\s+content="([^"]*)"/i);
-      const keywords = keywordsRaw
-        ? keywordsRaw.split(',').map((k) => k.trim()).filter(Boolean)
-        : [entry.name.replace(/-/g, ' ')];
-
-      blogLinks.push({
-        url: `https://winnerscircle.gold/blog/${entry.name}/`,
-        title,
-        keywords,
-        summary
+  for (const post of Array.isArray(posts) ? posts : []) {
+    if (post?.slug && post?.title) {
+      const url = `/blog/${post.slug}/`;
+      map.set(url + '::' + post.title.toLowerCase(), {
+        anchor: post.title,
+        url
       });
     }
   }
 
-  const combined = [...coreLinks, ...blogLinks];
-  fs.mkdirSync(path.dirname(LINKS_FILE), { recursive: true });
-  fs.writeFileSync(LINKS_FILE, JSON.stringify(combined, null, 2));
-  console.log(`Indexed ${combined.length} internal links (${blogLinks.length} blog articles).`);
+  const merged = Array.from(map.values());
+  fs.writeFileSync(LINKS_PATH, JSON.stringify(merged, null, 2) + '\n', 'utf8');
+  console.log(`Indexed ${merged.length} internal links.`);
 }
 
 run();
