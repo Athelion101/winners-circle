@@ -2,136 +2,125 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ROOT = process.cwd();
-const QUEUE_FILE = path.join(ROOT, 'data', 'topic-queue.json');
-const LINKS_FILE = path.join(ROOT, 'data', 'internal-links.json');
+const QUEUE_PATH = path.join(ROOT, 'data', 'topic-queue.json');
+const OPENAI_API_KEY = process.env.OPENAI_API_KEY || '';
+const ANTHROPIC_API_KEY = process.env.ANTHROPIC_API_KEY || '';
+const FORCE_REFILL = process.env.INPUT_MODE === 'research' || process.argv.includes('--force');
 
-const SEED_NICHES = [
-  'cloud automated gold XAUUSD trading without VPS or MT4/MT5',
-  'gold trading risk management, 2% daily loss limits, and 20% drawdown control',
-  'why single-position breakout strategies outperform grid and martingale bots',
-  'automated trading psychology, letting winners run, and avoiding early manual exits',
-  'multi-timeframe trend filtering and ATR stop-loss placement on XAUUSD 15m',
-  'safe cryptocurrency funding and test transfers for trading accounts'
-];
-
-async function callLLM(prompt) {
-  if (process.env.OPENAI_API_KEY) {
-    const res = await fetch('https://api.openai.com/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${process.env.OPENAI_API_KEY}`
-      },
-      body: JSON.stringify({
-        model: 'gpt-4o-mini',
-        response_format: { type: 'json_object' },
-        temperature: 0.5,
-        messages: [
-          {
-            role: 'system',
-            content:
-              'You are a Technical SEO Strategist for Winners Circle (winnerscircle.gold), developed by Aethelion Group Inc. Return valid JSON only.'
-          },
-          { role: 'user', content: prompt }
-        ]
-      })
-    });
-    if (!res.ok) throw new Error(`OpenAI research error: ${res.status} ${await res.text()}`);
-    const data = await res.json();
-    return JSON.parse(data.choices[0].message.content);
-  }
-
-  if (process.env.ANTHROPIC_API_KEY) {
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': process.env.ANTHROPIC_API_KEY,
-        'anthropic-version': '2023-06-01'
-      },
-      body: JSON.stringify({
-        model: 'claude-haiku-4-5-20251001',
-        max_tokens: 1500,
-        temperature: 0.5,
-        messages: [{ role: 'user', content: prompt }]
-      })
-    });
-    if (!res.ok) throw new Error(`Anthropic research error: ${res.status} ${await res.text()}`);
-    const data = await res.json();
-    const text = data.content[0].text.replace(/```json|```/g, '').trim();
-    return JSON.parse(text);
-  }
-
-  throw new Error('Missing OPENAI_API_KEY or ANTHROPIC_API_KEY in environment.');
+function slugify(str = '') {
+  return String(str)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 80);
 }
 
-async function run() {
-  const queue = fs.existsSync(QUEUE_FILE)
-    ? JSON.parse(fs.readFileSync(QUEUE_FILE, 'utf8'))
-    : [];
-  const existingLinks = fs.existsSync(LINKS_FILE)
-    ? JSON.parse(fs.readFileSync(LINKS_FILE, 'utf8'))
-    : [];
-
-  const pendingCount = queue.filter((t) => t.status === 'pending').length;
-  if (pendingCount >= 5) {
-    console.log(`Queue healthy (${pendingCount} pending topics). Skipping keyword expansion.`);
-    return;
-  }
-
-  const existingTitles = [
-    ...queue.map((t) => t.title.toLowerCase()),
-    ...existingLinks.map((l) => l.title.toLowerCase())
-  ];
-  const existingKeywords = queue.map((t) => t.keyword.toLowerCase());
-
-  const prompt = `Generate 8 new, low-competition, high-intent long-tail SEO blog topics for Winners Circle (winnerscircle.gold), an educational portal and cloud automated Gold (XAU/USD) strategy brand developed by Aethelion Group Inc. (strategy: NexusZone Breakout on AlgoBars platform with TradeXN broker; $2,000 min capital, 0.01 lot per $2,000, 2% daily loss cap, 20% max drawdown, $0 sponsored via code KEEPITSIMPLE or $29/mo Founders plan).
-
-Seed niches:
-${SEED_NICHES.map((s) => `- ${s}`).join('\n')}
-
-Avoid duplicating any of these existing titles or keywords:
-${existingTitles.slice(-30).join(' | ')}
-
-Return JSON in exact format:
+async function generateNewTopics(existingKeywords) {
+  const systemPrompt = `You are an SEO keyword strategist for Winners Circle (https://winnerscircle.gold), an automated cloud Gold (XAU/USD, 15m) trading strategy (NexusZone Breakout v5.6) hosted on AlgoBars with TradeXN.
+Generate 8 high-intent, non-duplicate long-tail SEO blog topics focused on XAU/USD algorithmic trading, breakout trading, drawdown control, position sizing, and cloud execution without MT4/MT5 or VPS servers.
+Return ONLY valid JSON in this exact format:
 {
   "topics": [
     {
-      "keyword": "lowercase long tail keyword phrase",
-      "title": "Compelling SEO Title Under 60 Chars",
-      "intent": "informational"
+      "keyword": "target search phrase",
+      "slug": "url-friendly-slug",
+      "angle": "Compelling editorial angle for gold traders",
+      "anchorText": "natural internal link anchor phrase"
     }
   ]
 }`;
 
-  const result = await callLLM(prompt);
-  const candidates = Array.isArray(result.topics) ? result.topics : [];
+  const userPrompt = `Avoid duplicating any of these existing topics:\n${existingKeywords.slice(-40).join('\n')}`;
 
-  let added = 0;
-  for (const item of candidates) {
-    if (!item.keyword || !item.title) continue;
-    const kwLower = item.keyword.toLowerCase().trim();
-    const titleLower = item.title.toLowerCase().trim();
-    if (existingKeywords.includes(kwLower) || existingTitles.includes(titleLower)) continue;
-
-    queue.push({
-      id: `topic-${Date.now()}-${added + 1}`,
-      keyword: kwLower,
-      title: item.title.trim(),
-      intent: item.intent || 'informational',
-      status: 'pending',
-      createdAt: new Date().toISOString()
+  if (ANTHROPIC_API_KEY) {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'x-api-key': ANTHROPIC_API_KEY,
+        'anthropic-version': '2023-06-01'
+      },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-6',
+        max_tokens: 2048,
+        system: systemPrompt,
+        messages: [{ role: 'user', content: userPrompt }]
+      })
     });
-    existingKeywords.push(kwLower);
-    existingTitles.push(titleLower);
+    if (!res.ok) throw new Error(`Anthropic research error ${res.status}: ${await res.text()}`);
+    const data = await res.json();
+    const text = (data.content?.[0]?.text || '').replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+    return JSON.parse(text).topics || [];
+  }
+
+  if (!OPENAI_API_KEY) {
+    console.log('No API key configured for keyword refill; skipping.');
+    return [];
+  }
+
+  const res = await fetch('https://api.openai.com/v1/chat/completions', {
+    method: 'POST',
+    headers: {
+      'content-type': 'application/json',
+      authorization: `Bearer ${OPENAI_API_KEY}`
+    },
+    body: JSON.stringify({
+      model: 'gpt-4o-mini',
+      response_format: { type: 'json_object' },
+      temperature: 0.6,
+      messages: [
+        { role: 'system', content: systemPrompt },
+        { role: 'user', content: userPrompt }
+      ]
+    })
+  });
+
+  if (!res.ok) throw new Error(`OpenAI research error ${res.status}: ${await res.text()}`);
+  const data = await res.json();
+  const parsed = JSON.parse(data.choices?.[0]?.message?.content || '{}');
+  return parsed.topics || [];
+}
+
+async function run() {
+  fs.mkdirSync(path.dirname(QUEUE_PATH), { recursive: true });
+  const raw = fs.existsSync(QUEUE_PATH) ? JSON.parse(fs.readFileSync(QUEUE_PATH, 'utf8')) : [];
+  const queue = Array.isArray(raw) ? raw : [];
+
+  const queuedCount = queue.filter((t) => (t.status || 'queued') === 'queued').length;
+  console.log(`Current queued topics: ${queuedCount}`);
+
+  if (!FORCE_REFILL && queuedCount >= 3) {
+    console.log('Queue has sufficient topics (>= 3). Skipping refill.');
+    return;
+  }
+
+  const existingKeywords = queue
+    .map((t) => String(t?.keyword || t?.topic || t?.title || '').toLowerCase().trim())
+    .filter(Boolean);
+
+  const generated = await generateNewTopics(existingKeywords);
+  const seen = new Set(existingKeywords);
+  let added = 0;
+
+  for (const item of generated) {
+    const kw = String(item?.keyword || item?.topic || item?.title || '').trim();
+    if (!kw || seen.has(kw.toLowerCase())) continue;
+    seen.add(kw.toLowerCase());
+    queue.push({
+      keyword: kw,
+      slug: slugify(item.slug || kw),
+      angle: item.angle || kw,
+      anchorText: item.anchorText || kw,
+      status: 'queued'
+    });
     added++;
   }
 
-  fs.writeFileSync(QUEUE_FILE, JSON.stringify(queue, null, 2));
-  console.log(`Added ${added} new deduplicated topics to queue.`);
+  fs.writeFileSync(QUEUE_PATH, JSON.stringify(queue, null, 2) + '\n', 'utf8');
+  console.log(`Added ${added} new SEO topics to data/topic-queue.json.`);
 }
 
 run().catch((err) => {
-  console.error(err);
+  console.error('Research refill failed:', err);
   process.exit(1);
 });
