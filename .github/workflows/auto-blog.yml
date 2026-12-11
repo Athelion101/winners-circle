@@ -54,6 +54,6 @@ jobs:
             echo "No new changes to commit."
             exit 0
           fi
-          git commit -m "chore(seo): publish automated blog post [skip ci]"
+          git commit -m "chore(seo): publish automated blog post"
           git pull --rebase origin main
           git push origin main
