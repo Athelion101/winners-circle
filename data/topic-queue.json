@@ -13,7 +13,9 @@
     "slug": "xauusd-15-minute-breakout-strategy",
     "angle": "Engineering a Multi-Timeframe Supply & Demand Breakout Strategy on 15m Gold",
     "anchorText": "XAU/USD 15-minute breakout strategy",
-    "status": "queued"
+    "status": "published",
+    "title": "Mastering XAU/USD 15-Minute Breakout Strategy",
+    "publishedAt": "2026-12-12"
   },
   {
     "keyword": "why grid and martingale gold bots fail",
