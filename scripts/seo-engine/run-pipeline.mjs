@@ -156,7 +156,7 @@ async function generateFeaturedImage(prompt, outPath) {
         authorization: `Bearer ${OPENAI_API_KEY}`
       },
       body: JSON.stringify({
-        model: 'gpt-image-1',
+        model: 'gpt-image-2.5-sunburst',
         prompt: fullPrompt,
         n: 1,
         size: '1536x1024',
