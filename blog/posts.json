@@ -1,5 +1,14 @@
 [
   {
+    "slug": "why-grid-and-martingale-gold-bots-fail",
+    "title": "Why Grid and Martingale Gold Bots Often Fail",
+    "metaDescription": "Explore why grid and martingale gold bots struggle, focusing on drawdown risks and single-position strategies.",
+    "excerpt": "Discover the pitfalls of grid and martingale strategies in gold trading. Learn why single-position risk caps offer a more sustainable approach.",
+    "category": "Risk Engineering",
+    "date": "2026-12-13",
+    "hasImage": false
+  },
+  {
     "slug": "xauusd-15-minute-breakout-strategy",
     "title": "Mastering XAU/USD 15-Minute Breakout Strategy",
     "metaDescription": "Explore a robust XAU/USD 15-minute breakout strategy using multi-timeframe analysis for enhanced gold trading insights.",
