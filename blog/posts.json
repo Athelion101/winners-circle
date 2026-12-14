@@ -1,5 +1,14 @@
 [
   {
+    "slug": "how-to-calculate-lot-size-for-gold-2000-account",
+    "title": "Position Sizing for Gold: 0.01 Lot per $2,000 Explained",
+    "metaDescription": "Learn why using 0.01 lot per $2,000 account balance is crucial for managing risk in XAU/USD trading.",
+    "excerpt": "Discover the disciplined approach to position sizing in XAU/USD trading with a $2,000 account using 0.01 lot to protect against volatility.",
+    "category": "Risk Engineering",
+    "date": "2026-12-14",
+    "hasImage": false
+  },
+  {
     "slug": "why-grid-and-martingale-gold-bots-fail",
     "title": "Why Grid and Martingale Gold Bots Often Fail",
     "metaDescription": "Explore why grid and martingale gold bots struggle, focusing on drawdown risks and single-position strategies.",
