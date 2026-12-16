@@ -1,5 +1,14 @@
 [
   {
+    "slug": "how-to-read-profit-factor-and-sharpe-ratio-in-trading",
+    "title": "Understanding Profit Factor & Sharpe Ratio in Trading",
+    "metaDescription": "Learn to interpret Profit Factor & Sharpe Ratio for gold trading. Enhance your algorithmic strategy insights.",
+    "excerpt": "Discover how to read Profit Factor and Sharpe Ratio in trading. Enhance your gold algorithmic trading insights with these metrics.",
+    "category": "Gold Automation | Risk Engineering | Market Structure | Cloud Execution",
+    "date": "2026-12-16",
+    "hasImage": false
+  },
+  {
     "slug": "best-daily-loss-limit-for-gold-trading",
     "title": "Optimal Daily Loss Limit for Gold Trading: A 2% Strategy",
     "metaDescription": "Learn how a 2% daily loss limit can safeguard your gold trading strategy, preventing emotional and algorithmic tilt.",
