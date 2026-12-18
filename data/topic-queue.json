@@ -76,13 +76,71 @@
     "slug": "max-drawdown-management-in-automated-trading",
     "angle": "Surviving Losing Streaks: How a 20% Hard Max Drawdown Guardrail Preserves Trading Capital",
     "anchorText": "max drawdown management in automated trading",
-    "status": "queued"
+    "status": "published",
+    "title": "Mastering Max Drawdown in Automated Trading",
+    "publishedAt": "2026-12-18"
   },
   {
     "keyword": "supply and demand zones in gold trading",
     "slug": "supply-and-demand-zones-in-gold-trading",
     "angle": "Identifying Institutional Order Flow and Break of Structure (BOS) in XAU/USD",
     "anchorText": "supply and demand zones in XAU/USD",
+    "status": "queued"
+  },
+  {
+    "keyword": "effective drawdown control techniques for XAU/USD trading",
+    "slug": "drawdown-control-techniques-xauusd",
+    "angle": "Explore innovative strategies to manage drawdown effectively in gold trading.",
+    "anchorText": "advanced drawdown control strategies",
+    "status": "queued"
+  },
+  {
+    "keyword": "position sizing strategies for profitable gold trading",
+    "slug": "position-sizing-strategies-gold",
+    "angle": "Learn how to optimize position sizing for consistent profits in XAU/USD trading.",
+    "anchorText": "effective position sizing methods",
+    "status": "queued"
+  },
+  {
+    "keyword": "cloud-based trading advantages for XAU/USD strategies",
+    "slug": "cloud-trading-advantages-xauusd",
+    "angle": "Discover the benefits of cloud execution in algorithmic trading without traditional platforms.",
+    "anchorText": "benefits of cloud-based trading",
+    "status": "queued"
+  },
+  {
+    "keyword": "how to leverage breakout patterns in XAU/USD trading",
+    "slug": "leverage-breakout-patterns-xauusd",
+    "angle": "Unlock the potential of breakout patterns for maximizing gains in gold trading.",
+    "anchorText": "utilizing breakout patterns effectively",
+    "status": "queued"
+  },
+  {
+    "keyword": "automated trading strategies for gold in volatile markets",
+    "slug": "automated-gold-trading-volatile-markets",
+    "angle": "Examine how automated strategies can thrive during market volatility in gold trading.",
+    "anchorText": "automated strategies for volatility",
+    "status": "queued"
+  },
+  {
+    "keyword": "understanding risk-reward ratio in XAU/USD trading",
+    "slug": "risk-reward-ratio-xauusd",
+    "angle": "Master the concept of risk-reward ratio to enhance your gold trading decisions.",
+    "anchorText": "optimizing risk-reward in trading",
+    "status": "queued"
+  },
+  {
+    "keyword": "cloud execution for breakout trading without MT4/MT5",
+    "slug": "cloud-execution-breakout-trading",
+    "angle": "Investigate how cloud execution can streamline breakout trading in gold without traditional software.",
+    "anchorText": "cloud execution benefits",
+    "status": "queued"
+  },
+  {
+    "keyword": "advanced techniques for maximizing profits in gold breakout trading",
+    "slug": "maximizing-profits-gold-breakout",
+    "angle": "Explore advanced techniques that can significantly increase your profits in gold breakout trading.",
+    "anchorText": "advanced profit maximization techniques",
     "status": "queued"
   }
 ]

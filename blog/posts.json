@@ -1,5 +1,14 @@
 [
   {
+    "slug": "max-drawdown-management-in-automated-trading",
+    "title": "Mastering Max Drawdown in Automated Trading",
+    "metaDescription": "Learn how a 20% max drawdown guardrail can protect your trading capital during losing streaks in automated trading.",
+    "excerpt": "Explore how a 20% max drawdown limit safeguards your capital in automated trading, ensuring long-term success.",
+    "category": "Risk Engineering",
+    "date": "2026-12-18",
+    "hasImage": false
+  },
+  {
     "slug": "london-and-new-york-session-gold-breakout-volatility",
     "title": "Capture Gold Breakouts in London & NY Sessions",
     "metaDescription": "Explore high-probability XAU/USD breakouts during London & NY session overlaps for optimal trading.",
