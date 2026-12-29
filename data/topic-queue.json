@@ -175,7 +175,9 @@
     "slug": "optimize-position-sizing-xauusd-breakout",
     "angle": "Learn the best practices for optimizing position sizing specifically for breakout trades in gold.",
     "anchorText": "optimizing position sizing for XAU/USD",
-    "status": "queued"
+    "status": "published",
+    "title": "Optimize Position Sizing for XAU/USD Breakout Trades",
+    "publishedAt": "2026-12-29"
   },
   {
     "keyword": "the role of automated trading in managing gold drawdowns",
