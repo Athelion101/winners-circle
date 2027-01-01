@@ -202,7 +202,9 @@
     "slug": "automating-gold-breakout-nexuszone-strategy",
     "angle": "A deep dive into how the NexusZone strategy automates breakout trades in the gold market.",
     "anchorText": "NexusZone strategy for gold trading",
-    "status": "queued"
+    "status": "published",
+    "title": "Automating Gold Breakout Trades with NexusZone Strategy",
+    "publishedAt": "2027-01-01"
   },
   {
     "keyword": "benefits of using algorithmic trading for gold futures",
